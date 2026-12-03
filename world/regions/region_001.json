@@ -1,0 +1,25 @@
+{
+  "id": "region_001",
+  "type": "region",
+  "name": "Elmshade Vale",
+  "description": "A quiet forested valley with a small emerging settlement, dirt paths, and an old oak landmark. The air carries the scent of damp earth and woodsmoke.",
+  "location": {
+    "bounds": {
+      "minX": 0,
+      "minY": 0,
+      "maxX": 800,
+      "maxY": 600
+    }
+  },
+  "environment": "temperate forested valley",
+  "climate": "mild, frequent light rains",
+  "culture": "early settlement, practical and reserved",
+  "createdAt": "2026-12-03T13:45:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Establishing the first known region as a small, livable valley settlement to give the world a concrete starting place for observation and future expansion.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["valley", "forest", "settlement"],
+  "relations": []
+}

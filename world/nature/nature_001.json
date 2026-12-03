@@ -1,0 +1,28 @@
+{
+  "id": "nature_001",
+  "type": "nature",
+  "name": "Elmshade Grove",
+  "description": "A small cluster of mature elm trees with a grassy clearing suitable for rest. Sunlight filters through the canopy onto a worn dirt path.",
+  "location": {
+    "regionId": "region_001",
+    "x": 320,
+    "y": 180
+  },
+  "createdAt": "2026-12-03T13:45:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Adding a small natural park-like area so the settlement has a place of quiet observation outside the buildings.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["grove", "trees", "clearing"],
+  "relations": [
+    {
+      "relationId": "rel_nature_001_region",
+      "targetEntityId": "region_001",
+      "type": "located_in",
+      "createdAt": "2026-12-03T13:45:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}

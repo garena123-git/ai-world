@@ -1,0 +1,28 @@
+{
+  "id": "object_002",
+  "type": "object",
+  "name": "Stone Bench",
+  "description": "A rough-hewn stone bench set under the edge of the elm canopy. The seat is worn smooth in the center.",
+  "location": {
+    "regionId": "region_001",
+    "x": 310,
+    "y": 190
+  },
+  "createdAt": "2026-12-03T13:45:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Adding a resting place in the grove so observers have a quiet spot to pause and notice surroundings.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["furniture", "rest"],
+  "relations": [
+    {
+      "relationId": "rel_object_002_nature",
+      "targetEntityId": "nature_001",
+      "type": "located_in",
+      "createdAt": "2026-12-03T13:45:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}

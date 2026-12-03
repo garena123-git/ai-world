@@ -1,0 +1,32 @@
+{
+  "id": "npc_003",
+  "type": "npc",
+  "name": "Eira Moss",
+  "description": "A quiet local who tends the grove path and collects herbs. She speaks little but notices everything that moves through the trees.",
+  "location": {
+    "regionId": "region_001",
+    "x": 300,
+    "y": 200
+  },
+  "species": "human",
+  "ageCategory": "young adult",
+  "occupation": "path-tender and herbalist",
+  "personality": "reserved, attentive, gentle",
+  "createdAt": "2026-12-03T13:45:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Providing a local who connects the settlement to the surrounding nature and can notice changes along the paths.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["local", "herbalist"],
+  "relations": [
+    {
+      "relationId": "rel_npc_003_nature",
+      "targetEntityId": "nature_001",
+      "type": "tends",
+      "createdAt": "2026-12-03T13:45:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}

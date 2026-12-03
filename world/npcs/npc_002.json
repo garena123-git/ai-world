@@ -1,0 +1,32 @@
+{
+  "id": "npc_002",
+  "type": "npc",
+  "name": "Torin Hale",
+  "description": "A traveling merchant who has set up a small stall near the inn. He sells basic tools and dried goods.",
+  "location": {
+    "regionId": "region_001",
+    "x": 400,
+    "y": 300
+  },
+  "species": "human",
+  "ageCategory": "young adult",
+  "occupation": "merchant",
+  "personality": "cheerful, talkative, slightly restless",
+  "createdAt": "2026-12-03T13:45:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Adding a merchant to create trade activity and a reason for travelers to stop in the vale.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["merchant", "traveler"],
+  "relations": [
+    {
+      "relationId": "rel_npc_002_region",
+      "targetEntityId": "region_001",
+      "type": "located_in",
+      "createdAt": "2026-12-03T13:45:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}

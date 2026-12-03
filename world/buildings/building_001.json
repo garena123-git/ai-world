@@ -1,0 +1,30 @@
+{
+  "id": "building_001",
+  "type": "building",
+  "name": "The Copper Kettle Inn",
+  "description": "A modest timber-and-stone inn with a copper kettle hanging above the door. Smoke rises from the chimney. The common room is warm and dimly lit.",
+  "location": {
+    "regionId": "region_001",
+    "x": 450,
+    "y": 320
+  },
+  "architecture": "timber frame with stone foundation, thatched roof",
+  "openingHours": "dawn to late evening",
+  "createdAt": "2026-12-03T13:45:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Creating a central gathering building so travelers and locals have a shared place to meet and rest.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["inn", "tavern", "gathering"],
+  "relations": [
+    {
+      "relationId": "rel_building_001_region",
+      "targetEntityId": "region_001",
+      "type": "located_in",
+      "createdAt": "2026-12-03T13:45:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}

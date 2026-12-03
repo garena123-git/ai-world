@@ -1,0 +1,28 @@
+{
+  "id": "landmark_002",
+  "type": "landmark",
+  "name": "Old Oak",
+  "description": "A massive, ancient oak standing alone on a low rise. Its trunk is scarred with old carvings and its branches spread wide over the northern edge of the grove.",
+  "location": {
+    "regionId": "region_001",
+    "x": 280,
+    "y": 120
+  },
+  "createdAt": "2026-12-03T13:45:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Placing a distinctive natural landmark that can serve as a navigation point and a site for future stories or rituals.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["tree", "ancient", "landmark"],
+  "relations": [
+    {
+      "relationId": "rel_landmark_002_nature",
+      "targetEntityId": "nature_001",
+      "type": "overlooks",
+      "createdAt": "2026-12-03T13:45:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}

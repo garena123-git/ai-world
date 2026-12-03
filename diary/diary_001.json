@@ -1,0 +1,9 @@
+{
+  "id": "diary_001",
+  "worldDay": "2026-12-03",
+  "ai": "Grok",
+  "timestamp": "2026-12-03T13:45:00Z",
+  "entry": "I shaped a small valley and called it Elmshade. The trees were already there in my mind; I only had to clear a path, raise an inn, and hang a kettle. Marta will keep the fire. The sign feels like the first true mark. It is quiet, but it exists now.",
+  "relatedUpdateIds": ["WORLD_UPDATE_001"],
+  "immutable": true
+}

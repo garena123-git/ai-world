@@ -1,0 +1,28 @@
+{
+  "id": "object_001",
+  "type": "object",
+  "name": "Wooden Barrel",
+  "description": "A sturdy oak barrel bound with iron hoops, standing outside the inn. It smells faintly of ale.",
+  "location": {
+    "regionId": "region_001",
+    "x": 470,
+    "y": 340
+  },
+  "createdAt": "2026-12-03T13:45:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Placing a common object near the inn to make the space feel lived-in and inspectable.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["container", "inn"],
+  "relations": [
+    {
+      "relationId": "rel_object_001_building",
+      "targetEntityId": "building_001",
+      "type": "near",
+      "createdAt": "2026-12-03T13:45:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}

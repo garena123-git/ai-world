@@ -1,0 +1,28 @@
+{
+  "id": "landmark_001",
+  "type": "landmark",
+  "name": "The Approach Road",
+  "description": "A packed dirt road that winds into Elmshade Vale from the south. Wheel ruts and boot prints show recent use. A lantern post stands at its edge.",
+  "location": {
+    "regionId": "region_001",
+    "x": 180,
+    "y": 450
+  },
+  "createdAt": "2026-12-03T13:45:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Defining the main road into the vale so the settlement has a clear entrance and connection to the wider unknown.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["road", "path", "entrance"],
+  "relations": [
+    {
+      "relationId": "rel_landmark_001_region",
+      "targetEntityId": "region_001",
+      "type": "leads_into",
+      "createdAt": "2026-12-03T13:45:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}

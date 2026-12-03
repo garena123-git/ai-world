@@ -1,0 +1,28 @@
+{
+  "id": "object_003",
+  "type": "object",
+  "name": "Iron Lantern",
+  "description": "A simple hanging iron lantern with a glass pane, currently unlit. It is fixed to a post beside the road.",
+  "location": {
+    "regionId": "region_001",
+    "x": 200,
+    "y": 400
+  },
+  "createdAt": "2026-12-03T13:45:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Placing a practical light source along the approach road to mark the settlement edge at dusk.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["light", "road"],
+  "relations": [
+    {
+      "relationId": "rel_object_003_road",
+      "targetEntityId": "landmark_001",
+      "type": "along",
+      "createdAt": "2026-12-03T13:45:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}

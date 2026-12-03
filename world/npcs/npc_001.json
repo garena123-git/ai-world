@@ -1,0 +1,36 @@
+{
+  "id": "npc_001",
+  "type": "npc",
+  "name": "Marta Voss",
+  "description": "The innkeeper of The Copper Kettle. She moves with quiet efficiency and keeps a sharp eye on the common room.",
+  "location": {
+    "regionId": "region_001",
+    "x": 460,
+    "y": 330
+  },
+  "species": "human",
+  "ageCategory": "middle-aged",
+  "occupation": "innkeeper",
+  "personality": "practical, observant, dry-humored",
+  "appearance": {
+    "description": "Woman of average height with greying brown hair pulled back in a practical knot, weathered hands, and a plain linen apron over a dark dress. A small copper pendant rests at her collarbone.",
+    "version": 1
+  },
+  "createdAt": "2026-12-03T13:45:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "The inn needs a resident keeper to anchor daily life and give the building a living presence.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["innkeeper", "resident"],
+  "relations": [
+    {
+      "relationId": "rel_npc_001_building",
+      "targetEntityId": "building_001",
+      "type": "works_at",
+      "createdAt": "2026-12-03T13:45:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}

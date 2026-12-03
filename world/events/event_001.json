@@ -1,0 +1,24 @@
+{
+  "id": "event_001",
+  "type": "event",
+  "name": "Posting of the Vale Marker",
+  "eventId": "event_001",
+  "time": "2026-12-03T13:45:00Z",
+  "location": {
+    "regionId": "region_001",
+    "x": 160,
+    "y": 420
+  },
+  "tier": 0,
+  "participants": ["npc_001", "npc_002"],
+  "cause": "Marta Voss and Torin Hale agreed the settlement needed a clear marker for arriving travelers.",
+  "consequences": "A wooden sign now stands at the approach road, naming the vale and directing visitors to the inn. The settlement feels slightly more established.",
+  "historicalSignificance": "First recorded public notice of the settlement's existence.",
+  "relatedEntities": ["sign_001", "landmark_001", "building_001", "npc_001", "npc_002"],
+  "createdAt": "2026-12-03T13:45:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Recording the simple act of posting the welcome sign as the first everyday change in the vale.",
+  "version": 1,
+  "status": "active",
+  "history": []
+}

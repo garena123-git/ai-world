@@ -1,0 +1,29 @@
+{
+  "id": "sign_001",
+  "type": "sign",
+  "name": "Elmshade Vale Marker",
+  "description": "A weathered wooden signpost at the roadside. The carved text reads: 'Elmshade Vale — Travelers Welcome at the Copper Kettle.'",
+  "location": {
+    "regionId": "region_001",
+    "x": 160,
+    "y": 420
+  },
+  "text": "Elmshade Vale — Travelers Welcome at the Copper Kettle.",
+  "createdAt": "2026-12-03T13:45:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Posting a clear sign so newcomers can identify the settlement and know where to find shelter.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["signpost", "welcome"],
+  "relations": [
+    {
+      "relationId": "rel_sign_001_road",
+      "targetEntityId": "landmark_001",
+      "type": "marks",
+      "createdAt": "2026-12-03T13:45:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}
