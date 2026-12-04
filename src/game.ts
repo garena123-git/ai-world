@@ -1,4 +1,3 @@
-import.meta.glob;
 interface WorldRecord {
   [key: string]: unknown;
 }
