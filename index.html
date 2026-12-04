@@ -7,14 +7,43 @@
     <style>
       body { margin: 0; background: #1a1a1a; color: #eee; font-family: sans-serif; overflow: hidden; touch-action: none; }
       canvas { display: block; background: #2d4a22; }
-      #info { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.6); padding: 8px 12px; border-radius: 6px; font-size: 14px; max-width: 300px; }
-      #inspect { position: absolute; bottom: 10px; left: 10px; right: 10px; background: rgba(0,0,0,0.75); padding: 12px; border-radius: 8px; font-size: 13px; max-height: 40vh; overflow-y: auto; display: none; }
-      button { background: #444; color: white; border: none; padding: 6px 12px; border-radius: 4px; margin: 4px; }
+      #info { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.6); padding: 8px 12px; border-radius: 6px; font-size: 14px; max-width: min(62vw, 300px); }
+      #inspect { position: absolute; bottom: 10px; left: 10px; right: 10px; background: rgba(0,0,0,0.82); padding: 12px; border-radius: 8px; font-size: 13px; max-height: 40vh; overflow-y: auto; display: none; touch-action: pan-y; }
+      button { background: #444; color: white; border: none; padding: 8px 12px; border-radius: 5px; margin: 3px; font-size: 13px; }
+      #journal-toggle { position: fixed; z-index: 5; top: 10px; right: 10px; }
+      #journal { position: fixed; z-index: 10; left: 10px; right: 10px; bottom: 10px; max-height: 58vh; display: flex; flex-direction: column; background: rgba(20, 24, 20, 0.97); border: 1px solid #65745d; border-radius: 10px; box-shadow: 0 8px 30px #0009; overflow: hidden; }
+      #journal[hidden] { display: none; }
+      .journal-header, .journal-tabs { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 10px; border-bottom: 1px solid #465143; }
+      .journal-header strong { letter-spacing: 0.08em; font-size: 13px; }
+      .journal-tabs { justify-content: flex-start; }
+      .journal-tabs button.active { background: #71835e; color: #fff; }
+      #journal-content { overflow-y: auto; padding: 8px 10px 12px; touch-action: pan-y; overscroll-behavior: contain; }
+      .journal-card { padding: 10px 2px; border-bottom: 1px solid #3e493a; }
+      .journal-card:last-child { border-bottom: 0; }
+      .journal-card-title { margin: 0 0 5px; font-size: 14px; color: #e5e9d9; overflow-wrap: anywhere; }
+      .journal-meta { margin: 0 0 7px; color: #aeb9a5; font-size: 11px; }
+      .journal-body { margin: 0 0 6px; font-size: 13px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .journal-detail { margin: 0 0 4px; color: #b9c6ae; font-size: 11px; overflow-wrap: anywhere; }
+      .journal-empty { color: #b9c6ae; font-size: 13px; }
+      #inspect .inspect-title { font-size: 16px; font-weight: bold; margin-bottom: 8px; }
+      #inspect .inspect-row { margin: 4px 0; line-height: 1.4; overflow-wrap: anywhere; }
     </style>
   </head>
   <body>
     <canvas id="game"></canvas>
     <div id="info">観測者位置: 読み込み中...</div>
+    <button id="journal-toggle" type="button" aria-expanded="false" aria-controls="journal">記録</button>
+    <section id="journal" aria-label="世界の記録" hidden>
+      <header class="journal-header">
+        <strong>WORLD RECORDS</strong>
+        <button id="journal-close" type="button">閉じる</button>
+      </header>
+      <nav class="journal-tabs" aria-label="記録の種類">
+        <button id="journal-history" class="active" type="button">世界の更新</button>
+        <button id="journal-diary" type="button">AI日記</button>
+      </nav>
+      <div id="journal-content"></div>
+    </section>
     <div id="inspect"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
