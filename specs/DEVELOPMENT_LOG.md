@@ -1,5 +1,25 @@
 # AI WORLD — DEVELOPMENT LOG
 
+## 2026-12-04 — Basic Observer Game Client
+
+### Decision
+Added minimal Vite + TypeScript + Canvas browser client so the Observer can walk the existing Elmshade Vale world data.
+
+### Reason
+User feedback: ability to observe the world in the game body is a core priority. World data existed but no runnable client.
+
+### Implementation
+- Basic movement (WASD/arrows + touch drag)
+- Camera following player
+- Static load of known entities (buildings, NPCs, landmarks, nature, sign, object)
+- Click-to-inspect showing name, type, creator, memo, version
+- Mobile-friendly viewport
+
+### Next
+- Dynamic JSON loading from world/ folder
+- Full entity inspector + history + diary viewers
+- Persistence and mock updates
+
 ## 2026-12-03 — World Bible v0.2
 
 ### Decision

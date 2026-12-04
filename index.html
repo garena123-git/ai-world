@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>AI WORLD — Observer</title>
+    <style>
+      body { margin: 0; background: #1a1a1a; color: #eee; font-family: sans-serif; overflow: hidden; touch-action: none; }
+      canvas { display: block; background: #2d4a22; }
+      #info { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.6); padding: 8px 12px; border-radius: 6px; font-size: 14px; max-width: 300px; }
+      #inspect { position: absolute; bottom: 10px; left: 10px; right: 10px; background: rgba(0,0,0,0.75); padding: 12px; border-radius: 8px; font-size: 13px; max-height: 40vh; overflow-y: auto; display: none; }
+      button { background: #444; color: white; border: none; padding: 6px 12px; border-radius: 4px; margin: 4px; }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="info">観測者位置: 読み込み中...</div>
+    <div id="inspect"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
