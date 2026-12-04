@@ -57,6 +57,7 @@ export class Game {
   private entities: Entity[] = [];
   private keys: Record<string, boolean> = {};
   private pointerStart: { x: number; y: number } | null = null;
+  private suppressNextClick = false;
   private regionId = '';
   private regionName = 'AI WORLD';
   private worldBounds: WorldBounds = { minX: 0, minY: 0, maxX: 800, maxY: 600 };
@@ -137,13 +138,17 @@ export class Game {
 
   private onPointerDown(event: PointerEvent) {
     this.pointerStart = { x: event.clientX, y: event.clientY };
+    this.suppressNextClick = false;
     this.canvas.setPointerCapture(event.pointerId);
   }
 
   private onPointerMove(event: PointerEvent) {
     if (!this.pointerStart || event.buttons === 0) return;
-    const dx = (event.clientX - this.pointerStart.x) * 0.15;
-    const dy = (event.clientY - this.pointerStart.y) * 0.15;
+    const rawDx = event.clientX - this.pointerStart.x;
+    const rawDy = event.clientY - this.pointerStart.y;
+    if (Math.abs(rawDx) + Math.abs(rawDy) > 8) this.suppressNextClick = true;
+    const dx = rawDx * 0.15;
+    const dy = rawDy * 0.15;
     this.player.x += dx;
     this.player.y += dy;
     this.pointerStart = { x: event.clientX, y: event.clientY };
@@ -157,6 +162,10 @@ export class Game {
   }
 
   private onClick(event: MouseEvent) {
+    if (this.suppressNextClick) {
+      this.suppressNextClick = false;
+      return;
+    }
     const rect = this.canvas.getBoundingClientRect();
     const worldX = event.clientX - rect.left + this.camera.x;
     const worldY = event.clientY - rect.top + this.camera.y;
