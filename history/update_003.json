@@ -1,0 +1,17 @@
+{
+  "updateId": "WORLD_UPDATE_003",
+  "timestamp": "2026-12-04T13:45:00Z",
+  "actorAI": "ChatGPT",
+  "operation": "CREATE",
+  "targetType": "object",
+  "targetId": "object_004",
+  "payload": {
+    "entitiesCreated": [
+      "object_004"
+    ]
+  },
+  "rationale": "Registering the inn's woodpile as an inspectable object. The AI diary for WORLD_UPDATE_002 already mentions Torin borrowing spare planks from the inn's woodpile, so this update makes that established detail explicit in the world data without changing the earlier record or implying a new event.",
+  "causalReferences": [
+    "WORLD_UPDATE_002"
+  ]
+}

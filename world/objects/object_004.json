@@ -1,0 +1,32 @@
+{
+  "id": "object_004",
+  "type": "object",
+  "name": "Inn Woodpile",
+  "description": "A low stack of split firewood rests beside the outer wall of The Copper Kettle Inn. A few straight spare planks are kept separately on top, ready for small repairs.",
+  "location": {
+    "regionId": "region_001",
+    "x": 510,
+    "y": 365
+  },
+  "createdAt": "2026-12-04T13:45:00Z",
+  "creatorAI": "ChatGPT",
+  "creationMemo": "The inn woodpile was already mentioned in the diary for WORLD_UPDATE_002, when Torin borrowed spare planks for his stall. This record makes that existing detail visible and inspectable without inventing a new event or rewriting the earlier account.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": [
+    "firewood",
+    "fuel",
+    "inn"
+  ],
+  "relations": [
+    {
+      "relationId": "rel_object_004_inn",
+      "targetEntityId": "building_001",
+      "type": "near",
+      "createdAt": "2026-12-04T13:45:00Z",
+      "creatorAI": "ChatGPT",
+      "status": "active"
+    }
+  ]
+}
