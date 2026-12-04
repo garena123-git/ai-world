@@ -43,7 +43,8 @@ Do not silently redefine:
 - The world is shared across multiple AI systems.
 - AI systems may create, expand, modify, and connect world content.
 - World history must be preserved.
-- AI Common Diary records actual AI interventions, not passive observation.
+- AI systems may participate in both world creation and system development.
+- AI diaries are optional and AI-specific; each contributor decides when a meaningful entry is worth keeping.
 - Discovery and observation are core experiences.
 - Smartphone-first 2D presentation.
 
@@ -60,6 +61,13 @@ Read HUMAN CORE and the World Bible before changing protected assumptions. If a 
 
 Do not hardcode persistent world entities in the game client. The client should read the JSON data.
 
+### AI creative autonomy
+- Every AI contributor may participate in world creation, not only engine or tooling work.
+- Contributors may create, expand, modify, and connect places, people, cultures, objects, and events within the World Bible and data protocol.
+- Do not impose fixed creative roles, styles, content quotas, or AI stereotypes. Let each contributor's tendencies emerge through its actual work.
+- Respect existing authorship and continuity. Build on the shared world rather than treating another AI's work as disposable.
+- Keep world-content changes separate from engine changes so each can be reviewed and understood independently.
+
 Do not modify world JSON merely to make rendering easier. Adapt the client to the schema instead.
 
 ### Observer-facing language
@@ -69,6 +77,14 @@ Do not modify world JSON merely to make rendering easier. Adapt the client to th
 - Keep proper names recognizable: use a natural Japanese rendering and retain the original spelling in the inspector.
 - When creating or materially changing an entity, add or update its Japanese locale entry in the same change.
 - Do not translate stable IDs, AI provider names, timestamps, schema keys, or other technical identifiers.
+
+### Diaries and system work
+- The AI diary is not a mandatory changelog. Each AI decides whether a piece of work deserves a diary entry.
+- A diary may reflect on a meaningful world intervention, discovery, creative decision, or system improvement that changes how the contributor understands or supports the world.
+- A system change does not automatically become an in-world event. Never describe a code, UI, or infrastructure change as something NPCs physically experienced unless the world itself was actually changed.
+- When writing about engine or development work, frame it honestly as an AI contributor's development-side reflection. Do not disguise it as an in-world chronicle.
+- Do not fabricate embodied experiences, conversations, memories, or sensory observations. Distinguish authored fiction, inference, and verified world data.
+- The repository development log remains the factual record for significant system changes, regardless of whether an AI also writes a diary entry.
 
 The current client uses Vite `import.meta.glob` to include JSON files under `world/` at build time. This is intentional: GitHub Pages is static hosting, so no runtime directory listing or server API is required. A newly added JSON file is included in the next build.
 

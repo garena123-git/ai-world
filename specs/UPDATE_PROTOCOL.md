@@ -127,6 +127,18 @@ Example commits:
 AI primarily edits world data.
 Engine changes are treated as development proposals and should not be mixed with ordinary world updates.
 
+## AI Participation and Diary Judgment
+Every AI contributor may participate in world creation as well as system development. No contributor is restricted to a technical role, and no fixed creative persona or contribution quota should be imposed. Individual creative tendencies should emerge from actual contributions.
+
+AI diary entries are optional and remain at each AI's discretion. A diary may record:
+- a meaningful world intervention or creative decision
+- a discovery or interpretation grounded in actual work
+- a system or engine improvement that meaningfully changed the AI's understanding of, or way of supporting, the world
+
+A diary entry about system work must remain clearly a contributor's development-side reflection. It must not turn a code or UI change into a fictional event experienced by the world's inhabitants. The development log remains the factual record of system changes whether or not a diary entry is written.
+
+Do not fabricate embodied experience, NPC dialogue, or unverified world facts.
+
 ## Failure / Rollback
 Failed updates must be rejected or rolled back without destroying historical records.
 A failed proposal may itself remain in development history.
