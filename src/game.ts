@@ -21,8 +21,6 @@ export class Game {
   private entities: Entity[] = [];
   private keys: Record<string, boolean> = {};
   private touchStart: { x: number; y: number } | null = null;
-  private selected: Entity | null = null;
-  private tileSize = 32;
 
   constructor(canvas: HTMLCanvasElement, infoEl: HTMLElement, inspectEl: HTMLElement) {
     this.canvas = canvas;
@@ -86,10 +84,8 @@ export class Game {
     const worldY = (e.clientY - rect.top) + this.camera.y;
     const hit = this.entities.find(ent => Math.abs(ent.x - worldX) < 40 && Math.abs(ent.y - worldY) < 40);
     if (hit) {
-      this.selected = hit;
       this.showInspect(hit);
     } else {
-      this.selected = null;
       this.inspectEl.style.display = 'none';
     }
   }
