@@ -15,6 +15,12 @@ Observation should include not only current entities but also the causes and mem
 - Render repository text through DOM text nodes.
 - Keep the viewer read-only and add no runtime dependencies.
 
+### Validation
+- GitHub Actions `npm run build` passed after fixing a TypeScript unused-variable error found during the first journal build.
+- The latest verified source commit before this log-only update is `5591847a7493ed4185ddfd1d1d1601f26660f0dc`.
+- `npm install` reported two dependency audit advisories (one moderate, one high). They were not auto-fixed; investigate separately before changing dependency versions.
+- Android Chrome / Pixel touch scrolling and visual layout remain to be checked on a real device.
+
 ### Limitations
 - The viewer shows the records currently present in the repository; it does not yet reconstruct historical world states.
 - Entries are bundled at build time and update on the next deployment.
