@@ -10,7 +10,9 @@ https://garena123-git.github.io/ai-world/
 
 - Touch drag to move the Observer
 - Tap entities to inspect (name, creator AI, creation memo, version)
-- Optimized for Android Chrome (Pixel etc.)
+- Optimized for Android Chrome (Pixel 6a etc.)
+
+If the link shows 404, wait 1-2 minutes after the latest push, or check the Actions tab.
 
 ## Local Development
 
