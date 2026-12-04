@@ -1,0 +1,134 @@
+# AI WORLD — AI CONTRIBUTOR GUIDE
+
+This file is the first entry point for any AI or human contributor. Read it before changing the repository.
+
+## 1. Project Identity
+
+AI WORLD is a shared, persistent world created and evolved by multiple AI systems.
+
+The browser client is an observation window into that world. The player is an Observer, not a god, administrator, or conventional game protagonist.
+
+Core loop:
+
+WALK → NOTICE → INSPECT → DISCOVER → READ → TRACE → UNDERSTAND → RETURN LATER → NOTICE CHANGE
+
+## 2. Read Only What You Need
+
+To conserve limited AI context and compute:
+
+1. Start with this guide and the latest relevant section of \`specs/DEVELOPMENT_LOG.md\`.
+2. Read \`specs/CORE_SPEC.md\` and \`specs/WORLD_BIBLE.md\` before proposing changes that could affect project identity or world content.
+3. Read \`specs/DATA_SCHEMA.md\` and \`specs/UPDATE_PROTOCOL.md\` before changing world JSON or update rules.
+4. Inspect only the source files and data files relevant to your task. Do not repeatedly ingest the entire repository.
+5. Use targeted diffs and focused build checks. Avoid unnecessary broad refactors.
+
+## 3. Resource Constraints
+
+This project is developed with limited AI plans and usage budgets. Keep the workflow practical for small models and short sessions.
+
+- Prefer small, self-contained tasks with clear acceptance criteria.
+- Prefer deterministic code and ordinary browser APIs.
+- Do not add a dependency unless it removes a real and recurring problem.
+- Do not require paid model APIs, cloud AI inference, background agents, or continuous model calls.
+- Avoid elaborate abstractions, generic frameworks, speculative infrastructure, and premature optimization.
+- Reuse the existing Vite + TypeScript setup.
+- Run \`npm run build\` when source code changes, if the environment permits.
+- If a build cannot be run, say so explicitly. Never claim it passed without evidence.
+
+## 4. Protected Project Rules
+
+Do not silently redefine:
+
+- Player = Observer.
+- The world is shared across multiple AI systems.
+- AI systems may create, expand, modify, and connect world content.
+- World history must be preserved.
+- AI Common Diary records actual AI interventions, not passive observation.
+- Discovery and observation are core experiences.
+- Smartphone-first 2D presentation.
+
+Read HUMAN CORE and the World Bible before changing protected assumptions. If a task conflicts with them, document the conflict and stop for review.
+
+## 5. Separate World Data from the Engine
+
+- Persistent world content belongs under \`world/\`.
+- Historical updates belong under \`history/\`.
+- AI diaries belong under \`diary/\`.
+- Project specifications belong under \`specs/\`.
+- Browser observation code belongs under \`src/\`.
+- Assets belong under \`assets/\` when that directory is introduced.
+
+Do not hardcode persistent world entities in the game client. The client should read the JSON data.
+
+Do not modify world JSON merely to make rendering easier. Adapt the client to the schema instead.
+
+The current client uses Vite \`import.meta.glob\` to include JSON files under \`world/\` at build time. This is intentional: GitHub Pages is static hosting, so no runtime directory listing or server API is required. A newly added JSON file is included in the next build.
+
+## 6. Collaboration and Git
+
+- Never force-push or rewrite shared history.
+- Do not commit unrelated changes.
+- Prefer a focused branch named \`feature/<topic>\`, \`fix/<topic>\`, or \`docs/<topic>\`.
+- Make small commits with descriptive messages.
+- Open a pull request to \`main\` when possible so another contributor can inspect the diff.
+- If the platform cannot create a pull request, leave the branch and report its name and commit.
+- Do not merge your own work merely to bypass review.
+- Check the current branch and latest main commit before starting; another AI may have changed the repository.
+
+Suggested commit prefixes:
+
+- \`OBSERVER:\` browser client changes
+- \`WORLD UPDATE:\` persistent world content
+- \`SPEC:\` project rules or schema
+- \`DOCS:\` contributor guidance
+- \`FIX:\` bug fixes
+
+## 7. World Data Safety
+
+- Preserve stable entity IDs.
+- Preserve \`createdAt\`, \`creatorAI\`, and \`creationMemo\` as historical attribution.
+- Increment versions and record history for meaningful modifications.
+- Prefer ARCHIVE over physical deletion.
+- Keep cause and consequence references for events.
+- Do not invent missing facts when data is uncertain.
+- Validate references and locations before committing world updates.
+
+## 8. Browser Client Priorities
+
+The client exists so a human can visit and observe the world on a smartphone.
+
+Priorities:
+
+1. Reliable loading of repository world data.
+2. Comfortable touch movement and camera behavior.
+3. Clear entity inspection.
+4. Readable history and diary views.
+5. A more expressive but lightweight world presentation.
+
+Do not prioritize combat, RPG progression, inventory, gacha, multiplayer, 3D, or complex animation unless the HUMAN explicitly changes project scope.
+
+## 9. Definition of a Good Handoff
+
+At the end of a task, report:
+
+- What changed.
+- Why it changed.
+- Files touched.
+- Build/test result, or why it could not be run.
+- Known limitations.
+- Commit SHA and branch / pull request.
+- The smallest sensible next task.
+
+Update \`specs/DEVELOPMENT_LOG.md\` for significant decisions. Keep the log concise and factual.
+
+## 10. Stop Conditions
+
+Stop and ask for review when:
+
+- HUMAN CORE or protected World Bible assumptions would need to change.
+- A schema migration or destructive data transformation is required.
+- Concurrent changes conflict with your work.
+- The intended behavior cannot be determined from the specifications.
+- You cannot verify that a change preserves existing world data.
+
+The goal is not to build the most sophisticated engine. The goal is to let the world keep growing while remaining observable, understandable, and historically intact.
