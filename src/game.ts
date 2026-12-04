@@ -613,9 +613,42 @@ export class Game {
         ctx.lineTo(sx + 10, sy - 2);
         ctx.stroke();
       } else if (entity.id === 'object_002') {
+        // Stone bench in the grove.
         ctx.fillRect(sx - 12, sy - 4, 24, 8);
         ctx.fillRect(sx - 9, sy + 4, 3, 8);
         ctx.fillRect(sx + 6, sy + 4, 3, 8);
+      } else if (entity.id === 'object_004') {
+        // A low, tidy pile of split wood and spare boards beside the inn.
+        ctx.fillStyle = 'rgba(26,28,18,0.28)';
+        ctx.beginPath();
+        ctx.ellipse(sx + 1, sy + 7, 19, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const logs = [
+          { x: -7, y: -7, length: 25, angle: -0.12, color: '#8d603d' },
+          { x: 4, y: 0, length: 28, angle: 0.08, color: '#a9794c' },
+          { x: -4, y: 7, length: 23, angle: -0.06, color: '#765035' },
+        ];
+        for (const log of logs) {
+          ctx.save();
+          ctx.translate(sx + log.x, sy + log.y);
+          ctx.rotate(log.angle);
+          ctx.fillStyle = '#513b2b';
+          ctx.fillRect(-log.length / 2 - 1, -4, log.length + 2, 8);
+          ctx.fillStyle = log.color;
+          ctx.fillRect(-log.length / 2, -3, log.length, 6);
+          ctx.fillStyle = '#c99a67';
+          ctx.fillRect(-log.length / 2, -3, 3, 6);
+          ctx.fillStyle = '#69472f';
+          ctx.fillRect(log.length / 2 - 3, -3, 3, 6);
+          ctx.restore();
+        }
+
+        // Two spare planks are kept separately on top of the fuel wood.
+        ctx.fillStyle = '#c0925c';
+        ctx.fillRect(sx - 8, sy - 12, 21, 3);
+        ctx.fillStyle = '#e0b77c';
+        ctx.fillRect(sx - 8, sy - 12, 21, 1);
       } else {
         ctx.fillRect(sx - 3, sy - 12, 6, 24);
         ctx.fillStyle = '#e9d39a';
