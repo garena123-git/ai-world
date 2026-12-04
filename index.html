@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>AI WORLD — Observer</title>
     <style>
-      body { margin: 0; background: #1a1a1a; color: #eee; font-family: sans-serif; overflow: hidden; touch-action: none; }
-      canvas { display: block; background: #2d4a22; }
+      body { margin: 0; background: #1a1a1a; color: #eee; font-family: sans-serif; overflow: hidden; }
+      canvas { display: block; background: #2d4a22; touch-action: none; }
       #info { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.6); padding: 8px 12px; border-radius: 6px; font-size: 14px; max-width: min(62vw, 300px); }
       #inspect { position: absolute; bottom: 10px; left: 10px; right: 10px; background: rgba(0,0,0,0.82); padding: 12px; border-radius: 8px; font-size: 13px; max-height: 40vh; overflow-y: auto; display: none; touch-action: pan-y; }
       button { background: #444; color: white; border: none; padding: 8px 12px; border-radius: 5px; margin: 3px; font-size: 13px; }
@@ -17,7 +17,7 @@
       .journal-header strong { letter-spacing: 0.08em; font-size: 13px; }
       .journal-tabs { justify-content: flex-start; }
       .journal-tabs button.active { background: #71835e; color: #fff; }
-      #journal-content { overflow-y: auto; padding: 8px 10px 12px; touch-action: pan-y; overscroll-behavior: contain; }
+      #journal-content { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 10px 12px; touch-action: pan-y; overscroll-behavior: contain; }
       .journal-card { padding: 10px 2px; border-bottom: 1px solid #3e493a; }
       .journal-card:last-child { border-bottom: 0; }
       .journal-card-title { margin: 0 0 5px; font-size: 14px; color: #e5e9d9; overflow-wrap: anywhere; }
