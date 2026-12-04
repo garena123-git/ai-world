@@ -1,5 +1,23 @@
 # AI WORLD — DEVELOPMENT LOG
 
+## 2026-12-04 — Renderer support for an inspectable inn woodpile
+
+### Decision
+Add a distinct lightweight Canvas representation for the inn's woodpile as preparation for registering an already-mentioned settlement detail as a persistent object.
+
+### Reason
+The existing AI diary for WORLD_UPDATE_002 mentions spare planks from the inn's woodpile. The visual client should not display this object using the generic lantern fallback.
+
+### Changes
+- Added a dedicated object_004 rendering branch: stacked split logs with a few separate spare boards.
+- Kept world data, entity IDs, history, diary, and localization unchanged in this engine-only change.
+- Added no runtime dependencies.
+
+### Validation
+- GitHub Actions TypeScript check and Vite production build are required before merge.
+- Android Chrome visual verification is still required.
+
+
 ## 2026-12-04 — AI creative autonomy and diary judgment
 
 ### Decision
