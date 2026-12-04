@@ -56,7 +56,7 @@ export class Game {
   private camera = { x: 0, y: 0 };
   private entities: Entity[] = [];
   private keys: Record<string, boolean> = {};
-  private touchStart: { x: number; y: number } | null = null;
+  private pointerStart: { x: number; y: number } | null = null;
   private regionId = '';
   private regionName = 'AI WORLD';
   private worldBounds: WorldBounds = { minX: 0, minY: 0, maxX: 800, maxY: 600 };
@@ -76,10 +76,10 @@ export class Game {
     window.addEventListener('keyup', (event) => {
       this.keys[event.key.toLowerCase()] = false;
     });
-    canvas.addEventListener('touchstart', (event) => this.onTouchStart(event), { passive: false });
-    canvas.addEventListener('touchmove', (event) => this.onTouchMove(event), { passive: false });
-    canvas.addEventListener('touchend', () => (this.touchStart = null));
-    canvas.addEventListener('touchcancel', () => (this.touchStart = null));
+    canvas.addEventListener('pointerdown', (event) => this.onPointerDown(event));
+    canvas.addEventListener('pointermove', (event) => this.onPointerMove(event));
+    canvas.addEventListener('pointerup', (event) => this.onPointerEnd(event));
+    canvas.addEventListener('pointercancel', (event) => this.onPointerEnd(event));
     canvas.addEventListener('click', (event) => this.onClick(event));
     this.loadWorld();
   }
@@ -135,23 +135,25 @@ export class Game {
       this.regionName + ' — ' + this.entities.length + '件のエンティティを読み込みました';
   }
 
-  private onTouchStart(event: TouchEvent) {
-    event.preventDefault();
-    const touch = event.touches[0];
-    if (!touch) return;
-    this.touchStart = { x: touch.clientX, y: touch.clientY };
+  private onPointerDown(event: PointerEvent) {
+    this.pointerStart = { x: event.clientX, y: event.clientY };
+    this.canvas.setPointerCapture(event.pointerId);
   }
 
-  private onTouchMove(event: TouchEvent) {
-    event.preventDefault();
-    if (!this.touchStart) return;
-    const touch = event.touches[0];
-    if (!touch) return;
-    const dx = (touch.clientX - this.touchStart.x) * 0.15;
-    const dy = (touch.clientY - this.touchStart.y) * 0.15;
+  private onPointerMove(event: PointerEvent) {
+    if (!this.pointerStart || event.buttons === 0) return;
+    const dx = (event.clientX - this.pointerStart.x) * 0.15;
+    const dy = (event.clientY - this.pointerStart.y) * 0.15;
     this.player.x += dx;
     this.player.y += dy;
-    this.touchStart = { x: touch.clientX, y: touch.clientY };
+    this.pointerStart = { x: event.clientX, y: event.clientY };
+  }
+
+  private onPointerEnd(event: PointerEvent) {
+    this.pointerStart = null;
+    if (this.canvas.hasPointerCapture(event.pointerId)) {
+      this.canvas.releasePointerCapture(event.pointerId);
+    }
   }
 
   private onClick(event: MouseEvent) {
