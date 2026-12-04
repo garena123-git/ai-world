@@ -257,64 +257,323 @@ export class Game {
     this.camera.y = this.player.y - this.canvas.height / 2;
   }
 
+  private drawTerrain() {
+    const { ctx, canvas, camera } = this;
+    ctx.fillStyle = '#496b3b';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // A restrained, deterministic grass texture: stable between frames and devices.
+    for (let y = Math.floor((camera.y - 40) / 34) * 34; y < camera.y + canvas.height + 40; y += 34) {
+      for (let x = Math.floor((camera.x - 40) / 38) * 38; x < camera.x + canvas.width + 40; x += 38) {
+        const seed = Math.abs(Math.floor(x * 17 + y * 31)) % 11;
+        ctx.fillStyle = seed % 3 === 0 ? 'rgba(190,210,130,0.10)' : 'rgba(24,55,28,0.09)';
+        ctx.fillRect(x - camera.x + (seed * 3), y - camera.y + (seed % 5), 2 + (seed % 2), 2);
+      }
+    }
+
+    // Main dirt road and the worn footpath connecting the grove to the inn.
+    const path = (points: Array<[number, number]>, width: number) => {
+      ctx.beginPath();
+      ctx.moveTo(points[0][0] - camera.x, points[0][1] - camera.y);
+      for (let i = 1; i < points.length; i += 3) {
+        const c1 = points[i];
+        const c2 = points[i + 1] ?? points[i];
+        const end = points[i + 2] ?? points[i + 1] ?? points[i];
+        ctx.bezierCurveTo(
+          c1[0] - camera.x, c1[1] - camera.y,
+          c2[0] - camera.x, c2[1] - camera.y,
+          end[0] - camera.x, end[1] - camera.y,
+        );
+      }
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#5b4630';
+      ctx.lineWidth = width + 8;
+      ctx.stroke();
+      ctx.strokeStyle = '#b79a69';
+      ctx.lineWidth = width;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(238,215,165,0.22)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    };
+
+    path([[160, 450], [195, 420], [240, 395], [285, 370], [330, 345], [385, 330], [435, 320]], 34);
+    path([[435, 320], [410, 285], [380, 245], [350, 220], [325, 190]], 15);
+    path([[325, 190], [315, 175], [300, 155], [282, 138]], 10);
+
+    // Small clearings around the settlement keep the ground from reading as a flat grid.
+    ctx.fillStyle = 'rgba(185,194,117,0.16)';
+    ctx.beginPath();
+    ctx.ellipse(330 - camera.x, 190 - camera.y, 74, 46, -0.25, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(445 - camera.x, 330 - camera.y, 92, 60, 0.12, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  private drawTree(x: number, y: number, scale = 1, old = false) {
+    const { ctx, camera } = this;
+    const sx = x - camera.x;
+    const sy = y - camera.y;
+    ctx.fillStyle = 'rgba(20,35,18,0.28)';
+    ctx.beginPath();
+    ctx.ellipse(sx + 4 * scale, sy + 8 * scale, 17 * scale, 10 * scale, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = old ? '#66513a' : '#76583b';
+    ctx.fillRect(sx - 4 * scale, sy - 3 * scale, 8 * scale, 17 * scale);
+    const colors = old ? ['#315c32', '#3f7139', '#547c42'] : ['#2f6538', '#3d7840', '#56884a'];
+    ctx.fillStyle = colors[0];
+    ctx.beginPath();
+    ctx.arc(sx, sy - 8 * scale, (old ? 29 : 19) * scale, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = colors[1];
+    ctx.beginPath();
+    ctx.arc(sx - 10 * scale, sy - 12 * scale, (old ? 18 : 13) * scale, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = colors[2];
+    ctx.beginPath();
+    ctx.arc(sx + 10 * scale, sy - 15 * scale, (old ? 17 : 12) * scale, 0, Math.PI * 2);
+    ctx.fill();
+    if (old) {
+      ctx.strokeStyle = 'rgba(210,190,135,0.35)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy - 4 * scale);
+      ctx.lineTo(sx + 3 * scale, sy + 8 * scale);
+      ctx.stroke();
+    }
+  }
+
+  private drawGrove() {
+    const trees: Array<[number, number, number]> = [
+      [282, 164, 0.92], [316, 151, 1.05], [350, 174, 0.88],
+      [294, 202, 0.82], [337, 213, 0.92], [365, 198, 0.72],
+      [260, 190, 0.7],
+    ];
+    for (const [x, y, scale] of trees) this.drawTree(x, y, scale);
+  }
+
+  private drawBuilding(entity: Entity) {
+    const { ctx, camera } = this;
+    const x = entity.x - camera.x;
+    const y = entity.y - camera.y;
+    const isInn = entity.id === 'building_001';
+    const w = isInn ? 58 : 48;
+    const h = isInn ? 42 : 30;
+
+    ctx.fillStyle = 'rgba(20,25,16,0.28)';
+    ctx.beginPath();
+    ctx.ellipse(x + 3, y + 15, w * 0.72, h * 0.45, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (isInn) {
+      // Stone foundation and timber walls.
+      ctx.fillStyle = '#8b8067';
+      ctx.fillRect(x - w / 2, y - h / 2 + 8, w, h - 5);
+      ctx.fillStyle = '#9a6944';
+      ctx.fillRect(x - w / 2 + 4, y - h / 2 + 10, w - 8, h - 10);
+      ctx.fillStyle = '#51352b';
+      ctx.beginPath();
+      ctx.moveTo(x - w / 2 - 7, y - h / 2 + 10);
+      ctx.lineTo(x, y - h / 2 - 18);
+      ctx.lineTo(x + w / 2 + 7, y - h / 2 + 10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#c18b55';
+      ctx.fillRect(x - 5, y + 1, 10, 18);
+      ctx.fillStyle = '#d7b36b';
+      ctx.fillRect(x + 17, y - 8, 9, 8);
+      ctx.fillStyle = '#c6c0a4';
+      ctx.fillRect(x - w / 2 + 7, y - 5, 8, 9);
+      // Copper kettle sign above the entrance.
+      ctx.strokeStyle = '#c58b43';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x, y - h / 2 - 17);
+      ctx.lineTo(x, y - h / 2 - 9);
+      ctx.stroke();
+      ctx.fillStyle = '#c58b43';
+      ctx.beginPath();
+      ctx.arc(x, y - h / 2 - 5, 5, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      // Merchant's stall: counter, canvas canopy and support posts.
+      ctx.fillStyle = '#795236';
+      ctx.fillRect(x - w / 2, y - 2, w, h / 2);
+      ctx.fillStyle = '#d2b27a';
+      ctx.fillRect(x - w / 2 - 3, y - h / 2, w + 6, 9);
+      ctx.fillStyle = '#a64f3e';
+      ctx.beginPath();
+      ctx.moveTo(x - w / 2 - 5, y - h / 2 + 8);
+      ctx.lineTo(x + w / 2 + 5, y - h / 2 + 8);
+      ctx.lineTo(x + w / 2, y + 2);
+      ctx.lineTo(x - w / 2, y + 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#d8c18f';
+      ctx.fillRect(x - w / 2 + 3, y + 3, w - 6, 5);
+      ctx.fillStyle = '#4d3929';
+      ctx.fillRect(x - w / 2 + 5, y - h / 2 + 5, 3, h / 2 + 5);
+      ctx.fillRect(x + w / 2 - 8, y - h / 2 + 5, 3, h / 2 + 5);
+      ctx.fillStyle = '#b98b52';
+      ctx.fillRect(x - 9, y + 6, 8, 8);
+      ctx.fillRect(x + 3, y + 5, 9, 9);
+    }
+  }
+
+  private drawNpc(entity: Entity) {
+    const { ctx, camera } = this;
+    const x = entity.x - camera.x;
+    const y = entity.y - camera.y;
+    const palette: Record<string, { coat: string; hair: string; skin: string }> = {
+      npc_001: { coat: '#6b4938', hair: '#9a8060', skin: '#d6ad88' },
+      npc_002: { coat: '#b66b37', hair: '#6a4931', skin: '#e0b58e' },
+      npc_003: { coat: '#58744c', hair: '#6b5038', skin: '#d9b894' },
+    };
+    const colors = palette[entity.id] ?? { coat: '#65718b', hair: '#59483a', skin: '#d6ad88' };
+
+    ctx.fillStyle = 'rgba(18,25,15,0.3)';
+    ctx.beginPath();
+    ctx.ellipse(x, y + 10, 10, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Feet and simple cloak/body silhouette.
+    ctx.fillStyle = '#49372c';
+    ctx.fillRect(x - 6, y + 5, 4, 7);
+    ctx.fillRect(x + 2, y + 5, 4, 7);
+    ctx.fillStyle = colors.coat;
+    ctx.beginPath();
+    ctx.moveTo(x - 8, y - 2);
+    ctx.lineTo(x + 8, y - 2);
+    ctx.lineTo(x + 10, y + 8);
+    ctx.lineTo(x - 10, y + 8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = colors.skin;
+    ctx.beginPath();
+    ctx.arc(x, y - 8, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = colors.hair;
+    ctx.beginPath();
+    ctx.arc(x, y - 11, 6, Math.PI, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(x - 6, y - 11, 3, 8);
+    if (entity.id === 'npc_001') {
+      // Marta's apron.
+      ctx.fillStyle = '#d4c4a1';
+      ctx.fillRect(x - 4, y, 8, 7);
+    } else if (entity.id === 'npc_002') {
+      // Torin's shoulder satchel.
+      ctx.fillStyle = '#d2a65d';
+      ctx.fillRect(x + 6, y - 1, 4, 7);
+    } else if (entity.id === 'npc_003') {
+      // Eira's herb bundle.
+      ctx.fillStyle = '#a7b86a';
+      ctx.beginPath();
+      ctx.arc(x - 9, y + 1, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  private drawEntity(entity: Entity) {
+    const { ctx, camera } = this;
+    const sx = entity.x - camera.x;
+    const sy = entity.y - camera.y;
+
+    if (entity.type === 'building') {
+      this.drawBuilding(entity);
+    } else if (entity.type === 'npc') {
+      this.drawNpc(entity);
+    } else if (entity.type === 'nature') {
+      this.drawGrove();
+    } else if (entity.type === 'landmark' && entity.id === 'landmark_002') {
+      this.drawTree(entity.x, entity.y, 1.35, true);
+    } else if (entity.type === 'landmark') {
+      // The approach road is drawn as terrain; mark its roadside lantern.
+      ctx.fillStyle = '#6a4d31';
+      ctx.fillRect(sx - 3, sy - 12, 6, 25);
+      ctx.fillStyle = '#f1d28a';
+      ctx.fillRect(sx - 5, sy - 15, 10, 8);
+    } else if (entity.type === 'sign') {
+      ctx.fillStyle = '#6b4a2f';
+      ctx.fillRect(sx - 3, sy - 2, 6, 18);
+      ctx.fillStyle = '#c5a46a';
+      ctx.fillRect(sx - 17, sy - 17, 34, 15);
+      ctx.strokeStyle = '#765332';
+      ctx.strokeRect(sx - 17, sy - 17, 34, 15);
+    } else if (entity.type === 'object') {
+      ctx.fillStyle = entity.id === 'object_001' ? '#95613b' : '#8b8b80';
+      if (entity.id === 'object_001') {
+        ctx.fillRect(sx - 10, sy - 10, 20, 20);
+        ctx.strokeStyle = '#d0a36a';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(sx - 10, sy - 10, 20, 20);
+        ctx.beginPath();
+        ctx.moveTo(sx - 10, sy - 2);
+        ctx.lineTo(sx + 10, sy - 2);
+        ctx.stroke();
+      } else if (entity.id === 'object_002') {
+        ctx.fillRect(sx - 12, sy - 4, 24, 8);
+        ctx.fillRect(sx - 9, sy + 4, 3, 8);
+        ctx.fillRect(sx + 6, sy + 4, 3, 8);
+      } else {
+        ctx.fillRect(sx - 3, sy - 12, 6, 24);
+        ctx.fillStyle = '#e9d39a';
+        ctx.fillRect(sx - 6, sy - 15, 12, 8);
+      }
+    } else if (entity.type === 'event') {
+      ctx.fillStyle = '#e8cf65';
+      ctx.beginPath();
+      ctx.moveTo(sx, sy - 10);
+      ctx.lineTo(sx + 10, sy);
+      ctx.lineTo(sx, sy + 10);
+      ctx.lineTo(sx - 10, sy);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    const label = entity.name;
+    ctx.font = entity.type === 'npc' ? '12px sans-serif' : '11px sans-serif';
+    const labelWidth = ctx.measureText(label).width;
+    const labelY = entity.type === 'npc' ? sy - 19 : sy + 29;
+    ctx.fillStyle = 'rgba(22,34,20,0.72)';
+    ctx.fillRect(sx - labelWidth / 2 - 4, labelY - 11, labelWidth + 8, 15);
+    ctx.fillStyle = '#f5f0df';
+    ctx.textAlign = 'center';
+    ctx.fillText(label, sx, labelY);
+    ctx.textAlign = 'start';
+  }
+
   private draw() {
     const { ctx, canvas, camera } = this;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    this.drawTerrain();
 
-    ctx.strokeStyle = '#3a5a32';
-    ctx.lineWidth = 1;
-    for (let x = this.worldBounds.minX; x <= this.worldBounds.maxX; x += 64) {
-      ctx.beginPath();
-      ctx.moveTo(x - camera.x, this.worldBounds.minY - camera.y);
-      ctx.lineTo(x - camera.x, this.worldBounds.maxY - camera.y);
-      ctx.stroke();
-    }
-    for (let y = this.worldBounds.minY; y <= this.worldBounds.maxY; y += 64) {
-      ctx.beginPath();
-      ctx.moveTo(this.worldBounds.minX - camera.x, y - camera.y);
-      ctx.lineTo(this.worldBounds.maxX - camera.x, y - camera.y);
-      ctx.stroke();
-    }
-
-    for (const entity of this.entities) {
-      const sx = entity.x - camera.x;
-      const sy = entity.y - camera.y;
-      ctx.fillStyle = this.getColor(entity.type);
-
-      if (entity.type === 'npc') {
-        ctx.beginPath();
-        ctx.arc(sx, sy, 13, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (entity.type === 'nature') {
-        ctx.beginPath();
-        ctx.arc(sx, sy, 23, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (entity.type === 'event') {
-        ctx.beginPath();
-        ctx.moveTo(sx, sy - 15);
-        ctx.lineTo(sx + 15, sy);
-        ctx.lineTo(sx, sy + 15);
-        ctx.lineTo(sx - 15, sy);
-        ctx.closePath();
-        ctx.fill();
-      } else {
-        ctx.fillRect(sx - 14, sy - 14, 28, 28);
-      }
-
-      ctx.fillStyle = '#fff';
-      ctx.font = '12px sans-serif';
-      ctx.fillText(entity.name, sx - 40, sy - 22);
-    }
+    // Grove trees and buildings are rendered before people and small objects.
+    const ordered = [...this.entities].sort((a, b) => {
+      const layer = (entity: Entity) => entity.type === 'nature' || entity.type === 'building' ? 0
+        : entity.type === 'npc' ? 2 : 1;
+      return layer(a) - layer(b) || a.y - b.y;
+    });
+    for (const entity of ordered) this.drawEntity(entity);
 
     const px = this.player.x - camera.x;
     const py = this.player.y - camera.y;
-    ctx.fillStyle = '#66ccff';
+    ctx.fillStyle = 'rgba(20,35,45,0.35)';
     ctx.beginPath();
-    ctx.arc(px, py, 10, 0, Math.PI * 2);
+    ctx.ellipse(px, py + 7, 9, 4, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.fillStyle = '#4aa7d8';
+    ctx.beginPath();
+    ctx.arc(px, py, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#d5f0ff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
     ctx.fillStyle = '#fff';
     ctx.font = '12px sans-serif';
-    ctx.fillText('Observer', px - 20, py - 16);
+    ctx.textAlign = 'center';
+    ctx.fillText('Observer', px, py - 15);
+    ctx.textAlign = 'start';
 
     this.infoEl.textContent =
       this.regionName +
