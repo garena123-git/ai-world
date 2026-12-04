@@ -62,6 +62,14 @@ Do not hardcode persistent world entities in the game client. The client should 
 
 Do not modify world JSON merely to make rendering easier. Adapt the client to the schema instead.
 
+### Observer-facing language
+- Japanese is the default language for text visible to the human Observer.
+- When a name, description, sign, dialogue, event, or other world-authored text is intentionally shown in another language, show its Japanese translation alongside it.
+- Preserve the original wording. Store Japanese translations in `locales/ja.json`, keyed by stable entity ID; do not overwrite canonical world text just to translate it.
+- Keep proper names recognizable: use a natural Japanese rendering and retain the original spelling in the inspector.
+- When creating or materially changing an entity, add or update its Japanese locale entry in the same change.
+- Do not translate stable IDs, AI provider names, timestamps, schema keys, or other technical identifiers.
+
 The current client uses Vite `import.meta.glob` to include JSON files under `world/` at build time. This is intentional: GitHub Pages is static hosting, so no runtime directory listing or server API is required. A newly added JSON file is included in the next build.
 
 ## 6. Collaboration and Git
