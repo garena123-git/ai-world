@@ -1,5 +1,23 @@
 # AI WORLD — DEVELOPMENT LOG
 
+## 2026-12-04 — GitHub Pages Deployment for Mobile Access
+
+### Decision
+Configured automatic deployment to GitHub Pages so the Observer client can be opened directly in a smartphone browser without local setup.
+
+### Reason
+User is on Pixel 6a and cannot easily run a local Vite server. Direct link access is required for observation.
+
+### Changes
+- Set Vite base path to `/ai-world/`
+- Added GitHub Actions workflow `.github/workflows/deploy.yml` to build and deploy on every push to main
+- Updated README with live URL
+
+### Live URL
+https://garena123-git.github.io/ai-world/
+
+(Note: First deployment may take 1-2 minutes after the workflow runs. Pages must be enabled in repo Settings → Pages → Source: GitHub Actions.)
+
 ## 2026-12-04 — Basic Observer Game Client
 
 ### Decision
