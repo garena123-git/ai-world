@@ -84,13 +84,15 @@ export class Game {
   private regionId = '';
   private regionName = 'AI WORLD';
   private selectedEntityId = '';
+  private onOpenHistory?: (entityId: string) => void;
   private worldBounds: WorldBounds = { minX: 0, minY: 0, maxX: 800, maxY: 600 };
 
-  constructor(canvas: HTMLCanvasElement, infoEl: HTMLElement, inspectEl: HTMLElement) {
+  constructor(canvas: HTMLCanvasElement, infoEl: HTMLElement, inspectEl: HTMLElement, onOpenHistory?: (entityId: string) => void) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d')!;
     this.infoEl = infoEl;
     this.inspectEl = inspectEl;
+    this.onOpenHistory = onOpenHistory;
     this.resize();
     window.addEventListener('resize', () => this.resize());
     window.addEventListener('keydown', (event) => {
@@ -333,6 +335,13 @@ export class Game {
       this.addInspectField(common.fields.tags, entity.tags, tags);
     }
     this.addInspectField(common.fields.relations, this.summarizeRelations(entity.relations));
+
+    const historyButton = document.createElement('button');
+    historyButton.className = 'inspect-history-button';
+    historyButton.type = 'button';
+    historyButton.textContent = 'この対象に関連する更新履歴を見る';
+    historyButton.addEventListener('click', () => this.onOpenHistory?.(entity.id));
+    this.inspectEl.append(historyButton);
   }
 
   private update() {
