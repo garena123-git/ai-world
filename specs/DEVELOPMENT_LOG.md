@@ -1,5 +1,45 @@
 # AI WORLD — DEVELOPMENT LOG
 
+## 2026-12-04 — Observer World Data Loader v1 and AI Contributor Guide
+
+### Decision
+Replace the hardcoded Observer entity list with build-time discovery of JSON files under `world/`. Add a concise contributor guide for multiple AI systems working with limited usage budgets.
+
+### Reason
+The Observer must reflect the shared repository world rather than a manually maintained duplicate. The project also needs a clear, low-cost handoff path so different AI systems can continue work without repeatedly loading the entire repository.
+
+### Changes
+- Added Vite `import.meta.glob` discovery for `world/**/*.json`.
+- Read the active region bounds from its region JSON.
+- Render positioned, non-archived entities belonging to the active region.
+- Include event records with map coordinates as inspectable markers.
+- Expanded the inspector to show common metadata and type-specific fields.
+- Use DOM text nodes for inspected data rather than injecting world-authored strings as HTML.
+- Added `AI_AGENT_GUIDE.md` as the first entry point for AI and human contributors.
+- Updated README with the live Observer, data-loading behavior, and contributor guide.
+
+### Resource Constraints
+- No new runtime dependencies.
+- No external AI API or server.
+- JSON files are bundled at build time; GitHub Pages remains static hosting.
+- A new world JSON file is discovered on the next build without editing a hardcoded entity array.
+
+### Limitations
+- The client currently observes one active region at a time.
+- Entities without numeric location coordinates are not drawn.
+- History and diary viewers are not implemented yet.
+- Build execution must be verified in the branch's CI or local environment before merge.
+
+### Next
+- Inspect the live mobile client on Android Chrome.
+- Then implement a compact entity history / event / diary inspection view.
+
+### Validation Result
+- GitHub Actions `npm run build` completed successfully on the feature branch.
+- TypeScript check and Vite production build both passed.
+- The latest verified source commit is `11a5eee928779b2858e59c4e9ef609c5aa638423`.
+- Pixel / Android Chrome interaction still requires human device verification.
+
 ## 2026-12-04 — GitHub Pages Deployment for Mobile Access
 
 ### Decision

@@ -1,14 +1,50 @@
-interface Entity {
+interface WorldRecord {
+  [key: string]: unknown;
+}
+
+interface Entity extends WorldRecord {
   id: string;
   type: string;
   name: string;
-  description?: string;
   x: number;
   y: number;
-  creatorAI?: string;
-  creationMemo?: string;
-  version?: number;
-  status?: string;
+}
+
+interface WorldBounds {
+  minX: number;
+  minY: number;
+  maxX: number;
+  maxY: number;
+}
+
+const worldFiles = import.meta.glob('../world/**/*.json', {
+  eager: true,
+  import: 'default',
+}) as Record<string, unknown>;
+
+function isRecord(value: unknown): value is WorldRecord {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function displayValue(value: unknown): string {
+  if (value === undefined || value === null || value === '') return '';
+  if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
+    return String(value);
+  }
+  if (Array.isArray(value)) {
+    return value.map((item) => displayValue(item)).filter(Boolean).join(', ');
+  }
+  if (isRecord(value)) {
+    return Object.entries(value)
+      .map(([key, item]) => key + ': ' + displayValue(item))
+      .filter((item) => !item.endsWith(': '))
+      .join(' / ');
+  }
+  return '';
+}
+
+function getNumber(value: unknown, fallback: number): number {
+  return typeof value === 'number' && Number.isFinite(value) ? value : fallback;
 }
 
 export class Game {
@@ -20,7 +56,11 @@ export class Game {
   private camera = { x: 0, y: 0 };
   private entities: Entity[] = [];
   private keys: Record<string, boolean> = {};
-  private touchStart: { x: number; y: number } | null = null;
+  private pointerStart: { x: number; y: number } | null = null;
+  private suppressNextClick = false;
+  private regionId = '';
+  private regionName = 'AI WORLD';
+  private worldBounds: WorldBounds = { minX: 0, minY: 0, maxX: 800, maxY: 600 };
 
   constructor(canvas: HTMLCanvasElement, infoEl: HTMLElement, inspectEl: HTMLElement) {
     this.canvas = canvas;
@@ -29,12 +69,19 @@ export class Game {
     this.inspectEl = inspectEl;
     this.resize();
     window.addEventListener('resize', () => this.resize());
-    window.addEventListener('keydown', (e) => this.keys[e.key.toLowerCase()] = true);
-    window.addEventListener('keyup', (e) => this.keys[e.key.toLowerCase()] = false);
-    canvas.addEventListener('touchstart', (e) => this.onTouchStart(e), { passive: false });
-    canvas.addEventListener('touchmove', (e) => this.onTouchMove(e), { passive: false });
-    canvas.addEventListener('touchend', () => this.touchStart = null);
-    canvas.addEventListener('click', (e) => this.onClick(e));
+    window.addEventListener('keydown', (event) => {
+      const key = event.key.toLowerCase();
+      this.keys[key] = true;
+      if (key.startsWith('arrow')) event.preventDefault();
+    });
+    window.addEventListener('keyup', (event) => {
+      this.keys[event.key.toLowerCase()] = false;
+    });
+    canvas.addEventListener('pointerdown', (event) => this.onPointerDown(event));
+    canvas.addEventListener('pointermove', (event) => this.onPointerMove(event));
+    canvas.addEventListener('pointerup', (event) => this.onPointerEnd(event));
+    canvas.addEventListener('pointercancel', (event) => this.onPointerEnd(event));
+    canvas.addEventListener('click', (event) => this.onClick(event));
     this.loadWorld();
   }
 
@@ -43,75 +90,169 @@ export class Game {
     this.canvas.height = window.innerHeight;
   }
 
-  private async loadWorld() {
-    // Minimal static load of known entities for immediate observation
-    // Future: fetch from /world/*.json or import
-    this.entities = [
-      { id: 'building_001', type: 'building', name: 'The Copper Kettle Inn', description: 'A modest timber-and-stone inn.', x: 450, y: 320, creatorAI: 'Grok', creationMemo: 'Central gathering building.', version: 1, status: 'active' },
-      { id: 'building_002', type: 'building', name: "Hale's Goods Stall", description: 'Simple wooden stall with canvas awning.', x: 420, y: 305, creatorAI: 'Grok', creationMemo: 'Permanent stall for Torin.', version: 1, status: 'active' },
-      { id: 'npc_001', type: 'npc', name: 'Marta Voss', description: 'Innkeeper of The Copper Kettle.', x: 460, y: 330, creatorAI: 'Grok', version: 1, status: 'active' },
-      { id: 'npc_002', type: 'npc', name: 'Torin Hale', description: 'Traveling merchant.', x: 400, y: 300, creatorAI: 'Grok', version: 1, status: 'active' },
-      { id: 'npc_003', type: 'npc', name: 'Eira Moss', description: 'Path-tender and herbalist.', x: 300, y: 200, creatorAI: 'Grok', version: 1, status: 'active' },
-      { id: 'landmark_001', type: 'landmark', name: 'The Approach Road', x: 180, y: 450, creatorAI: 'Grok', version: 1 },
-      { id: 'landmark_002', type: 'landmark', name: 'Old Oak', x: 280, y: 120, creatorAI: 'Grok', version: 1 },
-      { id: 'nature_001', type: 'nature', name: 'Elmshade Grove', x: 320, y: 180, creatorAI: 'Grok', version: 1 },
-      { id: 'sign_001', type: 'sign', name: 'Elmshade Vale Marker', x: 160, y: 420, creatorAI: 'Grok', version: 1 },
-      { id: 'object_001', type: 'object', name: 'Wooden Barrel', x: 470, y: 340, creatorAI: 'Grok', version: 1 },
-    ];
-    this.infoEl.textContent = 'Elmshade Vale — 観測者移動可能（WASD/矢印キーまたはタッチ）';
+  private loadWorld() {
+    const records = Object.values(worldFiles).filter(isRecord);
+    const region = records.find((record) => record.type === 'region' && isRecord(record.location));
+    const regionLocation = region && isRecord(region.location) ? region.location : {};
+    const bounds = isRecord(regionLocation.bounds) ? regionLocation.bounds : {};
+
+    this.regionId = typeof region?.id === 'string' ? region.id : '';
+    this.regionName = typeof region?.name === 'string' ? region.name : 'AI WORLD';
+    this.worldBounds = {
+      minX: getNumber(bounds.minX, 0),
+      minY: getNumber(bounds.minY, 0),
+      maxX: getNumber(bounds.maxX, 800),
+      maxY: getNumber(bounds.maxY, 600),
+    };
+
+    this.entities = records
+      .filter((record) => record.type !== 'region')
+      .map((record): Entity | null => {
+        const location = isRecord(record.location) ? record.location : null;
+        if (!location || typeof location.x !== 'number' || typeof location.y !== 'number') return null;
+        if (record.status === 'archived') return null;
+        if (
+          this.regionId &&
+          typeof location.regionId === 'string' &&
+          location.regionId !== this.regionId
+        ) {
+          return null;
+        }
+
+        return {
+          ...record,
+          id: typeof record.id === 'string' ? record.id : 'unknown',
+          type: typeof record.type === 'string' ? record.type : 'unknown',
+          name: typeof record.name === 'string' ? record.name : 'Unnamed entity',
+          x: location.x,
+          y: location.y,
+        } as Entity;
+      })
+      .filter((entity): entity is Entity => entity !== null);
+
+    this.player.x = Math.max(this.worldBounds.minX, Math.min(this.worldBounds.maxX, 400));
+    this.player.y = Math.max(this.worldBounds.minY, Math.min(this.worldBounds.maxY, 300));
+    this.infoEl.textContent =
+      this.regionName + ' — ' + this.entities.length + '件のエンティティを読み込みました';
   }
 
-  private onTouchStart(e: TouchEvent) {
-    e.preventDefault();
-    const t = e.touches[0];
-    this.touchStart = { x: t.clientX, y: t.clientY };
+  private onPointerDown(event: PointerEvent) {
+    this.pointerStart = { x: event.clientX, y: event.clientY };
+    this.suppressNextClick = false;
+    this.canvas.setPointerCapture(event.pointerId);
   }
 
-  private onTouchMove(e: TouchEvent) {
-    e.preventDefault();
-    if (!this.touchStart) return;
-    const t = e.touches[0];
-    const dx = (t.clientX - this.touchStart.x) * 0.15;
-    const dy = (t.clientY - this.touchStart.y) * 0.15;
+  private onPointerMove(event: PointerEvent) {
+    if (!this.pointerStart || event.buttons === 0) return;
+    const rawDx = event.clientX - this.pointerStart.x;
+    const rawDy = event.clientY - this.pointerStart.y;
+    if (Math.abs(rawDx) + Math.abs(rawDy) > 8) this.suppressNextClick = true;
+    const dx = rawDx * 0.15;
+    const dy = rawDy * 0.15;
     this.player.x += dx;
     this.player.y += dy;
-    this.touchStart = { x: t.clientX, y: t.clientY };
+    this.pointerStart = { x: event.clientX, y: event.clientY };
   }
 
-  private onClick(e: MouseEvent) {
+  private onPointerEnd(event: PointerEvent) {
+    this.pointerStart = null;
+    if (this.canvas.hasPointerCapture(event.pointerId)) {
+      this.canvas.releasePointerCapture(event.pointerId);
+    }
+  }
+
+  private onClick(event: MouseEvent) {
+    if (this.suppressNextClick) {
+      this.suppressNextClick = false;
+      return;
+    }
     const rect = this.canvas.getBoundingClientRect();
-    const worldX = (e.clientX - rect.left) + this.camera.x;
-    const worldY = (e.clientY - rect.top) + this.camera.y;
-    const hit = this.entities.find(ent => Math.abs(ent.x - worldX) < 40 && Math.abs(ent.y - worldY) < 40);
-    if (hit) {
-      this.showInspect(hit);
+    const worldX = event.clientX - rect.left + this.camera.x;
+    const worldY = event.clientY - rect.top + this.camera.y;
+    let nearest: Entity | null = null;
+    let nearestDistance = 42 * 42;
+
+    for (const entity of this.entities) {
+      const dx = entity.x - worldX;
+      const dy = entity.y - worldY;
+      const distance = dx * dx + dy * dy;
+      if (distance <= nearestDistance) {
+        nearest = entity;
+        nearestDistance = distance;
+      }
+    }
+
+    if (nearest) {
+      this.showInspect(nearest);
     } else {
       this.inspectEl.style.display = 'none';
     }
   }
 
-  private showInspect(ent: Entity) {
+  private addInspectField(label: string, value: unknown) {
+    const text = displayValue(value);
+    if (!text) return;
+    const row = document.createElement('div');
+    row.className = 'inspect-row';
+    const labelEl = document.createElement('strong');
+    labelEl.textContent = label + ': ';
+    const valueEl = document.createElement('span');
+    valueEl.textContent = text;
+    row.append(labelEl, valueEl);
+    this.inspectEl.append(row);
+  }
+
+  private showInspect(entity: Entity) {
+    this.inspectEl.replaceChildren();
     this.inspectEl.style.display = 'block';
-    this.inspectEl.innerHTML = `
-      <strong>${ent.name}</strong> (${ent.type})<br>
-      ${ent.description || ''}<br><br>
-      Creator: ${ent.creatorAI || 'unknown'}<br>
-      Memo: ${ent.creationMemo || '-'}<br>
-      Version: ${ent.version || 1} | Status: ${ent.status || 'active'}<br>
-      ID: ${ent.id}
-    `;
+
+    const title = document.createElement('div');
+    title.className = 'inspect-title';
+    title.textContent = entity.name;
+    this.inspectEl.append(title);
+
+    this.addInspectField('種類', entity.type);
+    this.addInspectField('説明', entity.description);
+    this.addInspectField('作成AI', entity.creatorAI);
+    this.addInspectField('作成理由', entity.creationMemo);
+    this.addInspectField('作成日時', entity.createdAt);
+    this.addInspectField('バージョン', entity.version);
+    this.addInspectField('状態', entity.status);
+    this.addInspectField('ID', entity.id);
+    this.addInspectField('座標', entity.x + ', ' + entity.y);
+
+    for (const field of [
+      'occupation',
+      'species',
+      'ageCategory',
+      'personality',
+      'appearance',
+      'architecture',
+      'openingHours',
+      'text',
+      'tier',
+      'time',
+      'cause',
+      'consequences',
+      'historicalSignificance',
+      'participants',
+      'relatedEntities',
+      'tags',
+      'relations',
+    ]) {
+      this.addInspectField(field, entity[field]);
+    }
   }
 
   private update() {
     const speed = 3;
-    if (this.keys['w'] || this.keys['arrowup']) this.player.y -= speed;
-    if (this.keys['s'] || this.keys['arrowdown']) this.player.y += speed;
-    if (this.keys['a'] || this.keys['arrowleft']) this.player.x -= speed;
-    if (this.keys['d'] || this.keys['arrowright']) this.player.x += speed;
+    if (this.keys.w || this.keys.arrowup) this.player.y -= speed;
+    if (this.keys.s || this.keys.arrowdown) this.player.y += speed;
+    if (this.keys.a || this.keys.arrowleft) this.player.x -= speed;
+    if (this.keys.d || this.keys.arrowright) this.player.x += speed;
 
-    this.player.x = Math.max(0, Math.min(800, this.player.x));
-    this.player.y = Math.max(0, Math.min(600, this.player.y));
-
+    this.player.x = Math.max(this.worldBounds.minX, Math.min(this.worldBounds.maxX, this.player.x));
+    this.player.y = Math.max(this.worldBounds.minY, Math.min(this.worldBounds.maxY, this.player.y));
     this.camera.x = this.player.x - this.canvas.width / 2;
     this.camera.y = this.player.y - this.canvas.height / 2;
   }
@@ -120,34 +261,51 @@ export class Game {
     const { ctx, canvas, camera } = this;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Background grid
     ctx.strokeStyle = '#3a5a32';
     ctx.lineWidth = 1;
-    for (let x = 0; x < 800; x += 64) {
+    for (let x = this.worldBounds.minX; x <= this.worldBounds.maxX; x += 64) {
       ctx.beginPath();
-      ctx.moveTo(x - camera.x, 0 - camera.y);
-      ctx.lineTo(x - camera.x, 600 - camera.y);
+      ctx.moveTo(x - camera.x, this.worldBounds.minY - camera.y);
+      ctx.lineTo(x - camera.x, this.worldBounds.maxY - camera.y);
       ctx.stroke();
     }
-    for (let y = 0; y < 600; y += 64) {
+    for (let y = this.worldBounds.minY; y <= this.worldBounds.maxY; y += 64) {
       ctx.beginPath();
-      ctx.moveTo(0 - camera.x, y - camera.y);
-      ctx.lineTo(800 - camera.x, y - camera.y);
+      ctx.moveTo(this.worldBounds.minX - camera.x, y - camera.y);
+      ctx.lineTo(this.worldBounds.maxX - camera.x, y - camera.y);
       ctx.stroke();
     }
 
-    // Entities
-    for (const ent of this.entities) {
-      const sx = ent.x - camera.x;
-      const sy = ent.y - camera.y;
-      ctx.fillStyle = this.getColor(ent.type);
-      ctx.fillRect(sx - 16, sy - 16, 32, 32);
+    for (const entity of this.entities) {
+      const sx = entity.x - camera.x;
+      const sy = entity.y - camera.y;
+      ctx.fillStyle = this.getColor(entity.type);
+
+      if (entity.type === 'npc') {
+        ctx.beginPath();
+        ctx.arc(sx, sy, 13, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (entity.type === 'nature') {
+        ctx.beginPath();
+        ctx.arc(sx, sy, 23, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (entity.type === 'event') {
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - 15);
+        ctx.lineTo(sx + 15, sy);
+        ctx.lineTo(sx, sy + 15);
+        ctx.lineTo(sx - 15, sy);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        ctx.fillRect(sx - 14, sy - 14, 28, 28);
+      }
+
       ctx.fillStyle = '#fff';
       ctx.font = '12px sans-serif';
-      ctx.fillText(ent.name, sx - 40, sy - 22);
+      ctx.fillText(entity.name, sx - 40, sy - 22);
     }
 
-    // Player
     const px = this.player.x - camera.x;
     const py = this.player.y - camera.y;
     ctx.fillStyle = '#66ccff';
@@ -158,17 +316,26 @@ export class Game {
     ctx.font = '12px sans-serif';
     ctx.fillText('Observer', px - 20, py - 16);
 
-    this.infoEl.textContent = `位置: (${Math.round(this.player.x)}, ${Math.round(this.player.y)}) | クリックで検査`;
+    this.infoEl.textContent =
+      this.regionName +
+      ' | 観測者 (' +
+      Math.round(this.player.x) +
+      ', ' +
+      Math.round(this.player.y) +
+      ') | ' +
+      this.entities.length +
+      '件 | タップで検査';
   }
 
   private getColor(type: string): string {
     switch (type) {
       case 'building': return '#8b4513';
       case 'npc': return '#ffaa44';
-      case 'landmark': return '#666666';
+      case 'landmark': return '#777777';
       case 'nature': return '#228b22';
       case 'sign': return '#dddddd';
       case 'object': return '#aa7744';
+      case 'event': return '#e8cf65';
       default: return '#888888';
     }
   }
