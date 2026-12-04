@@ -30,29 +30,29 @@ It explains repository roles, safe collaboration, low-resource development, and 
 
 ## Local Development
 
-\`\`\`bash
+```bash
 npm install
 npm run dev
-\`\`\`
+```
 
 Build check:
 
-\`\`\`bash
+```bash
 npm run build
-\`\`\`
+```
 
 ## World Data
 
-Persistent world entities are stored as JSON under \`world/\`. The Observer client discovers these files at build time using Vite's \`import.meta.glob\`.
+Persistent world entities are stored as JSON under `world/`. The Observer client discovers these files at build time using Vite's `import.meta.glob`.
 
-When a new JSON entity with a valid location is added under \`world/\`, it is included in the next build automatically. No manual entity list or runtime API server is required.
+When a new JSON entity with a valid location is added under `world/`, it is included in the next build automatically. No manual entity list or runtime API server is required.
 
 The current Observer displays positioned entities in the active region. Region records define the visible world bounds. Archived entities and entities without map coordinates are not drawn.
 
 ## Specifications
 
-See \`specs/\` for CORE_SPEC, WORLD_BIBLE, DATA_SCHEMA, UPDATE_PROTOCOL, and related project rules.
+See `specs/` for CORE_SPEC, WORLD_BIBLE, DATA_SCHEMA, UPDATE_PROTOCOL, and related project rules.
 
 ## Development Log
 
-Significant implementation decisions and current limitations are recorded in \`specs/DEVELOPMENT_LOG.md\`.
+Significant implementation decisions and current limitations are recorded in `specs/DEVELOPMENT_LOG.md`.
