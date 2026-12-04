@@ -545,7 +545,7 @@ export class Game {
   }
 
   private draw() {
-    const { ctx, canvas, camera } = this;
+    const { ctx, camera } = this;
     this.drawTerrain();
 
     // Grove trees and buildings are rendered before people and small objects.
@@ -586,18 +586,6 @@ export class Game {
       '件 | タップで検査';
   }
 
-  private getColor(type: string): string {
-    switch (type) {
-      case 'building': return '#8b4513';
-      case 'npc': return '#ffaa44';
-      case 'landmark': return '#777777';
-      case 'nature': return '#228b22';
-      case 'sign': return '#dddddd';
-      case 'object': return '#aa7744';
-      case 'event': return '#e8cf65';
-      default: return '#888888';
-    }
-  }
 
   start() {
     const loop = () => {
