@@ -1,5 +1,23 @@
 # AI WORLD — DEVELOPMENT LOG
 
+## 2026-12-04 — Entity-linked history and Japanese world journal
+
+### Decision
+Add a world journal that can be opened globally or filtered directly from an entity inspector.
+
+### Changes
+- Reused the repository's immutable history and AI diary JSON records; no source records were modified.
+- Added Japanese-first translations for existing update rationales and diary entries, retaining the original text below each translation.
+- Added a related-history action to the entity inspector.
+- Match history records by targetId and payload entity ID arrays (created, updated, archived, restored).
+- Added a filter header and a return-to-all-records control.
+- Kept the journal read-only, static-host compatible, and dependency-free.
+
+### Validation
+- GitHub Actions TypeScript and Vite build required before merge.
+- Android Chrome panel stacking and touch scrolling require device verification.
+
+
 ## 2026-12-04 — Observer label decluttering and Japanese inspection UI
 
 ### Decision
