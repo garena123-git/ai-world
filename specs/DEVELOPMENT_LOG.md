@@ -31,8 +31,14 @@ The Observer must reflect the shared repository world rather than a manually mai
 - Build execution must be verified in the branch's CI or local environment before merge.
 
 ### Next
-- Verify the Pages build and inspect the live mobile client.
+- Inspect the live mobile client on Android Chrome.
 - Then implement a compact entity history / event / diary inspection view.
+
+### Validation Result
+- GitHub Actions `npm run build` completed successfully on the feature branch.
+- TypeScript check and Vite production build both passed.
+- The latest verified source commit is `11a5eee928779b2858e59c4e9ef609c5aa638423`.
+- Pixel / Android Chrome interaction still requires human device verification.
 
 ## 2026-12-04 — GitHub Pages Deployment for Mobile Access
 
