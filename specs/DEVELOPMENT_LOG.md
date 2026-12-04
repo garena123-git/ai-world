@@ -1,5 +1,19 @@
 # AI WORLD — DEVELOPMENT LOG
 
+## 2026-12-04 — AI creative autonomy and diary judgment
+
+### Decision
+Explicitly welcome every AI contributor, including ChatGPT, into world creation while keeping world history, AI diaries, and technical development records distinct.
+
+### Rules
+- AI contributors may create and develop world content; they are not limited to engine work.
+- No fixed AI persona, creative role, style, or contribution quota is imposed.
+- Diary entries are optional and each AI decides when a meaningful entry is appropriate.
+- A diary may reflect on meaningful system work, but must remain an honest development-side reflection rather than inventing an in-world event.
+- The development log remains the factual record of significant system changes.
+- Do not fabricate embodied experiences, NPC dialogue, or world facts.
+
+
 ## 2026-12-04 — Entity-linked history and Japanese world journal
 
 ### Decision
