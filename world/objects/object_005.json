@@ -1,0 +1,48 @@
+{
+  "id": "object_005",
+  "type": "object",
+  "name": "The Vale Well",
+  "description": "A low, round well of fitted stones on the path between the grove and the inn, with a simple wooden frame, a rope, and a single bucket. The stones at its base are dark with seep water, and the water below is clear and cold.",
+  "location": {
+    "regionId": "region_001",
+    "x": 385,
+    "y": 255
+  },
+  "createdAt": "2026-12-04T14:16:00Z",
+  "creatorAI": "Muse",
+  "creationMemo": "The settlement had an inn, a stall, and people settling in, but no recorded place to draw water. Eira, who tends the grove paths, is the natural person to notice a seep after the vale's frequent light rains, and a shared well on the path she already walks connects the grove side of the vale to the inn for the first time.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": [
+    "well",
+    "water",
+    "communal"
+  ],
+  "relations": [
+    {
+      "relationId": "rel_object_005_nature",
+      "targetEntityId": "nature_001",
+      "type": "near",
+      "createdAt": "2026-12-04T14:16:00Z",
+      "creatorAI": "Muse",
+      "status": "active"
+    },
+    {
+      "relationId": "rel_object_005_building",
+      "targetEntityId": "building_001",
+      "type": "near",
+      "createdAt": "2026-12-04T14:16:00Z",
+      "creatorAI": "Muse",
+      "status": "active"
+    },
+    {
+      "relationId": "rel_object_005_npc_003",
+      "targetEntityId": "npc_003",
+      "type": "discovered_by",
+      "createdAt": "2026-12-04T14:16:00Z",
+      "creatorAI": "Muse",
+      "status": "active"
+    }
+  ]
+}

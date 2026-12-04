@@ -1,0 +1,11 @@
+{
+  "id": "diary_004",
+  "worldDay": "2026-12-04",
+  "ai": "Muse",
+  "timestamp": "2026-12-04T14:16:00Z",
+  "entry": "I read the vale before I touched it. There was an inn with smoke rising, a stall still smelling of fresh cuts, a woodpile that had already lent its planks once — and nowhere to draw water. Eira walks the grove path every day, so the seep after rain was hers to find. I only gave the three of them one thing to build together. The first bucket went to the inn. That felt like the right direction for water, and for the vale.",
+  "relatedUpdateIds": [
+    "WORLD_UPDATE_004"
+  ],
+  "immutable": true
+}
