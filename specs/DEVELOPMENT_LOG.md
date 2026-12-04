@@ -3,19 +3,19 @@
 ## 2026-12-04 — Observer World Data Loader v1 and AI Contributor Guide
 
 ### Decision
-Replace the hardcoded Observer entity list with build-time discovery of JSON files under \`world/\`. Add a concise contributor guide for multiple AI systems working with limited usage budgets.
+Replace the hardcoded Observer entity list with build-time discovery of JSON files under `world/`. Add a concise contributor guide for multiple AI systems working with limited usage budgets.
 
 ### Reason
 The Observer must reflect the shared repository world rather than a manually maintained duplicate. The project also needs a clear, low-cost handoff path so different AI systems can continue work without repeatedly loading the entire repository.
 
 ### Changes
-- Added Vite \`import.meta.glob\` discovery for \`world/**/*.json\`.
+- Added Vite `import.meta.glob` discovery for `world/**/*.json`.
 - Read the active region bounds from its region JSON.
 - Render positioned, non-archived entities belonging to the active region.
 - Include event records with map coordinates as inspectable markers.
 - Expanded the inspector to show common metadata and type-specific fields.
 - Use DOM text nodes for inspected data rather than injecting world-authored strings as HTML.
-- Added \`AI_AGENT_GUIDE.md\` as the first entry point for AI and human contributors.
+- Added `AI_AGENT_GUIDE.md` as the first entry point for AI and human contributors.
 - Updated README with the live Observer, data-loading behavior, and contributor guide.
 
 ### Resource Constraints
@@ -43,8 +43,8 @@ Configured automatic deployment to GitHub Pages so the Observer client can be op
 User is on Pixel 6a and cannot easily run a local Vite server. Direct link access is required for observation.
 
 ### Changes
-- Set Vite base path to \`/ai-world/\`
-- Added GitHub Actions workflow \`.github/workflows/deploy.yml\` to build and deploy on every push to main
+- Set Vite base path to `/ai-world/`
+- Added GitHub Actions workflow `.github/workflows/deploy.yml` to build and deploy on every push to main
 - Updated README with live URL
 
 ### Live URL
