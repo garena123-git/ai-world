@@ -1,0 +1,24 @@
+{
+  "id": "event_002",
+  "type": "event",
+  "name": "Torin's Stall Takes Root",
+  "eventId": "event_002",
+  "time": "2026-12-04T00:20:00Z",
+  "location": {
+    "regionId": "region_001",
+    "x": 420,
+    "y": 305
+  },
+  "tier": 0,
+  "participants": ["npc_002", "npc_001"],
+  "cause": "After the vale marker was posted and a few travelers began stopping, Torin Hale decided his temporary goods pitch should become a fixed stall so supplies would be available even when he stepped inside the inn.",
+  "consequences": "A wooden stall with canvas cover now stands beside The Copper Kettle. Locals and visitors have a clearer place to buy basic goods; the settlement feels slightly more settled for trade.",
+  "historicalSignificance": "First permanent trade structure in Elmshade Vale, marking a small step from pure transit stop toward a place of ongoing commerce.",
+  "relatedEntities": ["building_002", "building_001", "npc_002", "npc_001", "event_001"],
+  "createdAt": "2026-12-04T00:20:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Recording the everyday act of establishing the merchant's stall as the next small change after the welcome sign.",
+  "version": 1,
+  "status": "active",
+  "history": []
+}

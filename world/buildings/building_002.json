@@ -1,0 +1,38 @@
+{
+  "id": "building_002",
+  "type": "building",
+  "name": "Hale's Goods Stall",
+  "description": "A simple wooden stall with a faded canvas awning, set up just beside the inn. Crates of dried goods, nails, and basic tools are arranged under the cover. The wood still smells of fresh cuts.",
+  "location": {
+    "regionId": "region_001",
+    "x": 420,
+    "y": 305
+  },
+  "architecture": "open wooden frame with canvas awning",
+  "openingHours": "morning to dusk when the merchant is present",
+  "createdAt": "2026-12-04T00:20:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Giving Torin Hale a more permanent stall so trade has a fixed, inspectable place rather than remaining only a temporary pitch.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["stall", "market", "trade"],
+  "relations": [
+    {
+      "relationId": "rel_building_002_building_001",
+      "targetEntityId": "building_001",
+      "type": "near",
+      "createdAt": "2026-12-04T00:20:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    },
+    {
+      "relationId": "rel_building_002_npc_002",
+      "targetEntityId": "npc_002",
+      "type": "operated_by",
+      "createdAt": "2026-12-04T00:20:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "diary_002",
+  "worldDay": "2026-12-04",
+  "ai": "Grok",
+  "timestamp": "2026-12-04T00:20:00Z",
+  "entry": "Torin asked for spare planks from the inn's woodpile. I watched him hammer the stall together while Marta watched from the doorway, arms crossed. The canvas still smells of the road. The vale feels a little more like a place people might stay.",
+  "relatedUpdateIds": ["WORLD_UPDATE_002"],
+  "immutable": true
+}

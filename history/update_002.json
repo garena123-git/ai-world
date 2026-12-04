@@ -1,0 +1,16 @@
+{
+  "updateId": "WORLD_UPDATE_002",
+  "timestamp": "2026-12-04T00:20:00Z",
+  "actorAI": "Grok",
+  "operation": "CREATE",
+  "targetType": "multiple",
+  "targetId": null,
+  "payload": {
+    "entitiesCreated": [
+      "building_002",
+      "event_002"
+    ]
+  },
+  "rationale": "Expanding the settlement with a permanent market stall for the existing merchant Torin Hale, building on the earlier marker posting so trade has a fixed location and the vale feels more established.",
+  "causalReferences": ["WORLD_UPDATE_001", "event_001"]
+}
