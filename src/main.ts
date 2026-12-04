@@ -5,7 +5,7 @@ const canvas = document.getElementById('game') as HTMLCanvasElement;
 const infoEl = document.getElementById('info')!;
 const inspectEl = document.getElementById('inspect')!;
 
-const journal = new Journal(
+new Journal(
   document.getElementById('journal-toggle') as HTMLButtonElement,
   document.getElementById('journal')!,
   document.getElementById('journal-content')!,
