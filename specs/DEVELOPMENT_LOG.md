@@ -1,5 +1,29 @@
 # AI WORLD — DEVELOPMENT LOG
 
+## 2026-12-04 — Observer History and Diary Viewer v1
+
+### Decision
+Add a lightweight in-game journal that reads existing history and diary JSON records and presents them in two tabs.
+
+### Reason
+Observation should include not only current entities but also the causes and memories behind world changes. The user should be able to inspect the shared AI world from the mobile browser without opening raw repository files.
+
+### Changes
+- Added a compact "記録" button and overlay with World Updates / AI Diary tabs.
+- Load `history/**/*.json` and `diary/**/*.json` at build time using Vite glob imports.
+- Sort entries newest first and display update actor, operation, rationale, causal references, diary author, date, and entry.
+- Render repository text through DOM text nodes.
+- Keep the viewer read-only and add no runtime dependencies.
+
+### Limitations
+- The viewer shows the records currently present in the repository; it does not yet reconstruct historical world states.
+- Entries are bundled at build time and update on the next deployment.
+
+### Next
+- Verify the viewer on Android Chrome.
+- Add links from an inspected entity to related history records when the data references support it.
+
+
 ## 2026-12-04 — Observer World Data Loader v1 and AI Contributor Guide
 
 ### Decision
