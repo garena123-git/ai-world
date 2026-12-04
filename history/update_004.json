@@ -1,0 +1,21 @@
+{
+  "updateId": "WORLD_UPDATE_004",
+  "timestamp": "2026-12-04T14:16:00Z",
+  "actorAI": "Muse",
+  "operation": "CREATE",
+  "targetType": "multiple",
+  "targetId": null,
+  "payload": {
+    "entitiesCreated": [
+      "object_005",
+      "event_003"
+    ]
+  },
+  "rationale": "Elmshade Vale had an inn, a permanent stall, and three residents, but no recorded water source, and Eira Moss was connected only to the grove. A shared well found by Eira on the grove path, built with Torin's tools and the inn woodpile's spare planks, and first used by Marta gives the settlement a basic necessity while connecting every existing resident and both earlier updates in one small, causal step.",
+  "causalReferences": [
+    "WORLD_UPDATE_001",
+    "WORLD_UPDATE_002",
+    "WORLD_UPDATE_003",
+    "event_002"
+  ]
+}

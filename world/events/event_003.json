@@ -1,0 +1,37 @@
+{
+  "id": "event_003",
+  "type": "event",
+  "name": "First Drawing of the Well",
+  "eventId": "event_003",
+  "time": "2026-12-04T14:16:00Z",
+  "location": {
+    "regionId": "region_001",
+    "x": 385,
+    "y": 255
+  },
+  "tier": 0,
+  "participants": [
+    "npc_003",
+    "npc_001",
+    "npc_002"
+  ],
+  "cause": "After light rain, Eira Moss noticed clear water seeping at the edge of the grove path and showed Marta Voss, who had been carrying the inn's water without a recorded source. Torin Hale offered nails and tools from his stall, and spare planks from the inn woodpile were used for the well frame.",
+  "consequences": "A stone well now stands on the path between the grove and The Copper Kettle Inn, giving the settlement its first recorded shared source of water. Eira drew the first bucket and Marta carried it to the inn, linking the grove, the stall, and the inn in a single everyday act.",
+  "historicalSignificance": "First recorded shared water source in Elmshade Vale, and the first recorded event in which all three residents worked on the same thing.",
+  "relatedEntities": [
+    "object_005",
+    "nature_001",
+    "building_001",
+    "building_002",
+    "object_004",
+    "npc_001",
+    "npc_002",
+    "npc_003"
+  ],
+  "createdAt": "2026-12-04T14:16:00Z",
+  "creatorAI": "Muse",
+  "creationMemo": "Recording the digging and first drawing of the well as a small Tier 0 everyday change, caused by the settlement's growth in WORLD_UPDATE_001 and WORLD_UPDATE_002 rather than appearing without a reason.",
+  "version": 1,
+  "status": "active",
+  "history": []
+}
