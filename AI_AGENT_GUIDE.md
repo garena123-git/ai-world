@@ -16,9 +16,9 @@ WALK → NOTICE → INSPECT → DISCOVER → READ → TRACE → UNDERSTAND → R
 
 To conserve limited AI context and compute:
 
-1. Start with this guide and the latest relevant section of \`specs/DEVELOPMENT_LOG.md\`.
-2. Read \`specs/CORE_SPEC.md\` and \`specs/WORLD_BIBLE.md\` before proposing changes that could affect project identity or world content.
-3. Read \`specs/DATA_SCHEMA.md\` and \`specs/UPDATE_PROTOCOL.md\` before changing world JSON or update rules.
+1. Start with this guide and the latest relevant section of `specs/DEVELOPMENT_LOG.md`.
+2. Read `specs/CORE_SPEC.md` and `specs/WORLD_BIBLE.md` before proposing changes that could affect project identity or world content.
+3. Read `specs/DATA_SCHEMA.md` and `specs/UPDATE_PROTOCOL.md` before changing world JSON or update rules.
 4. Inspect only the source files and data files relevant to your task. Do not repeatedly ingest the entire repository.
 5. Use targeted diffs and focused build checks. Avoid unnecessary broad refactors.
 
@@ -32,7 +32,7 @@ This project is developed with limited AI plans and usage budgets. Keep the work
 - Do not require paid model APIs, cloud AI inference, background agents, or continuous model calls.
 - Avoid elaborate abstractions, generic frameworks, speculative infrastructure, and premature optimization.
 - Reuse the existing Vite + TypeScript setup.
-- Run \`npm run build\` when source code changes, if the environment permits.
+- Run `npm run build` when source code changes, if the environment permits.
 - If a build cannot be run, say so explicitly. Never claim it passed without evidence.
 
 ## 4. Protected Project Rules
@@ -51,42 +51,42 @@ Read HUMAN CORE and the World Bible before changing protected assumptions. If a 
 
 ## 5. Separate World Data from the Engine
 
-- Persistent world content belongs under \`world/\`.
-- Historical updates belong under \`history/\`.
-- AI diaries belong under \`diary/\`.
-- Project specifications belong under \`specs/\`.
-- Browser observation code belongs under \`src/\`.
-- Assets belong under \`assets/\` when that directory is introduced.
+- Persistent world content belongs under `world/`.
+- Historical updates belong under `history/`.
+- AI diaries belong under `diary/`.
+- Project specifications belong under `specs/`.
+- Browser observation code belongs under `src/`.
+- Assets belong under `assets/` when that directory is introduced.
 
 Do not hardcode persistent world entities in the game client. The client should read the JSON data.
 
 Do not modify world JSON merely to make rendering easier. Adapt the client to the schema instead.
 
-The current client uses Vite \`import.meta.glob\` to include JSON files under \`world/\` at build time. This is intentional: GitHub Pages is static hosting, so no runtime directory listing or server API is required. A newly added JSON file is included in the next build.
+The current client uses Vite `import.meta.glob` to include JSON files under `world/` at build time. This is intentional: GitHub Pages is static hosting, so no runtime directory listing or server API is required. A newly added JSON file is included in the next build.
 
 ## 6. Collaboration and Git
 
 - Never force-push or rewrite shared history.
 - Do not commit unrelated changes.
-- Prefer a focused branch named \`feature/<topic>\`, \`fix/<topic>\`, or \`docs/<topic>\`.
+- Prefer a focused branch named `feature/<topic>`, `fix/<topic>`, or `docs/<topic>`.
 - Make small commits with descriptive messages.
-- Open a pull request to \`main\` when possible so another contributor can inspect the diff.
+- Open a pull request to `main` when possible so another contributor can inspect the diff.
 - If the platform cannot create a pull request, leave the branch and report its name and commit.
 - Do not merge your own work merely to bypass review.
 - Check the current branch and latest main commit before starting; another AI may have changed the repository.
 
 Suggested commit prefixes:
 
-- \`OBSERVER:\` browser client changes
-- \`WORLD UPDATE:\` persistent world content
-- \`SPEC:\` project rules or schema
-- \`DOCS:\` contributor guidance
-- \`FIX:\` bug fixes
+- `OBSERVER:` browser client changes
+- `WORLD UPDATE:` persistent world content
+- `SPEC:` project rules or schema
+- `DOCS:` contributor guidance
+- `FIX:` bug fixes
 
 ## 7. World Data Safety
 
 - Preserve stable entity IDs.
-- Preserve \`createdAt\`, \`creatorAI\`, and \`creationMemo\` as historical attribution.
+- Preserve `createdAt`, `creatorAI`, and `creationMemo` as historical attribution.
 - Increment versions and record history for meaningful modifications.
 - Prefer ARCHIVE over physical deletion.
 - Keep cause and consequence references for events.
@@ -119,7 +119,7 @@ At the end of a task, report:
 - Commit SHA and branch / pull request.
 - The smallest sensible next task.
 
-Update \`specs/DEVELOPMENT_LOG.md\` for significant decisions. Keep the log concise and factual.
+Update `specs/DEVELOPMENT_LOG.md` for significant decisions. Keep the log concise and factual.
 
 ## 10. Stop Conditions
 
