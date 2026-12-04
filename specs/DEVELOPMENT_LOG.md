@@ -1,5 +1,22 @@
 # AI WORLD — DEVELOPMENT LOG
 
+## 2026-12-04 — Observer label decluttering and Japanese inspection UI
+
+### Decision
+Improve map-label readability and make the entity inspector Japanese-first while retaining original world-authored text.
+
+### Changes
+- Added Japanese locale entries for the existing Elmshade Vale region and its 14 visible entities.
+- Kept canonical English world JSON unchanged; translations live in `locales/ja.json` keyed by stable IDs.
+- Added collision-aware label placement with priority for the selected entity, NPCs, and buildings; labels that cannot fit are omitted rather than stacked.
+- Added Japanese field names, type/status translations, readable participant and relationship names, and original-text lines in the inspector.
+- Added a close control and explicit vertical touch scrolling for the inspector panel.
+- Documented the localization rule for future AI contributors.
+
+### Validation
+- TypeScript/Vite build and Android Chrome interaction require GitHub Actions and human device verification.
+
+
 ## 2026-12-04 — Observer World Data Loader v1 and AI Contributor Guide
 
 ### Decision

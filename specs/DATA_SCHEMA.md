@@ -44,6 +44,24 @@ Recommended additional fields:
 }
 ```
 
+## Observer-facing Localization
+
+The canonical entity record remains the source of original world-authored text. Japanese translations are maintained separately in `locales/ja.json`, keyed by stable entity ID.
+
+Each localized entity entry may contain:
+- `name`: Japanese rendering of the entity name
+- `label`: short Japanese map label
+- `description`: Japanese translation of the description
+- `creationMemo`: Japanese translation of the creation rationale
+- `fields`: translations for type-specific text fields
+
+Rules:
+- Japanese is the default language for all text presented to the Observer.
+- When an original non-Japanese phrase is shown, its Japanese translation must appear alongside it.
+- Preserve original text in `world/`; do not replace it solely for localization.
+- Add or update the locale entry whenever an entity is created or its visible text changes.
+- Stable IDs, AI names, timestamps, and technical keys are not translated.
+
 ## History
 Each meaningful change creates an immutable version entry.
 History entries should record:

@@ -1,3 +1,5 @@
+import japaneseLocale from '../locales/ja.json';
+
 interface WorldRecord {
   [key: string]: unknown;
 }
@@ -43,6 +45,27 @@ function displayValue(value: unknown): string {
   return '';
 }
 
+interface LocaleEntity {
+  name: string;
+  label: string;
+  description?: string;
+  creationMemo?: string;
+  fields?: Record<string, string>;
+}
+
+interface LocaleData {
+  common: {
+    types: Record<string, string>;
+    status: Record<string, string>;
+    fields: Record<string, string>;
+    tags: Record<string, string>;
+    relations: Record<string, string>;
+  };
+  entities: Record<string, LocaleEntity>;
+}
+
+const ja = japaneseLocale as unknown as LocaleData;
+
 function getNumber(value: unknown, fallback: number): number {
   return typeof value === 'number' && Number.isFinite(value) ? value : fallback;
 }
@@ -60,6 +83,7 @@ export class Game {
   private suppressNextClick = false;
   private regionId = '';
   private regionName = 'AI WORLD';
+  private selectedEntityId = '';
   private worldBounds: WorldBounds = { minX: 0, minY: 0, maxX: 800, maxY: 600 };
 
   constructor(canvas: HTMLCanvasElement, infoEl: HTMLElement, inspectEl: HTMLElement) {
@@ -97,7 +121,10 @@ export class Game {
     const bounds = isRecord(regionLocation.bounds) ? regionLocation.bounds : {};
 
     this.regionId = typeof region?.id === 'string' ? region.id : '';
-    this.regionName = typeof region?.name === 'string' ? region.name : 'AI WORLD';
+    const regionOriginalName = typeof region?.name === 'string' ? region.name : 'AI WORLD';
+    this.regionName = ja.entities[this.regionId]?.name
+      ? ja.entities[this.regionId].name + '（' + regionOriginalName + '）'
+      : regionOriginalName;
     this.worldBounds = {
       minX: getNumber(bounds.minX, 0),
       minY: getNumber(bounds.minY, 0),
@@ -186,62 +213,126 @@ export class Game {
       this.showInspect(nearest);
     } else {
       this.inspectEl.style.display = 'none';
+      this.selectedEntityId = '';
     }
   }
 
-  private addInspectField(label: string, value: unknown) {
-    const text = displayValue(value);
-    if (!text) return;
+  private entityName(id: string): string {
+    const entity = this.entities.find((item) => item.id === id);
+    if (!entity) return id;
+    const translated = ja.entities[id]?.name;
+    return translated ? translated + '（' + entity.name + '）' : entity.name;
+  }
+
+  private addInspectField(label: string, value: unknown, translated?: string) {
+    const original = displayValue(value);
+    if (!original && !translated) return;
     const row = document.createElement('div');
     row.className = 'inspect-row';
     const labelEl = document.createElement('strong');
-    labelEl.textContent = label + ': ';
-    const valueEl = document.createElement('span');
-    valueEl.textContent = text;
-    row.append(labelEl, valueEl);
+    labelEl.className = 'inspect-label';
+    labelEl.textContent = label;
+    row.append(labelEl);
+    if (translated) {
+      const translatedEl = document.createElement('div');
+      translatedEl.className = 'inspect-ja';
+      translatedEl.textContent = translated;
+      row.append(translatedEl);
+      if (original && original !== translated) {
+        const originalEl = document.createElement('div');
+        originalEl.className = 'inspect-original';
+        originalEl.textContent = '原文：' + original;
+        row.append(originalEl);
+      }
+    } else {
+      const valueEl = document.createElement('div');
+      valueEl.className = 'inspect-value';
+      valueEl.textContent = original;
+      row.append(valueEl);
+    }
     this.inspectEl.append(row);
   }
 
+  private formatDate(value: unknown): string | undefined {
+    if (typeof value !== 'string') return undefined;
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? undefined : date.toLocaleString('ja-JP');
+  }
+
+  private summarizeIds(value: unknown): string | undefined {
+    if (!Array.isArray(value)) return undefined;
+    return value.map((id) => typeof id === 'string' ? this.entityName(id) : displayValue(id)).join('、');
+  }
+
+  private summarizeRelations(value: unknown): string | undefined {
+    if (!Array.isArray(value)) return undefined;
+    return value.filter(isRecord).map((relation) => {
+      const type = typeof relation.type === 'string' ? ja.common.relations[relation.type] ?? relation.type : '関連';
+      const target = typeof relation.targetEntityId === 'string' ? this.entityName(relation.targetEntityId) : '対象不明';
+      return type + '：' + target;
+    }).join('、');
+  }
+
   private showInspect(entity: Entity) {
+    this.selectedEntityId = entity.id;
     this.inspectEl.replaceChildren();
     this.inspectEl.style.display = 'block';
 
+    const header = document.createElement('div');
+    header.className = 'inspect-header';
+    const heading = document.createElement('div');
+    heading.className = 'inspect-heading';
     const title = document.createElement('div');
     title.className = 'inspect-title';
-    title.textContent = entity.name;
-    this.inspectEl.append(title);
+    title.textContent = ja.entities[entity.id]?.name ?? entity.name;
+    heading.append(title);
+    if (ja.entities[entity.id] && ja.entities[entity.id].name !== entity.name) {
+      const originalName = document.createElement('div');
+      originalName.className = 'inspect-original';
+      originalName.textContent = '原名：' + entity.name;
+      heading.append(originalName);
+    }
+    const closeButton = document.createElement('button');
+    closeButton.className = 'inspect-close';
+    closeButton.type = 'button';
+    closeButton.textContent = '閉じる';
+    closeButton.setAttribute('aria-label', '検査パネルを閉じる');
+    closeButton.addEventListener('click', () => {
+      this.inspectEl.style.display = 'none';
+      this.selectedEntityId = '';
+    });
+    header.append(heading, closeButton);
+    this.inspectEl.append(header);
 
-    this.addInspectField('種類', entity.type);
-    this.addInspectField('説明', entity.description);
+    const local = ja.entities[entity.id];
+    const common = ja.common;
+    this.addInspectField('種類', entity.type, common.types[entity.type] ?? entity.type);
+    this.addInspectField('説明', entity.description, local?.description);
     this.addInspectField('作成AI', entity.creatorAI);
-    this.addInspectField('作成理由', entity.creationMemo);
-    this.addInspectField('作成日時', entity.createdAt);
+    this.addInspectField('作成理由', entity.creationMemo, local?.creationMemo);
+    this.addInspectField('作成日時', entity.createdAt, this.formatDate(entity.createdAt));
     this.addInspectField('バージョン', entity.version);
-    this.addInspectField('状態', entity.status);
-    this.addInspectField('ID', entity.id);
+    this.addInspectField('状態', entity.status, typeof entity.status === 'string' ? common.status[entity.status] : undefined);
+    this.addInspectField('識別ID', entity.id);
     this.addInspectField('座標', entity.x + ', ' + entity.y);
 
-    for (const field of [
-      'occupation',
-      'species',
-      'ageCategory',
-      'personality',
-      'appearance',
-      'architecture',
-      'openingHours',
-      'text',
-      'tier',
-      'time',
-      'cause',
-      'consequences',
-      'historicalSignificance',
-      'participants',
-      'relatedEntities',
-      'tags',
-      'relations',
-    ]) {
-      this.addInspectField(field, entity[field]);
+    const fields = local?.fields ?? {};
+    const simpleFields = ['occupation','species','ageCategory','personality','appearance','architecture','openingHours','text','tier','time','cause','consequences','historicalSignificance'];
+    for (const field of simpleFields) {
+      let sourceValue = entity[field];
+      if (field === 'appearance' && isRecord(entity.appearance)) sourceValue = entity.appearance.description;
+      const translated = fields[field];
+      const label = common.fields[field] ?? field;
+      const value = field === 'time' ? this.formatDate(sourceValue) ?? sourceValue : sourceValue;
+      this.addInspectField(label, value, translated);
     }
+    this.addInspectField(common.fields.participants, entity.participants, this.summarizeIds(entity.participants));
+    this.addInspectField(common.fields.relatedEntities, entity.relatedEntities, this.summarizeIds(entity.relatedEntities));
+    if (Array.isArray(entity.tags)) {
+      const tags = entity.tags.map((tag) => typeof tag === 'string' ? common.tags[tag] ?? tag : displayValue(tag)).join('、');
+      this.addInspectField(common.fields.tags, entity.tags, tags);
+    }
+    this.addInspectField(common.fields.relations, this.summarizeRelations(entity.relations));
   }
 
   private update() {
@@ -532,16 +623,80 @@ export class Game {
       ctx.fill();
     }
 
-    const label = entity.name;
-    ctx.font = entity.type === 'npc' ? '12px sans-serif' : '11px sans-serif';
-    const labelWidth = ctx.measureText(label).width;
-    const labelY = entity.type === 'npc' ? sy - 19 : sy + 29;
-    ctx.fillStyle = 'rgba(22,34,20,0.72)';
-    ctx.fillRect(sx - labelWidth / 2 - 4, labelY - 11, labelWidth + 8, 15);
-    ctx.fillStyle = '#f5f0df';
-    ctx.textAlign = 'center';
-    ctx.fillText(label, sx, labelY);
-    ctx.textAlign = 'start';
+  }
+
+  private drawLabels(entities: Entity[]) {
+    const { ctx, canvas, camera } = this;
+    type Rect = { left: number; top: number; right: number; bottom: number };
+    const placed: Rect[] = [];
+    const canvasRect = this.canvas.getBoundingClientRect();
+    const toCanvasRect = (element: HTMLElement): Rect => {
+      const rect = element.getBoundingClientRect();
+      return { left: rect.left - canvasRect.left, top: rect.top - canvasRect.top, right: rect.right - canvasRect.left, bottom: rect.bottom - canvasRect.top };
+    };
+    const blocked: Rect[] = [toCanvasRect(this.infoEl)];
+    if (this.inspectEl.style.display !== 'none') blocked.push(toCanvasRect(this.inspectEl));
+
+    const priority = (entity: Entity) => {
+      if (entity.id === this.selectedEntityId) return 0;
+      switch (entity.type) {
+        case 'npc': return 1;
+        case 'building': return 2;
+        case 'landmark': return 3;
+        case 'sign': return 4;
+        case 'nature': return 5;
+        case 'event': return 6;
+        default: return 7;
+      }
+    };
+    const sorted = [...entities].sort((a, b) => priority(a) - priority(b) || a.y - b.y);
+    const overlaps = (a: Rect, b: Rect) => a.left < b.right + 5 && a.right + 5 > b.left && a.top < b.bottom + 4 && a.bottom + 4 > b.top;
+
+    for (const entity of sorted) {
+      const local = ja.entities[entity.id];
+      const label = local?.label ?? local?.name ?? entity.name;
+      ctx.font = entity.type === 'npc' ? '12px sans-serif' : '11px sans-serif';
+      const maxWidth = Math.max(84, Math.min(canvas.width - 24, 178));
+      let shown = label;
+      if (ctx.measureText(shown).width > maxWidth) {
+        const chars = Array.from(shown);
+        while (chars.length > 2 && ctx.measureText(chars.join('') + '…').width > maxWidth) chars.pop();
+        shown = chars.join('') + '…';
+      }
+      const width = ctx.measureText(shown).width;
+      const sx = entity.x - camera.x;
+      const sy = entity.y - camera.y;
+      const offsets: Array<[number, number]> = entity.type === 'npc'
+        ? [[0,-27],[0,34],[42,-8],[-42,-8],[38,-31],[-38,-31],[0,-47]]
+        : entity.type === 'building'
+          ? [[0,38],[0,-37],[52,0],[-52,0],[42,35],[-42,35]]
+          : [[0,-30],[0,30],[42,0],[-42,0],[38,-28],[-38,-28],[0,-45]];
+
+      let chosen: { anchorX: number; baselineY: number; rect: Rect } | null = null;
+      for (const [dx, dy] of offsets) {
+        const anchorX = Math.max(width / 2 + 9, Math.min(canvas.width - width / 2 - 9, sx + dx));
+        const baselineY = sy + dy;
+        const rect = { left: anchorX - width / 2 - 5, top: baselineY - 12, right: anchorX + width / 2 + 5, bottom: baselineY + 4 };
+        if (rect.top < 6 || rect.bottom > canvas.height - 6) continue;
+        if (blocked.some((area) => overlaps(rect, area)) || placed.some((area) => overlaps(rect, area))) continue;
+        chosen = { anchorX, baselineY, rect };
+        break;
+      }
+      if (!chosen) continue;
+
+      placed.push(chosen.rect);
+      ctx.fillStyle = entity.id === this.selectedEntityId ? 'rgba(77,56,22,0.92)' : 'rgba(22,34,20,0.78)';
+      ctx.fillRect(chosen.rect.left, chosen.rect.top, chosen.rect.right - chosen.rect.left, chosen.rect.bottom - chosen.rect.top);
+      if (entity.id === this.selectedEntityId) {
+        ctx.strokeStyle = '#e2bd72';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(chosen.rect.left, chosen.rect.top, chosen.rect.right - chosen.rect.left, chosen.rect.bottom - chosen.rect.top);
+      }
+      ctx.fillStyle = '#f5f0df';
+      ctx.textAlign = 'center';
+      ctx.fillText(shown, chosen.anchorX, chosen.baselineY);
+      ctx.textAlign = 'start';
+    }
   }
 
   private draw() {
@@ -555,6 +710,7 @@ export class Game {
       return layer(a) - layer(b) || a.y - b.y;
     });
     for (const entity of ordered) this.drawEntity(entity);
+    this.drawLabels(ordered);
 
     const px = this.player.x - camera.x;
     const py = this.player.y - camera.y;

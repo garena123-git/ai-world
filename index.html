@@ -5,10 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>AI WORLD — Observer</title>
     <style>
-      body { margin: 0; background: #1a1a1a; color: #eee; font-family: sans-serif; overflow: hidden; touch-action: none; }
-      canvas { display: block; background: #2d4a22; }
-      #info { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.6); padding: 8px 12px; border-radius: 6px; font-size: 14px; max-width: 300px; }
-      #inspect { position: absolute; bottom: 10px; left: 10px; right: 10px; background: rgba(0,0,0,0.75); padding: 12px; border-radius: 8px; font-size: 13px; max-height: 40vh; overflow-y: auto; display: none; }
+      body { margin: 0; background: #1a1a1a; color: #eee; font-family: sans-serif; overflow: hidden; touch-action: auto; }
+      canvas { display: block; background: #2d4a22; touch-action: none; }
+      #info { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.72); padding: 8px 12px; border-radius: 6px; font-size: 14px; max-width: min(300px, calc(100vw - 52px)); line-height: 1.45; z-index: 2; }
+      #inspect { position: absolute; bottom: 10px; left: 10px; right: 10px; box-sizing: border-box; background: rgba(8,17,10,0.94); padding: 12px; border: 1px solid rgba(220,210,170,0.25); border-radius: 10px; font-size: 13px; line-height: 1.45; max-height: 42vh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; display: none; z-index: 3; }
+      #inspect .inspect-header { position: sticky; top: -12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin: -12px -12px 10px; padding: 10px 12px; background: rgba(12,23,14,0.98); border-bottom: 1px solid rgba(220,210,170,0.18); }
+      #inspect .inspect-title { font-size: 16px; font-weight: 700; }
+      #inspect .inspect-row { padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.08); overflow-wrap: anywhere; }
+      #inspect .inspect-label { display: block; color: #e5d4a9; margin-bottom: 2px; }
+      #inspect .inspect-ja, #inspect .inspect-value { white-space: pre-wrap; }
+      #inspect .inspect-original { color: #b8c1b4; font-size: 11px; margin-top: 2px; overflow-wrap: anywhere; }
+      #inspect .inspect-close { flex: 0 0 auto; margin: 0; padding: 7px 10px; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; background: #374438; color: #fff; }
       button { background: #444; color: white; border: none; padding: 6px 12px; border-radius: 4px; margin: 4px; }
     </style>
   </head>
