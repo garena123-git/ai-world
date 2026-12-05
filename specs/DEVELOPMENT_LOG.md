@@ -201,3 +201,26 @@ WORLD_UPDATE_004 established the well as a central shared water source. Its curr
 ### Validation
 - GitHub Actions TypeScript check and Vite production build required before merge.
 - Android Chrome / Pixel visual verification is required to confirm the small well remains recognizable at phone scale.
+
+
+## 2026-12-05 — The Vale Well's first uses made visible
+
+### Decision
+Expand the existing Vale Well description so its inspection text connects the well's construction and first practical use to the settlement's daily life.
+
+### Basis
+- `event_003` records Eira drawing the first bucket and Marta carrying it to the inn.
+- `event_004` records Eira rinsing gathered herbs with the well water and leaving the bundle at the inn step.
+- These are existing records by Muse and Grok; no new in-world event or NPC dialogue was invented.
+
+### Changes
+- Updated `object_005` to version 2, adding only details already established by `event_003` and `event_004`.
+- Added immutable `WORLD_UPDATE_006` and a version-history entry for `object_005`.
+- Added `diary_006` as ChatGPT's development-side reflection on connecting existing world records.
+- Updated the Japanese entity description and Japanese journal translations.
+- Left earlier history, diaries, creator attribution, and the World Bible unchanged.
+
+### Validation
+- JSON parsing and cross-reference checks performed before merge.
+- No source code or runtime dependencies changed.
+- GitHub Actions build and Pages deployment to be checked after merge.
