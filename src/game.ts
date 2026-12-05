@@ -78,6 +78,7 @@ export class Game {
   private player = { x: 400, y: 300 };
   private camera = { x: 0, y: 0 };
   private entities: Entity[] = [];
+  private displayPositions = new Map<string, { x: number; y: number }>();
   private keys: Record<string, boolean> = {};
   private pointerStart: { x: number; y: number } | null = null;
   private suppressNextClick = false;
@@ -159,10 +160,148 @@ export class Game {
       })
       .filter((entity): entity is Entity => entity !== null);
 
+    this.layoutEntityMarkers();
     this.player.x = Math.max(this.worldBounds.minX, Math.min(this.worldBounds.maxX, 400));
     this.player.y = Math.max(this.worldBounds.minY, Math.min(this.worldBounds.maxY, 300));
     this.infoEl.textContent =
       this.regionName + ' — ' + this.entities.length + '件のエンティティを読み込みました';
+  }
+
+
+  // Marker positions are presentation-only. Canonical world coordinates remain untouched.
+  private markerFootprint(entity: Entity): { width: number; height: number } {
+    if (entity.type === 'building') return entity.id === 'building_001' ? { width: 74, height: 68 } : { width: 64, height: 42 };
+    if (entity.type === 'landmark') return entity.id === 'landmark_002' ? { width: 84, height: 80 } : { width: 22, height: 40 };
+    if (entity.type === 'sign') return { width: 42, height: 36 };
+    if (entity.type === 'npc') return { width: 26, height: 32 };
+    if (entity.type === 'event') return { width: 24, height: 24 };
+    if (entity.id === 'object_005') return { width: 50, height: 60 };
+    if (entity.id === 'object_004') return { width: 42, height: 30 };
+    if (entity.id === 'object_006') return { width: 34, height: 26 };
+    if (entity.id === 'object_002') return { width: 34, height: 22 };
+    if (entity.id === 'object_003') return { width: 20, height: 30 };
+    if (entity.id === 'object_001') return { width: 28, height: 28 };
+    return { width: 22, height: 28 };
+  }
+
+  private markerPriority(entity: Entity): number {
+    if (entity.type === 'building') return 0;
+    if (entity.type === 'landmark') return 1;
+    if (entity.type === 'sign') return 2;
+    if (entity.type === 'npc') return 3;
+    if (entity.type === 'object') return 4;
+    if (entity.type === 'event') return 5;
+    return 6;
+  }
+
+  private layoutEntityMarkers() {
+    type MarkerRect = { left: number; top: number; right: number; bottom: number };
+    const occupied: MarkerRect[] = [];
+    this.displayPositions.clear();
+    const ordered = [...this.entities].sort((a, b) =>
+      this.markerPriority(a) - this.markerPriority(b) || a.id.localeCompare(b.id),
+    );
+    const directions = Array.from({ length: 16 }, (_, index) => index * Math.PI / 8);
+    const rings = [18, 28, 38, 48, 58, 68, 78, 90, 104, 120];
+
+    for (const entity of ordered) {
+      const footprint = this.markerFootprint(entity);
+      if (entity.type === 'nature') {
+        this.displayPositions.set(entity.id, { x: entity.x, y: entity.y });
+        continue;
+      }
+
+      const seed = Array.from(entity.id).reduce((sum, char) => sum + char.charCodeAt(0), 0) % directions.length;
+      const candidates: Array<{ x: number; y: number }> = [{ x: entity.x, y: entity.y }];
+      for (const radius of rings) {
+        for (let step = 0; step < directions.length; step++) {
+          const angle = directions[(step + seed) % directions.length];
+          candidates.push({
+            x: entity.x + Math.cos(angle) * radius,
+            y: entity.y + Math.sin(angle) * radius,
+          });
+        }
+      }
+
+      let chosen: { x: number; y: number } | null = null;
+      for (const candidate of candidates) {
+        const rect: MarkerRect = {
+          left: candidate.x - footprint.width / 2,
+          right: candidate.x + footprint.width / 2,
+          top: candidate.y - footprint.height / 2,
+          bottom: candidate.y + footprint.height / 2,
+        };
+        const insideBounds =
+          rect.left >= this.worldBounds.minX + 4 &&
+          rect.right <= this.worldBounds.maxX - 4 &&
+          rect.top >= this.worldBounds.minY + 4 &&
+          rect.bottom <= this.worldBounds.maxY - 4;
+        if (!insideBounds) continue;
+
+        const collides = occupied.some((other) =>
+          rect.left < other.right + 7 &&
+          rect.right + 7 > other.left &&
+          rect.top < other.bottom + 7 &&
+          rect.bottom + 7 > other.top,
+        );
+        if (!collides) {
+          chosen = candidate;
+          occupied.push(rect);
+          break;
+        }
+      }
+      // Preserve visibility as a fallback if a future region becomes exceptionally dense.
+      this.displayPositions.set(entity.id, chosen ?? { x: entity.x, y: entity.y });
+    }
+  }
+
+  private markerTapRadius(entity: Entity): number {
+    const footprint = this.markerFootprint(entity);
+    return Math.max(22, Math.min(38, Math.max(footprint.width, footprint.height) * 0.42));
+  }
+
+  private drawMarkerLeaders(entities: Entity[]) {
+    const { ctx, camera } = this;
+    ctx.save();
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 4]);
+    for (const entity of entities) {
+      if (entity.type === 'nature') continue;
+      const display = this.displayPositions.get(entity.id);
+      if (!display) continue;
+      if (Math.hypot(display.x - entity.x, display.y - entity.y) < 8) continue;
+      ctx.strokeStyle = entity.id === this.selectedEntityId ? 'rgba(245,211,137,0.9)' : 'rgba(24,35,22,0.62)';
+      ctx.beginPath();
+      ctx.moveTo(entity.x - camera.x, entity.y - camera.y);
+      ctx.lineTo(display.x - camera.x, display.y - camera.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(224,204,151,0.9)';
+      ctx.beginPath();
+      ctx.arc(entity.x - camera.x, entity.y - camera.y, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.setLineDash([3, 4]);
+    }
+    ctx.restore();
+  }
+
+  private drawSelectionHalo() {
+    if (!this.selectedEntityId) return;
+    const entity = this.entities.find((item) => item.id === this.selectedEntityId);
+    const position = this.displayPositions.get(this.selectedEntityId);
+    if (!entity || !position) return;
+    const footprint = this.markerFootprint(entity);
+    const radius = Math.min(34, Math.max(16, Math.max(footprint.width, footprint.height) * 0.38));
+    const x = position.x - this.camera.x;
+    const y = position.y - this.camera.y;
+    this.ctx.save();
+    this.ctx.strokeStyle = 'rgba(245,211,137,0.95)';
+    this.ctx.lineWidth = 2;
+    this.ctx.setLineDash([4, 3]);
+    this.ctx.beginPath();
+    this.ctx.ellipse(x, y, radius, radius * 0.72, 0, 0, Math.PI * 2);
+    this.ctx.stroke();
+    this.ctx.restore();
   }
 
   private onPointerDown(event: PointerEvent) {
@@ -199,13 +338,15 @@ export class Game {
     const worldX = event.clientX - rect.left + this.camera.x;
     const worldY = event.clientY - rect.top + this.camera.y;
     let nearest: Entity | null = null;
-    let nearestDistance = 42 * 42;
+    let nearestDistance = Number.POSITIVE_INFINITY;
 
     for (const entity of this.entities) {
-      const dx = entity.x - worldX;
-      const dy = entity.y - worldY;
+      const position = this.displayPositions.get(entity.id) ?? { x: entity.x, y: entity.y };
+      const dx = position.x - worldX;
+      const dy = position.y - worldY;
       const distance = dx * dx + dy * dy;
-      if (distance <= nearestDistance) {
+      const radius = this.markerTapRadius(entity);
+      if (distance <= radius * radius && distance < nearestDistance) {
         nearest = entity;
         nearestDistance = distance;
       }
@@ -604,14 +745,36 @@ export class Game {
     } else if (entity.type === 'object') {
       ctx.fillStyle = entity.id === 'object_001' ? '#95613b' : '#8b8b80';
       if (entity.id === 'object_001') {
-        ctx.fillRect(sx - 10, sy - 10, 20, 20);
-        ctx.strokeStyle = '#d0a36a';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(sx - 10, sy - 10, 20, 20);
+        // Round oak barrel with visible hoops and a recessed lid.
+        ctx.fillStyle = 'rgba(26,28,18,0.28)';
         ctx.beginPath();
-        ctx.moveTo(sx - 10, sy - 2);
-        ctx.lineTo(sx + 10, sy - 2);
+        ctx.ellipse(sx, sy + 10, 13, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#68452e';
+        ctx.beginPath();
+        ctx.moveTo(sx - 9, sy - 9);
+        ctx.quadraticCurveTo(sx - 13, sy, sx - 9, sy + 9);
+        ctx.lineTo(sx + 9, sy + 9);
+        ctx.quadraticCurveTo(sx + 13, sy, sx + 9, sy - 9);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#a97848';
+        ctx.fillRect(sx - 9, sy - 8, 18, 16);
+        ctx.fillStyle = '#c3925c';
+        ctx.fillRect(sx - 8, sy - 8, 2, 16);
+        ctx.fillRect(sx + 6, sy - 8, 2, 16);
+        ctx.strokeStyle = '#d2b17b';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(sx - 11, sy - 5);
+        ctx.lineTo(sx + 11, sy - 5);
+        ctx.moveTo(sx - 11, sy + 5);
+        ctx.lineTo(sx + 11, sy + 5);
         ctx.stroke();
+        ctx.fillStyle = '#5a3b29';
+        ctx.beginPath();
+        ctx.ellipse(sx, sy - 9, 9, 3, 0, 0, Math.PI * 2);
+        ctx.fill();
       } else if (entity.id === 'object_002') {
         // Stone bench in the grove.
         ctx.fillRect(sx - 12, sy - 4, 24, 8);
@@ -669,6 +832,36 @@ export class Game {
         ctx.fillRect(sx - 1, sy - 7, 7, 7);
         ctx.fillStyle = '#c49b68';
         ctx.fillRect(sx - 1, sy - 7, 7, 1);
+      } else if (entity.id === 'object_006') {
+        // A small gathered bundle of leaves tied at the stems.
+        ctx.fillStyle = 'rgba(26,28,18,0.26)';
+        ctx.beginPath();
+        ctx.ellipse(sx, sy + 8, 17, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+        const leaves: Array<[number, number, number]> = [
+          [-10, -5, -0.55], [-3, -10, -0.2], [5, -8, 0.45],
+          [11, -3, 0.72], [-7, 1, 0.35], [3, 0, -0.4],
+        ];
+        ctx.strokeStyle = '#52663b';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy + 5);
+        ctx.lineTo(sx - 5, sy - 7);
+        ctx.moveTo(sx + 1, sy + 5);
+        ctx.lineTo(sx + 8, sy - 6);
+        ctx.stroke();
+        for (const [dx, dy, angle] of leaves) {
+          ctx.fillStyle = '#78964e';
+          ctx.beginPath();
+          ctx.ellipse(sx + dx, sy + dy, 6, 3, angle, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#a5b96b';
+          ctx.beginPath();
+          ctx.ellipse(sx + dx - 1, sy + dy - 1, 3, 1.2, angle, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = '#c9a46d';
+        ctx.fillRect(sx - 4, sy + 1, 9, 3);
       } else if (entity.id === 'object_004') {
         // A low, tidy pile of split wood and spare boards beside the inn.
         ctx.fillStyle = 'rgba(26,28,18,0.28)';
@@ -803,8 +996,14 @@ export class Game {
         : entity.type === 'npc' ? 2 : 1;
       return layer(a) - layer(b) || a.y - b.y;
     });
-    for (const entity of ordered) this.drawEntity(entity);
-    this.drawLabels(ordered);
+    this.drawMarkerLeaders(ordered);
+    const displayed = ordered.map((entity) => {
+      const position = this.displayPositions.get(entity.id) ?? { x: entity.x, y: entity.y };
+      return { ...entity, x: position.x, y: position.y } as Entity;
+    });
+    for (const entity of displayed) this.drawEntity(entity);
+    this.drawSelectionHalo();
+    this.drawLabels(displayed);
 
     const px = this.player.x - camera.x;
     const py = this.player.y - camera.y;
@@ -833,7 +1032,7 @@ export class Game {
       Math.round(this.player.y) +
       ') | ' +
       this.entities.length +
-      '件 | タップで検査';
+      '件';
   }
 
 
