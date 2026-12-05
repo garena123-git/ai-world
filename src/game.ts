@@ -1072,8 +1072,15 @@ export class Game {
       const rect = element.getBoundingClientRect();
       return { left: rect.left - canvasRect.left, top: rect.top - canvasRect.top, right: rect.right - canvasRect.left, bottom: rect.bottom - canvasRect.top };
     };
-    const blocked: Rect[] = [toCanvasRect(this.infoEl)];
-    if (this.inspectEl.style.display !== 'none') blocked.push(toCanvasRect(this.inspectEl));
+    const labelScale = 1 / this.zoom;
+    const toWorldRect = (rect: Rect): Rect => ({
+      left: rect.left * labelScale,
+      top: rect.top * labelScale,
+      right: rect.right * labelScale,
+      bottom: rect.bottom * labelScale,
+    });
+    const blocked: Rect[] = [toWorldRect(toCanvasRect(this.infoEl))];
+    if (this.inspectEl.style.display !== 'none') blocked.push(toWorldRect(toCanvasRect(this.inspectEl)));
 
     const priority = (entity: Entity) => {
       if (entity.id === this.selectedEntityId) return 0;
@@ -1093,8 +1100,8 @@ export class Game {
     for (const entity of sorted) {
       const local = ja.entities[entity.id];
       const label = local?.label ?? local?.name ?? entity.name;
-      ctx.font = entity.type === 'npc' ? '12px sans-serif' : '11px sans-serif';
-      const maxWidth = Math.max(84, Math.min(canvas.width - 24, 178));
+      ctx.font = entity.type === 'npc' ? (12 * labelScale) + 'px sans-serif' : (11 * labelScale) + 'px sans-serif';
+      const maxWidth = Math.max(84, Math.min(canvas.width - 24, 178)) * labelScale;
       let shown = label;
       if (ctx.measureText(shown).width > maxWidth) {
         const chars = Array.from(shown);
@@ -1104,18 +1111,24 @@ export class Game {
       const width = ctx.measureText(shown).width;
       const sx = entity.x - camera.x;
       const sy = entity.y - camera.y;
-      const offsets: Array<[number, number]> = entity.type === 'npc'
+      const baseOffsets: Array<[number, number]> = entity.type === 'npc'
         ? [[0,-27],[0,34],[42,-8],[-42,-8],[38,-31],[-38,-31],[0,-47]]
         : entity.type === 'building'
           ? [[0,38],[0,-37],[52,0],[-52,0],[42,35],[-42,35]]
           : [[0,-30],[0,30],[42,0],[-42,0],[38,-28],[-38,-28],[0,-45]];
+      const offsets = baseOffsets.map(([dx, dy]) => [dx * labelScale, dy * labelScale] as [number, number]);
 
       let chosen: { anchorX: number; baselineY: number; rect: Rect } | null = null;
       for (const [dx, dy] of offsets) {
-        const anchorX = Math.max(width / 2 + 9, Math.min(canvas.width - width / 2 - 9, sx + dx));
+        const anchorX = Math.max(width / 2 + 9 * labelScale, Math.min(canvas.width * labelScale - width / 2 - 9 * labelScale, sx + dx));
         const baselineY = sy + dy;
-        const rect = { left: anchorX - width / 2 - 5, top: baselineY - 12, right: anchorX + width / 2 + 5, bottom: baselineY + 4 };
-        if (rect.top < 6 || rect.bottom > canvas.height - 6) continue;
+        const rect = {
+          left: anchorX - width / 2 - 5 * labelScale,
+          top: baselineY - 12 * labelScale,
+          right: anchorX + width / 2 + 5 * labelScale,
+          bottom: baselineY + 4 * labelScale,
+        };
+        if (rect.top < 6 * labelScale || rect.bottom > canvas.height * labelScale - 6 * labelScale) continue;
         if (blocked.some((area) => overlaps(rect, area)) || placed.some((area) => overlaps(rect, area))) continue;
         chosen = { anchorX, baselineY, rect };
         break;
@@ -1127,7 +1140,7 @@ export class Game {
       ctx.fillRect(chosen.rect.left, chosen.rect.top, chosen.rect.right - chosen.rect.left, chosen.rect.bottom - chosen.rect.top);
       if (entity.id === this.selectedEntityId) {
         ctx.strokeStyle = '#e2bd72';
-        ctx.lineWidth = 1;
+        ctx.lineWidth = labelScale;
         ctx.strokeRect(chosen.rect.left, chosen.rect.top, chosen.rect.right - chosen.rect.left, chosen.rect.bottom - chosen.rect.top);
       }
       ctx.fillStyle = '#f5f0df';
