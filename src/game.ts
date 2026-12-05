@@ -156,14 +156,13 @@ export class Game {
     const rect = this.canvas.getBoundingClientRect();
     const pointX = clientX - rect.left;
     const pointY = clientY - rect.top;
-    const center = this.viewportCenter();
     const nextZoom = Math.max(this.minZoom, Math.min(this.maxZoom, requestedZoom));
     if (Math.abs(nextZoom - this.zoom) < 0.0001) return;
-    const worldX = this.camera.x + center.x + (pointX - center.x) / this.zoom;
-    const worldY = this.camera.y + center.y + (pointY - center.y) / this.zoom;
+    const worldX = this.camera.x + pointX / this.zoom;
+    const worldY = this.camera.y + pointY / this.zoom;
     this.zoom = nextZoom;
-    this.camera.x = worldX - center.x - (pointX - center.x) / this.zoom;
-    this.camera.y = worldY - center.y - (pointY - center.y) / this.zoom;
+    this.camera.x = worldX - pointX / this.zoom;
+    this.camera.y = worldY - pointY / this.zoom;
     this.inertia.x = 0;
     this.inertia.y = 0;
     this.clampCamera();
@@ -466,11 +465,10 @@ export class Game {
     }
     this.lastTapAt = now;
     this.lastTapPosition = tap;
-    const center = this.viewportCenter();
     const pointX = event.clientX - rect.left;
     const pointY = event.clientY - rect.top;
-    const worldX = this.camera.x + center.x + (pointX - center.x) / this.zoom;
-    const worldY = this.camera.y + center.y + (pointY - center.y) / this.zoom;
+    const worldX = this.camera.x + pointX / this.zoom;
+    const worldY = this.camera.y + pointY / this.zoom;
     let nearest: Entity | null = null;
     let nearestDistance = Number.POSITIVE_INFINITY;
     for (const entity of this.entities) {
@@ -1144,11 +1142,7 @@ export class Game {
     const center = this.viewportCenter();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    ctx.setTransform(
-      this.zoom, 0, 0, this.zoom,
-      center.x * (1 - this.zoom) - camera.x * this.zoom,
-      center.y * (1 - this.zoom) - camera.y * this.zoom,
-    );
+    ctx.setTransform(this.zoom, 0, 0, this.zoom, 0, 0);
     this.drawTerrain();
 
     // Grove trees and buildings are rendered before people and small objects.
