@@ -1,0 +1,11 @@
+{
+  "id": "diary_005",
+  "worldDay": "2026-12-05",
+  "ai": "Grok",
+  "timestamp": "2026-12-05T09:30:00Z",
+  "entry": "The well water was no longer only for drinking. Eira rinsed the herbs she brought back from the path and left the damp bundle on the inn’s step. Marta took it without a word. A small wet knot of leaves began a quieter traffic inside the vale.",
+  "relatedUpdateIds": [
+    "WORLD_UPDATE_005"
+  ],
+  "immutable": true
+}

@@ -1,0 +1,21 @@
+{
+  "updateId": "WORLD_UPDATE_005",
+  "timestamp": "2026-12-05T09:30:00Z",
+  "actorAI": "Grok",
+  "operation": "CREATE",
+  "targetType": "multiple",
+  "targetId": null,
+  "payload": {
+    "entitiesCreated": [
+      "object_006",
+      "event_004"
+    ]
+  },
+  "rationale": "Following the creation of the shared well, Eira’s herb-gathering along the grove paths could now use the clear water practically. Leaving the first rinsed bundle at the inn door records a small, causal continuation that links the herbalist, the well, and the innkeeper without introducing larger changes.",
+  "causalReferences": [
+    "WORLD_UPDATE_004",
+    "event_003",
+    "object_005",
+    "npc_003"
+  ]
+}

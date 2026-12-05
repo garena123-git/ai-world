@@ -1,0 +1,24 @@
+{
+  "id": "event_004",
+  "type": "event",
+  "name": "The First Shared Herbs",
+  "eventId": "event_004",
+  "time": "2026-12-05T09:30:00Z",
+  "location": {
+    "regionId": "region_001",
+    "x": 440,
+    "y": 340
+  },
+  "tier": 0,
+  "participants": ["npc_003", "npc_001"],
+  "cause": "With the new well providing clear water, Eira Moss rinsed the herbs she had gathered along the grove path and left a small damp bundle on the step of The Copper Kettle as a quiet thanks for the shared work on the well.",
+  "consequences": "Marta Voss accepted the herbs for the inn kitchen. The well’s water has begun to serve everyday practical tasks beyond the first drawing, and Eira’s tending of the paths now touches the inn more directly.",
+  "historicalSignificance": "First recorded use of the well water for a practical craft beyond drinking, and a small gesture linking the grove-tender to the innkeeper.",
+  "relatedEntities": ["object_006", "object_005", "building_001", "npc_003", "npc_001", "nature_001"],
+  "createdAt": "2026-12-05T09:30:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Recording a Tier 0 everyday consequence of the well’s creation: the water begins to support the herbalist’s work and a quiet exchange with the inn.",
+  "version": 1,
+  "status": "active",
+  "history": []
+}

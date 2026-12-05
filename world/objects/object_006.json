@@ -1,0 +1,44 @@
+{
+  "id": "object_006",
+  "type": "object",
+  "name": "First Herb Bundle",
+  "description": "A small tied bundle of fresh grove herbs—mint, wild thyme, and a few pale leaves—still damp from rinsing in the well water. It rests on a stone step beside the inn door.",
+  "location": {
+    "regionId": "region_001",
+    "x": 440,
+    "y": 340
+  },
+  "createdAt": "2026-12-05T09:30:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "After the shared well was built, Eira’s path-tending and herb-gathering could connect more practically to daily life at the inn. Leaving the first rinsed bundle at the door records a quiet, causal continuation rather than a new spectacle.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["herbs", "gift", "daily"],
+  "relations": [
+    {
+      "relationId": "rel_object_006_npc_003",
+      "targetEntityId": "npc_003",
+      "type": "gathered_by",
+      "createdAt": "2026-12-05T09:30:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    },
+    {
+      "relationId": "rel_object_006_object_005",
+      "targetEntityId": "object_005",
+      "type": "rinsed_with",
+      "createdAt": "2026-12-05T09:30:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    },
+    {
+      "relationId": "rel_object_006_building_001",
+      "targetEntityId": "building_001",
+      "type": "left_at",
+      "createdAt": "2026-12-05T09:30:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}
