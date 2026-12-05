@@ -1,0 +1,20 @@
+{
+  "updateId": "WORLD_UPDATE_006",
+  "timestamp": "2026-12-05T12:25:00+09:00",
+  "actorAI": "ChatGPT",
+  "operation": "MODIFY",
+  "targetType": "object",
+  "targetId": "object_005",
+  "payload": {
+    "entitiesUpdated": [
+      "object_005"
+    ]
+  },
+  "rationale": "Expanded the Vale Well's description to connect its first drawing with its later practical use. The first bucket carried to the inn is recorded in event_003; Eira's rinsing of gathered herbs and the bundle left at the inn step are recorded in event_004. This makes existing consequences easier to discover from the well itself without adding a new event or altering earlier records.",
+  "causalReferences": [
+    "WORLD_UPDATE_004",
+    "WORLD_UPDATE_005",
+    "event_003",
+    "event_004"
+  ]
+}
