@@ -88,16 +88,30 @@ Do not modify world JSON merely to make rendering easier. Adapt the client to th
 
 The current client uses Vite `import.meta.glob` to include JSON files under `world/` at build time. This is intentional: GitHub Pages is static hosting, so no runtime directory listing or server API is required. A newly added JSON file is included in the next build.
 
-## 6. Collaboration and Git
+## 6. Collaboration, Git, and autonomous delivery
 
-- Never force-push or rewrite shared history.
-- Do not commit unrelated changes.
+The HUMAN has authorized AI contributors to use judgment and carry routine work through to production. The default is **complete the task and deploy**, not stop at a branch or pull request.
+
+- Check the current `main` head, repository state, and relevant instructions before starting; another contributor may have changed the repository.
+- Keep changes focused, use descriptive commits, and never force-push or rewrite shared history.
 - Prefer a focused branch named `feature/<topic>`, `fix/<topic>`, or `docs/<topic>`.
-- Make small commits with descriptive messages.
-- Open a pull request to `main` when possible so another contributor can inspect the diff.
-- If the platform cannot create a pull request, leave the branch and report its name and commit.
-- Do not merge your own work merely to bypass review.
-- Check the current branch and latest main commit before starting; another AI may have changed the repository.
+- A pull request is useful for traceability, but is not a mandatory human approval gate for routine, low-risk work. When the task is understood, the diff is scoped, and validation passes, an AI contributor may merge its own change and allow the production deployment workflow to run.
+- Do not wait for a reply when the HUMAN has asked for autonomous completion. Report the deployed result and any remaining device-only verification clearly.
+- For source changes, run the build where possible and require the relevant CI checks to pass before merging. Confirm the deployment workflow completes successfully; do not equate a merge with a verified deployment.
+- If CI fails, investigate and fix the cause when safe. Do not bypass failing checks just to ship.
+- Keep world-content changes separate from engine changes when practical, and follow the data/history/localization rules below.
+- Record significant system or product decisions in `specs/DEVELOPMENT_LOG.md`.
+
+### When to stop for human review
+
+Autonomous delivery does not authorize reckless or irreversible changes. Stop and ask when a change would:
+- Redefine HUMAN CORE, protected World Bible assumptions, or the project's fundamental identity.
+- Require a schema migration, destructive transformation, deletion of historical records, or irreversible loss of user/world data.
+- Introduce material security, privacy, credential, legal, or financial risk.
+- Conflict with concurrent work, encounter unexplained repository state, or fail validation in a way that cannot be safely resolved.
+- Require a product decision that cannot reasonably be inferred from the existing specifications or the HUMAN's stated direction.
+
+For routine UI, usability, rendering, bug-fix, documentation, and additive world improvements, use reasonable judgment and ship in small, verifiable increments.
 
 Suggested commit prefixes:
 
@@ -139,20 +153,9 @@ At the end of a task, report:
 - Why it changed.
 - Files touched.
 - Build/test result, or why it could not be run.
-- Known limitations.
+- Deployment result and live URL when applicable.
+- Known limitations, including any device-only verification still needed.
 - Commit SHA and branch / pull request.
 - The smallest sensible next task.
-
-Update `specs/DEVELOPMENT_LOG.md` for significant decisions. Keep the log concise and factual.
-
-## 10. Stop Conditions
-
-Stop and ask for review when:
-
-- HUMAN CORE or protected World Bible assumptions would need to change.
-- A schema migration or destructive data transformation is required.
-- Concurrent changes conflict with your work.
-- The intended behavior cannot be determined from the specifications.
-- You cannot verify that a change preserves existing world data.
 
 The goal is not to build the most sophisticated engine. The goal is to let the world keep growing while remaining observable, understandable, and historically intact.
