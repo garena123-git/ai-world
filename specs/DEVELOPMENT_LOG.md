@@ -267,3 +267,19 @@ Replace the Observer's scaled player-drag movement with direct map panning and s
 ### Validation
 - TypeScript/Vite production build and GitHub Pages deployment are checked through GitHub Actions.
 - Android Chrome gesture behavior requires direct device verification after deployment.
+
+
+## 2026-12-05 — Autonomous routine delivery policy
+
+### Decision
+Adopt autonomous production delivery as the default for routine, low-risk AI contributions, following the HUMAN's explicit direction to prioritize steady progress over waiting at a pull-request gate.
+
+### Rules
+- AI contributors should normally complete scoped UI, usability, rendering, bug-fix, documentation, and additive world improvements through production deployment without waiting for a human reply.
+- Pull requests remain useful for traceability, but are not a mandatory approval gate when the task is clear and validation passes; contributors may merge their own routine changes.
+- Run relevant builds and CI checks, investigate failures, and verify the production deployment workflow before reporting completion.
+- Stop for human review on protected project-identity changes, schema migrations, destructive or irreversible data operations, material security/privacy/legal/financial risks, unexplained concurrent conflicts, or decisions that cannot be inferred safely.
+- Report any remaining device-only verification honestly; deployment does not imply that physical-device interaction has been tested.
+
+### Scope
+This policy changes the delivery workflow only. It does not weaken world-history preservation, attribution, schema validation, or the protected project identity.
