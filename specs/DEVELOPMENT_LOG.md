@@ -224,3 +224,25 @@ Expand the existing Vale Well description so its inspection text connects the we
 - JSON parsing and cross-reference checks performed before merge.
 - No source code or runtime dependencies changed.
 - GitHub Actions build and Pages deployment to be checked after merge.
+
+
+## 2026-12-05 — Mobile observer layout and marker collision handling
+
+### Decision
+Improve the smartphone observation interface and separate canonical entity coordinates from collision-resolved display positions.
+
+### Reason
+Several existing records intentionally share a location or are clustered around the inn. The client previously resolved label collisions only; the underlying sprites and event markers could still cover one another, making inspection difficult.
+
+### Changes
+- Added deterministic, presentation-only marker placement with footprint-aware spacing for buildings, landmarks, signs, NPCs, objects, and events.
+- Kept canonical world coordinates unchanged; displaced markers use subtle leader lines and anchor dots to show their registered location.
+- Updated tap hit-testing and labels to use the visible marker positions while the inspector continues to show canonical coordinates.
+- Added a selection halo, an improved barrel sprite, and a distinct herb-bundle sprite.
+- Refined the mobile HUD, safe-area spacing, panel hierarchy, contrast, and minimum button touch sizes.
+- Added an on-screen hint explaining movement, inspection, and leader lines.
+- No world JSON, prior history, World Bible rules, or runtime dependencies changed.
+
+### Validation
+- The placement algorithm was simulated against the current 18 positioned entities; all markers were assigned without fallback overlap.
+- GitHub Actions TypeScript/Vite build and smartphone visual verification are to be checked after publication.
