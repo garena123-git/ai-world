@@ -2,46 +2,122 @@
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>AI WORLD — Observer</title>
     <style>
-      body { margin: 0; background: #1a1a1a; color: #eee; font-family: sans-serif; overflow: hidden; touch-action: auto; }
-      canvas { display: block; background: #2d4a22; touch-action: none; }
-      #info { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.72); padding: 8px 12px; border-radius: 6px; font-size: 14px; max-width: min(300px, calc(100vw - 52px)); line-height: 1.45; z-index: 2; }
-      #inspect { position: absolute; bottom: 10px; left: 10px; right: 10px; box-sizing: border-box; background: rgba(8,17,10,0.94); padding: 12px; border: 1px solid rgba(220,210,170,0.25); border-radius: 10px; font-size: 13px; line-height: 1.45; max-height: 42vh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; display: none; z-index: 3; }
-      #inspect .inspect-header { position: sticky; top: -12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin: -12px -12px 10px; padding: 10px 12px; background: rgba(12,23,14,0.98); border-bottom: 1px solid rgba(220,210,170,0.18); }
-      #inspect .inspect-title { font-size: 16px; font-weight: 700; }
-      #inspect .inspect-row { padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.08); overflow-wrap: anywhere; }
-      #inspect .inspect-label { display: block; color: #e5d4a9; margin-bottom: 2px; }
+      :root {
+        color-scheme: dark;
+        --panel: rgba(13, 22, 16, 0.92);
+        --panel-strong: rgba(10, 18, 13, 0.97);
+        --edge: rgba(220, 205, 160, 0.25);
+        --edge-strong: rgba(220, 205, 160, 0.42);
+        --ink: #f0efdf;
+        --muted: #b8c3ad;
+        --accent: #d8bd7c;
+        --button: #43543d;
+        --button-active: #71865d;
+      }
+      * { box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; height: 100dvh; margin: 0; }
+      body {
+        overflow: hidden; background: #1a261b; color: var(--ink);
+        font-family: system-ui, -apple-system, "Noto Sans JP", sans-serif;
+        touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      }
+      canvas { display: block; width: 100vw; height: 100dvh; background: #2d4a22; touch-action: none; }
+      #info {
+        position: fixed; top: calc(10px + env(safe-area-inset-top)); left: 10px; right: 94px; z-index: 2;
+        min-height: 40px; display: flex; align-items: center; padding: 8px 12px;
+        border: 1px solid var(--edge); border-radius: 12px; background: rgba(12,21,15,0.84);
+        box-shadow: 0 5px 18px rgba(0,0,0,0.24); backdrop-filter: blur(8px);
+        color: #e8eadb; font-size: 11px; line-height: 1.4; white-space: nowrap;
+        overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+      }
+      #controls-hint {
+        position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom));
+        transform: translateX(-50%); z-index: 2; max-width: calc(100vw - 24px);
+        padding: 7px 11px; border: 1px solid rgba(220,205,160,0.18); border-radius: 999px;
+        background: rgba(12,21,15,0.72); color: #d6ddcb; font-size: 10px;
+        line-height: 1.35; text-align: center; white-space: nowrap; pointer-events: none;
+        backdrop-filter: blur(6px);
+      }
+      #inspect {
+        position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
+        z-index: 4; max-height: min(46dvh,500px); padding: 12px; overflow-y: auto;
+        overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+        border: 1px solid var(--edge-strong); border-radius: 14px; background: var(--panel-strong);
+        box-shadow: 0 10px 34px rgba(0,0,0,0.42); backdrop-filter: blur(12px);
+        font-size: 13px; line-height: 1.5; display: none;
+      }
+      #inspect .inspect-header {
+        position: sticky; top: -12px; display: flex; align-items: flex-start;
+        justify-content: space-between; gap: 10px; margin: -12px -12px 10px;
+        padding: 11px 12px; border-bottom: 1px solid var(--edge);
+        border-radius: 14px 14px 0 0; background: rgba(12,22,15,0.98);
+      }
+      #inspect .inspect-title { color: #f4e6c4; font-size: 16px; font-weight: 750; }
+      #inspect .inspect-row { padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.075); overflow-wrap: anywhere; }
+      #inspect .inspect-label { display: block; margin-bottom: 3px; color: var(--accent); font-size: 11px; }
       #inspect .inspect-ja, #inspect .inspect-value { white-space: pre-wrap; }
-      #inspect .inspect-original { color: #b8c1b4; font-size: 11px; margin-top: 2px; overflow-wrap: anywhere; }
-      #inspect .inspect-close { flex: 0 0 auto; margin: 0; padding: 7px 10px; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; background: #374438; color: #fff; }
-      #journal-toggle { position: fixed; top: 10px; right: 10px; z-index: 5; margin: 0; background: #394936; border: 1px solid rgba(230,220,180,0.25); }
-      #journal { position: fixed; z-index: 10; left: 10px; right: 10px; bottom: 10px; max-height: 62vh; display: flex; flex-direction: column; background: rgba(15,22,16,0.97); border: 1px solid #65745d; border-radius: 10px; box-shadow: 0 8px 30px #0009; overflow: hidden; }
+      #inspect .inspect-original { margin-top: 3px; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+      #journal-toggle {
+        position: fixed; top: calc(10px + env(safe-area-inset-top)); right: 10px; z-index: 5;
+        min-width: 74px; min-height: 42px; margin: 0; background: var(--button);
+        border-color: var(--edge-strong);
+      }
+      #journal {
+        position: fixed; z-index: 10; left: 10px; right: 10px;
+        bottom: calc(10px + env(safe-area-inset-bottom)); max-height: min(66dvh,680px);
+        display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--edge-strong);
+        border-radius: 14px; background: var(--panel-strong);
+        box-shadow: 0 12px 38px rgba(0,0,0,0.48); backdrop-filter: blur(12px);
+      }
       #journal[hidden] { display: none; }
-      .journal-header, .journal-tabs { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 10px; border-bottom: 1px solid #465143; }
-      .journal-header strong { font-size: 14px; }
+      .journal-header, .journal-tabs {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        padding: 9px 12px; border-bottom: 1px solid rgba(220,205,160,0.18);
+      }
+      .journal-header strong { color: #f0e5c8; font-size: 14px; letter-spacing: 0.03em; }
       .journal-tabs { justify-content: flex-start; }
-      .journal-tabs button.active { background: #71835e; color: #fff; }
-      #journal-content { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 10px 12px; touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-      .journal-card { padding: 10px 2px; border-bottom: 1px solid #3e493a; }
+      .journal-tabs button { flex: 1; }
+      .journal-tabs button.active { background: var(--button-active); color: #fff; }
+      #journal-content {
+        flex: 1; min-height: 0; overflow-y: auto; padding: 8px 12px 14px;
+        touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+      }
+      .journal-card { padding: 12px 2px; border-bottom: 1px solid rgba(220,205,160,0.16); }
       .journal-card:last-child { border-bottom: 0; }
-      .journal-card-title { margin: 0 0 5px; font-size: 14px; color: #e5e9d9; overflow-wrap: anywhere; }
-      .journal-meta { margin: 0 0 7px; color: #aeb9a5; font-size: 11px; line-height: 1.5; }
-      .journal-body { margin: 0 0 7px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
-      .journal-original { margin: 0 0 7px; padding-left: 8px; border-left: 2px solid #69745e; color: #b8c1b4; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
-      .journal-detail { margin: 0 0 4px; color: #c0c9b7; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
-      .journal-empty { color: #b9c6ae; font-size: 13px; padding: 12px 2px; }
-      .journal-filter { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0 10px; border-bottom: 1px solid #3e493a; }
-      .journal-filter-label { font-size: 12px; color: #e5d4a9; }
-      .journal-show-all { flex: 0 0 auto; margin: 0; padding: 6px 8px; }
-      .inspect-history-button { display: block; width: 100%; margin: 12px 0 2px; padding: 10px; background: #40563c; border: 1px solid rgba(230,220,180,0.28); border-radius: 7px; color: #f3efdF; }
-      button { background: #444; color: white; border: none; padding: 6px 12px; border-radius: 4px; margin: 4px; }
+      .journal-card-title { margin: 0 0 6px; color: #f0e5c8; font-size: 14px; overflow-wrap: anywhere; }
+      .journal-meta { margin: 0 0 8px; color: #afbea8; font-size: 11px; line-height: 1.5; }
+      .journal-body { margin: 0 0 8px; color: #e1e6d9; font-size: 13px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .journal-original { margin: 0 0 8px; padding-left: 9px; border-left: 2px solid #758269; color: #b8c3ad; font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
+      .journal-detail { margin: 0 0 4px; color: #c0cbb8; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+      .journal-empty { padding: 14px 2px; color: #c3ceb9; font-size: 13px; }
+      .journal-filter { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0 10px; border-bottom: 1px solid rgba(220,205,160,0.16); }
+      .journal-filter-label { color: #e7d7af; font-size: 12px; }
+      .inspect-close, .journal-header button, .journal-show-all { min-height: 40px; }
+      .inspect-history-button {
+        display: block; width: 100%; min-height: 44px; margin: 12px 0 2px; padding: 10px;
+        border: 1px solid var(--edge-strong); border-radius: 9px; background: #405a3b; color: #f3efdf;
+      }
+      button {
+        min-height: 40px; margin: 0; padding: 8px 12px; border: 1px solid rgba(255,255,255,0.13);
+        border-radius: 9px; background: #394638; color: #f4f3e9; font: inherit;
+        font-size: 12px; cursor: pointer; touch-action: manipulation;
+      }
+      button:active { filter: brightness(1.18); }
+      button:focus-visible { outline: 2px solid #e5ca88; outline-offset: 2px; }
+      @media (min-width: 700px) {
+        #inspect { left: auto; width: min(440px,calc(100vw - 24px)); max-height: 72dvh; }
+        #journal { left: auto; width: min(520px,calc(100vw - 24px)); max-height: 78dvh; }
+        #controls-hint { font-size: 11px; }
+      }
     </style>
   </head>
   <body>
     <canvas id="game"></canvas>
-    <div id="info">観測者位置: 読み込み中...</div>
+    <div id="info" aria-live="polite">観測者位置: 読み込み中...</div>
+    <div id="controls-hint">ドラッグで移動 ・ マーカーをタップして詳細 ・ 接続線の先が登録座標</div>
     <button id="journal-toggle" type="button" aria-expanded="false" aria-controls="journal">記録</button>
     <section id="journal" aria-label="世界の記録" hidden>
       <header class="journal-header">
