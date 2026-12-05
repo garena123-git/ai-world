@@ -41,6 +41,17 @@
         line-height: 1.35; text-align: center; white-space: nowrap; pointer-events: none;
         backdrop-filter: blur(6px);
       }
+      #map-controls {
+        position: fixed; right: 12px; bottom: calc(62px + env(safe-area-inset-bottom));
+        z-index: 6; display: flex; flex-direction: column; gap: 7px; padding: 6px;
+        border: 1px solid var(--edge); border-radius: 13px; background: rgba(12,21,15,0.78);
+        box-shadow: 0 5px 18px rgba(0,0,0,0.28); backdrop-filter: blur(8px);
+      }
+      #map-controls button {
+        width: 42px; height: 42px; min-height: 42px; padding: 0;
+        font-size: 21px; font-weight: 600;
+      }
+      #map-controls #zoom-reset { font-size: 10px; font-weight: 700; }
       #inspect {
         position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
         z-index: 4; max-height: min(46dvh,500px); padding: 12px; overflow-y: auto;
@@ -117,7 +128,12 @@
   <body>
     <canvas id="game"></canvas>
     <div id="info" aria-live="polite">観測者位置: 読み込み中...</div>
-    <div id="controls-hint">ドラッグで移動 ・ マーカーをタップして詳細 ・ 接続線の先が登録座標</div>
+    <div id="controls-hint">ドラッグで移動 ・ 2本指で拡大縮小 ・ ダブルタップで拡大</div>
+    <div id="map-controls" aria-label="地図の拡大縮小">
+      <button id="zoom-in" type="button" aria-label="拡大" title="拡大">＋</button>
+      <button id="zoom-out" type="button" aria-label="縮小" title="縮小">−</button>
+      <button id="zoom-reset" type="button" aria-label="倍率をリセット" title="倍率をリセット">1:1</button>
+    </div>
     <button id="journal-toggle" type="button" aria-expanded="false" aria-controls="journal">記録</button>
     <section id="journal" aria-label="世界の記録" hidden>
       <header class="journal-header">
