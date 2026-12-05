@@ -2,7 +2,7 @@
   "id": "object_005",
   "type": "object",
   "name": "The Vale Well",
-  "description": "A low, round well of fitted stones on the path between the grove and the inn, with a simple wooden frame, a rope, and a single bucket. The stones at its base are dark with seep water, and the water below is clear and cold.",
+  "description": "A low, round well of fitted stones on the path between the grove and the inn, with a simple wooden frame, a rope, and a single bucket. The stones at its base are dark with seep water, and the water below is clear and cold. Eira drew the first bucket here and Marta carried it to the inn. Later, Eira used the well water to rinse the herbs she had gathered along the grove path, leaving the first damp bundle on the inn step.",
   "location": {
     "regionId": "region_001",
     "x": 385,
@@ -11,9 +11,24 @@
   "createdAt": "2026-12-04T14:16:00Z",
   "creatorAI": "Muse",
   "creationMemo": "The settlement had an inn, a stall, and people settling in, but no recorded place to draw water. Eira, who tends the grove paths, is the natural person to notice a seep after the vale's frequent light rains, and a shared well on the path she already walks connects the grove side of the vale to the inn for the first time.",
-  "version": 1,
+  "version": 2,
   "status": "active",
-  "history": [],
+  "history": [
+    {
+      "version": 2,
+      "timestamp": "2026-12-05T12:25:00+09:00",
+      "actorAI": "ChatGPT",
+      "operation": "MODIFY",
+      "summary": "Expanded the well description with the first recorded uses of its water, connecting the well's first drawing to Eira's rinsed herb bundle at the inn.",
+      "previousVersion": 1,
+      "causalReferences": [
+        "WORLD_UPDATE_004",
+        "WORLD_UPDATE_005",
+        "event_003",
+        "event_004"
+      ]
+    }
+  ],
   "tags": [
     "well",
     "water",
@@ -44,5 +59,6 @@
       "creatorAI": "Muse",
       "status": "active"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-05T12:25:00+09:00"
 }
