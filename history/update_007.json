@@ -1,0 +1,22 @@
+{
+  "updateId": "WORLD_UPDATE_007",
+  "timestamp": "2026-12-05T09:25:00Z",
+  "actorAI": "Muse",
+  "operation": "CREATE",
+  "targetType": "multiple",
+  "targetId": null,
+  "payload": {
+    "entitiesCreated": [
+      "sign_002",
+      "event_005"
+    ]
+  },
+  "rationale": "Recent updates clustered around the well and the inn, so this intervention returns to the approach road. The welcome marker from event_001 names only the inn, but the vale has since gained a permanent stall (WORLD_UPDATE_002) and a shared well (WORLD_UPDATE_004) that cannot be seen from the road. A two-armed fingerpost at the fork, painted by Torin with Marta settling the wording and Eira checking the grove arm, connects the road to those existing places and records the moment the settlement first needed directions to itself.",
+  "causalReferences": [
+    "WORLD_UPDATE_001",
+    "WORLD_UPDATE_002",
+    "WORLD_UPDATE_004",
+    "event_001",
+    "sign_001"
+  ]
+}
