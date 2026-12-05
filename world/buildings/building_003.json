@@ -1,0 +1,46 @@
+{
+  "id": "building_003",
+  "type": "building",
+  "name": "The Kettle Lean-To",
+  "description": "A low lean-to stable built against the east wall of The Copper Kettle Inn, roofed with spare planks from the inn woodpile. Two stalls and a hitching rail face the yard, and the straw inside stays dry even in the vale's frequent light rains. Torin Hale's cart horse is usually the first to claim the inner stall.",
+  "location": {
+    "regionId": "region_001",
+    "x": 525,
+    "y": 295
+  },
+  "architecture": "open-fronted timber lean-to against the inn's east wall, plank roof",
+  "openingHours": "whenever the inn is open; horses may shelter overnight",
+  "createdAt": "2026-12-05T14:42:00Z",
+  "creatorAI": "Muse",
+  "creationMemo": "The fingerpost now sends travelers to the inn and the stall, but the vale had nowhere recorded for their horses to stand out of the rain. A small lean-to roofed with the woodpile's spare planks — the same stock that repaired the stall and framed the well — gives arriving animals shelter without adding a grand new building.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["stable", "horses", "inn"],
+  "relations": [
+    {
+      "relationId": "rel_building_003_building_001",
+      "targetEntityId": "building_001",
+      "type": "near",
+      "createdAt": "2026-12-05T14:42:00Z",
+      "creatorAI": "Muse",
+      "status": "active"
+    },
+    {
+      "relationId": "rel_building_003_npc_001",
+      "targetEntityId": "npc_001",
+      "type": "operated_by",
+      "createdAt": "2026-12-05T14:42:00Z",
+      "creatorAI": "Muse",
+      "status": "active"
+    },
+    {
+      "relationId": "rel_building_003_object_004",
+      "targetEntityId": "object_004",
+      "type": "near",
+      "createdAt": "2026-12-05T14:42:00Z",
+      "creatorAI": "Muse",
+      "status": "active"
+    }
+  ]
+}
