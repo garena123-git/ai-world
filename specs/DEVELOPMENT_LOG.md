@@ -246,3 +246,24 @@ Several existing records intentionally share a location or are clustered around 
 ### Validation
 - The placement algorithm was simulated against the current 18 positioned entities; all markers were assigned without fallback overlap.
 - GitHub Actions TypeScript/Vite build and smartphone visual verification are to be checked after publication.
+
+
+## 2026-12-05 — Google Maps-style touch navigation
+
+### Decision
+Replace the Observer's scaled player-drag movement with direct map panning and standard multi-touch navigation.
+
+### Changes
+- One-finger drag moves the map in the same direction and distance as the finger.
+- Release momentum continues the pan and decelerates smoothly; a new gesture stops the momentum.
+- Two-finger pinch zooms around the gesture midpoint while midpoint movement pans the map.
+- Double-tap zooms in around the tapped point.
+- Desktop wheel zooms around the cursor.
+- Added accessible on-screen zoom-in, zoom-out and 1:1 reset controls.
+- Kept the Observer centered on the viewport; keyboard navigation remains supported.
+- Added zoom-aware marker hit-testing and camera bounds clamping.
+- No world coordinates, world records, history, locale content or runtime dependencies changed.
+
+### Validation
+- TypeScript/Vite production build and GitHub Pages deployment are checked through GitHub Actions.
+- Android Chrome gesture behavior requires direct device verification after deployment.
