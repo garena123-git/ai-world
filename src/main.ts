@@ -15,4 +15,7 @@ const journal = new Journal(
 );
 
 const game = new Game(canvas, infoEl, inspectEl, (entityId) => journal.showForEntity(entityId));
+document.getElementById('zoom-in')?.addEventListener('click', () => game.zoomBy(1.35));
+document.getElementById('zoom-out')?.addEventListener('click', () => game.zoomBy(1 / 1.35));
+document.getElementById('zoom-reset')?.addEventListener('click', () => game.resetZoom());
 game.start();

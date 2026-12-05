@@ -81,6 +81,17 @@ export class Game {
   private displayPositions = new Map<string, { x: number; y: number }>();
   private keys: Record<string, boolean> = {};
   private pointerStart: { x: number; y: number } | null = null;
+  private activePointers = new Map<number, { x: number; y: number }>();
+  private pinchDistance = 0;
+  private pinchMidpoint: { x: number; y: number } | null = null;
+  private gestureMoved = false;
+  private lastPointerMoveAt = 0;
+  private lastTapAt = 0;
+  private lastTapPosition: { x: number; y: number } | null = null;
+  private inertia = { x: 0, y: 0 };
+  private zoom = 1;
+  private readonly minZoom = 0.75;
+  private readonly maxZoom = 3.5;
   private suppressNextClick = false;
   private regionId = '';
   private regionName = 'AI WORLD';
@@ -109,12 +120,62 @@ export class Game {
     canvas.addEventListener('pointerup', (event) => this.onPointerEnd(event));
     canvas.addEventListener('pointercancel', (event) => this.onPointerEnd(event));
     canvas.addEventListener('click', (event) => this.onClick(event));
+    canvas.addEventListener('wheel', (event) => {
+      event.preventDefault();
+      this.zoomAt(event.clientX, event.clientY, this.zoom * Math.exp(-event.deltaY * 0.0015));
+    }, { passive: false });
     this.loadWorld();
   }
 
   private resize() {
     this.canvas.width = window.innerWidth;
     this.canvas.height = window.innerHeight;
+  }
+
+
+  private viewportCenter() {
+    return { x: this.canvas.width / 2, y: this.canvas.height / 2 };
+  }
+
+  private clampCamera() {
+    const visibleWidth = this.canvas.width / this.zoom;
+    const visibleHeight = this.canvas.height / this.zoom;
+    const maxX = this.worldBounds.maxX - visibleWidth;
+    const maxY = this.worldBounds.maxY - visibleHeight;
+    this.camera.x = maxX < this.worldBounds.minX
+      ? (this.worldBounds.minX + this.worldBounds.maxX - visibleWidth) / 2
+      : Math.max(this.worldBounds.minX, Math.min(maxX, this.camera.x));
+    this.camera.y = maxY < this.worldBounds.minY
+      ? (this.worldBounds.minY + this.worldBounds.maxY - visibleHeight) / 2
+      : Math.max(this.worldBounds.minY, Math.min(maxY, this.camera.y));
+    this.player.x = this.camera.x + visibleWidth / 2;
+    this.player.y = this.camera.y + visibleHeight / 2;
+  }
+
+  private zoomAt(clientX: number, clientY: number, requestedZoom: number) {
+    const rect = this.canvas.getBoundingClientRect();
+    const pointX = clientX - rect.left;
+    const pointY = clientY - rect.top;
+    const nextZoom = Math.max(this.minZoom, Math.min(this.maxZoom, requestedZoom));
+    if (Math.abs(nextZoom - this.zoom) < 0.0001) return;
+    const worldX = this.camera.x + pointX / this.zoom;
+    const worldY = this.camera.y + pointY / this.zoom;
+    this.zoom = nextZoom;
+    this.camera.x = worldX - pointX / this.zoom;
+    this.camera.y = worldY - pointY / this.zoom;
+    this.inertia.x = 0;
+    this.inertia.y = 0;
+    this.clampCamera();
+  }
+
+  public zoomBy(factor: number) {
+    const rect = this.canvas.getBoundingClientRect();
+    const center = this.viewportCenter();
+    this.zoomAt(rect.left + center.x, rect.top + center.y, this.zoom * factor);
+  }
+
+  public resetZoom() {
+    this.zoomBy(1 / this.zoom);
   }
 
   private loadWorld() {
@@ -304,28 +365,86 @@ export class Game {
     this.ctx.restore();
   }
 
+
   private onPointerDown(event: PointerEvent) {
-    this.pointerStart = { x: event.clientX, y: event.clientY };
-    this.suppressNextClick = false;
+    this.activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     this.canvas.setPointerCapture(event.pointerId);
+    this.inertia.x = 0;
+    this.inertia.y = 0;
+    this.suppressNextClick = false;
+    if (this.activePointers.size >= 2) {
+      const points = [...this.activePointers.values()];
+      this.pinchDistance = Math.hypot(points[1].x - points[0].x, points[1].y - points[0].y);
+      this.pinchMidpoint = { x: (points[0].x + points[1].x) / 2, y: (points[0].y + points[1].y) / 2 };
+      this.gestureMoved = true;
+      this.pointerStart = null;
+      return;
+    }
+    this.pointerStart = { x: event.clientX, y: event.clientY };
+    this.lastPointerMoveAt = performance.now();
+    this.gestureMoved = false;
   }
 
   private onPointerMove(event: PointerEvent) {
-    if (!this.pointerStart || event.buttons === 0) return;
-    const rawDx = event.clientX - this.pointerStart.x;
-    const rawDy = event.clientY - this.pointerStart.y;
-    if (Math.abs(rawDx) + Math.abs(rawDy) > 8) this.suppressNextClick = true;
-    const dx = rawDx * 0.15;
-    const dy = rawDy * 0.15;
-    this.player.x += dx;
-    this.player.y += dy;
+    if (!this.activePointers.has(event.pointerId)) return;
+    this.activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (this.activePointers.size >= 2) {
+      const points = [...this.activePointers.values()];
+      const distance = Math.hypot(points[1].x - points[0].x, points[1].y - points[0].y);
+      const midpoint = { x: (points[0].x + points[1].x) / 2, y: (points[0].y + points[1].y) / 2 };
+      if (this.pinchDistance > 0 && this.pinchMidpoint) {
+        this.camera.x -= (midpoint.x - this.pinchMidpoint.x) / this.zoom;
+        this.camera.y -= (midpoint.y - this.pinchMidpoint.y) / this.zoom;
+        this.clampCamera();
+        this.zoomAt(midpoint.x, midpoint.y, this.zoom * (distance / this.pinchDistance));
+      }
+      this.pinchDistance = distance;
+      this.pinchMidpoint = midpoint;
+      this.gestureMoved = true;
+      this.inertia.x = 0;
+      this.inertia.y = 0;
+      return;
+    }
+    if (!this.pointerStart) return;
+    const dx = event.clientX - this.pointerStart.x;
+    const dy = event.clientY - this.pointerStart.y;
+    const now = performance.now();
+    const elapsed = Math.max(8, now - this.lastPointerMoveAt);
+    if (Math.abs(dx) + Math.abs(dy) > 6) this.gestureMoved = true;
+    this.camera.x -= dx / this.zoom;
+    this.camera.y -= dy / this.zoom;
+    this.clampCamera();
+    const frameFactor = 16.67 / elapsed;
+    this.inertia.x = -dx / this.zoom * frameFactor;
+    this.inertia.y = -dy / this.zoom * frameFactor;
     this.pointerStart = { x: event.clientX, y: event.clientY };
+    this.lastPointerMoveAt = now;
   }
 
   private onPointerEnd(event: PointerEvent) {
-    this.pointerStart = null;
-    if (this.canvas.hasPointerCapture(event.pointerId)) {
-      this.canvas.releasePointerCapture(event.pointerId);
+    const wasMultiTouch = this.activePointers.size >= 2;
+    this.activePointers.delete(event.pointerId);
+    if (this.canvas.hasPointerCapture(event.pointerId)) this.canvas.releasePointerCapture(event.pointerId);
+    if (event.type === 'pointercancel') {
+      this.inertia.x = 0;
+      this.inertia.y = 0;
+      this.suppressNextClick = false;
+    } else if (this.gestureMoved || wasMultiTouch) {
+      this.suppressNextClick = true;
+    }
+    if (this.activePointers.size === 1) {
+      const remaining = [...this.activePointers.values()][0];
+      this.pointerStart = { x: remaining.x, y: remaining.y };
+      this.lastPointerMoveAt = performance.now();
+      this.gestureMoved = true;
+      this.pinchDistance = 0;
+      this.pinchMidpoint = null;
+      this.inertia.x = 0;
+      this.inertia.y = 0;
+    } else if (this.activePointers.size === 0) {
+      this.pointerStart = null;
+      this.pinchDistance = 0;
+      this.pinchMidpoint = null;
     }
   }
 
@@ -335,26 +454,36 @@ export class Game {
       return;
     }
     const rect = this.canvas.getBoundingClientRect();
-    const worldX = event.clientX - rect.left + this.camera.x;
-    const worldY = event.clientY - rect.top + this.camera.y;
+    const tap = { x: event.clientX, y: event.clientY };
+    const now = performance.now();
+    if (this.lastTapPosition && now - this.lastTapAt < 320 &&
+        Math.hypot(tap.x - this.lastTapPosition.x, tap.y - this.lastTapPosition.y) < 28) {
+      this.lastTapAt = 0;
+      this.lastTapPosition = null;
+      this.zoomAt(event.clientX, event.clientY, this.zoom * 2);
+      return;
+    }
+    this.lastTapAt = now;
+    this.lastTapPosition = tap;
+    const pointX = event.clientX - rect.left;
+    const pointY = event.clientY - rect.top;
+    const worldX = this.camera.x + pointX / this.zoom;
+    const worldY = this.camera.y + pointY / this.zoom;
     let nearest: Entity | null = null;
     let nearestDistance = Number.POSITIVE_INFINITY;
-
     for (const entity of this.entities) {
       const position = this.displayPositions.get(entity.id) ?? { x: entity.x, y: entity.y };
       const dx = position.x - worldX;
       const dy = position.y - worldY;
       const distance = dx * dx + dy * dy;
-      const radius = this.markerTapRadius(entity);
+      const radius = this.markerTapRadius(entity) / this.zoom;
       if (distance <= radius * radius && distance < nearestDistance) {
         nearest = entity;
         nearestDistance = distance;
       }
     }
-
-    if (nearest) {
-      this.showInspect(nearest);
-    } else {
+    if (nearest) this.showInspect(nearest);
+    else {
       this.inspectEl.style.display = 'none';
       this.selectedEntityId = '';
     }
@@ -485,8 +614,24 @@ export class Game {
     this.inspectEl.append(historyButton);
   }
 
-  private update() {
-    const speed = 3;
+  private update(deltaMs = 16.67) {
+    const inertiaScale = deltaMs / 16.67;
+    if (Math.abs(this.inertia.x) > 0.01 || Math.abs(this.inertia.y) > 0.01) {
+      this.camera.x += this.inertia.x * inertiaScale;
+      this.camera.y += this.inertia.y * inertiaScale;
+      const before = { x: this.camera.x, y: this.camera.y };
+      this.clampCamera();
+      if (Math.abs(this.camera.x - before.x) > 0.01) this.inertia.x = 0;
+      if (Math.abs(this.camera.y - before.y) > 0.01) this.inertia.y = 0;
+      const friction = Math.pow(0.90, inertiaScale);
+      this.inertia.x *= friction;
+      this.inertia.y *= friction;
+    } else {
+      this.inertia.x = 0;
+      this.inertia.y = 0;
+    }
+
+    const speed = 3 / this.zoom;
     if (this.keys.w || this.keys.arrowup) this.player.y -= speed;
     if (this.keys.s || this.keys.arrowdown) this.player.y += speed;
     if (this.keys.a || this.keys.arrowleft) this.player.x -= speed;
@@ -494,14 +639,20 @@ export class Game {
 
     this.player.x = Math.max(this.worldBounds.minX, Math.min(this.worldBounds.maxX, this.player.x));
     this.player.y = Math.max(this.worldBounds.minY, Math.min(this.worldBounds.maxY, this.player.y));
-    this.camera.x = this.player.x - this.canvas.width / 2;
-    this.camera.y = this.player.y - this.canvas.height / 2;
+    if (this.keys.w || this.keys.arrowup || this.keys.s || this.keys.arrowdown || this.keys.a || this.keys.arrowleft || this.keys.arrowright || this.keys.d) {
+      this.inertia.x = 0;
+      this.inertia.y = 0;
+    }
+    const center = this.viewportCenter();
+    this.camera.x = this.player.x - center.x / this.zoom;
+    this.camera.y = this.player.y - center.y / this.zoom;
+    this.clampCamera();
   }
 
   private drawTerrain() {
     const { ctx, canvas, camera } = this;
     ctx.fillStyle = '#496b3b';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(camera.x - canvas.width, camera.y - canvas.height, canvas.width * 3, canvas.height * 3);
 
     // A restrained, deterministic grass texture: stable between frames and devices.
     for (let y = Math.floor((camera.y - 40) / 34) * 34; y < camera.y + canvas.height + 40; y += 34) {
@@ -921,8 +1072,15 @@ export class Game {
       const rect = element.getBoundingClientRect();
       return { left: rect.left - canvasRect.left, top: rect.top - canvasRect.top, right: rect.right - canvasRect.left, bottom: rect.bottom - canvasRect.top };
     };
-    const blocked: Rect[] = [toCanvasRect(this.infoEl)];
-    if (this.inspectEl.style.display !== 'none') blocked.push(toCanvasRect(this.inspectEl));
+    const labelScale = 1 / this.zoom;
+    const toWorldRect = (rect: Rect): Rect => ({
+      left: rect.left * labelScale,
+      top: rect.top * labelScale,
+      right: rect.right * labelScale,
+      bottom: rect.bottom * labelScale,
+    });
+    const blocked: Rect[] = [toWorldRect(toCanvasRect(this.infoEl))];
+    if (this.inspectEl.style.display !== 'none') blocked.push(toWorldRect(toCanvasRect(this.inspectEl)));
 
     const priority = (entity: Entity) => {
       if (entity.id === this.selectedEntityId) return 0;
@@ -942,8 +1100,8 @@ export class Game {
     for (const entity of sorted) {
       const local = ja.entities[entity.id];
       const label = local?.label ?? local?.name ?? entity.name;
-      ctx.font = entity.type === 'npc' ? '12px sans-serif' : '11px sans-serif';
-      const maxWidth = Math.max(84, Math.min(canvas.width - 24, 178));
+      ctx.font = entity.type === 'npc' ? (12 * labelScale) + 'px sans-serif' : (11 * labelScale) + 'px sans-serif';
+      const maxWidth = Math.max(84, Math.min(canvas.width - 24, 178)) * labelScale;
       let shown = label;
       if (ctx.measureText(shown).width > maxWidth) {
         const chars = Array.from(shown);
@@ -953,18 +1111,24 @@ export class Game {
       const width = ctx.measureText(shown).width;
       const sx = entity.x - camera.x;
       const sy = entity.y - camera.y;
-      const offsets: Array<[number, number]> = entity.type === 'npc'
+      const baseOffsets: Array<[number, number]> = entity.type === 'npc'
         ? [[0,-27],[0,34],[42,-8],[-42,-8],[38,-31],[-38,-31],[0,-47]]
         : entity.type === 'building'
           ? [[0,38],[0,-37],[52,0],[-52,0],[42,35],[-42,35]]
           : [[0,-30],[0,30],[42,0],[-42,0],[38,-28],[-38,-28],[0,-45]];
+      const offsets = baseOffsets.map(([dx, dy]) => [dx * labelScale, dy * labelScale] as [number, number]);
 
       let chosen: { anchorX: number; baselineY: number; rect: Rect } | null = null;
       for (const [dx, dy] of offsets) {
-        const anchorX = Math.max(width / 2 + 9, Math.min(canvas.width - width / 2 - 9, sx + dx));
+        const anchorX = Math.max(width / 2 + 9 * labelScale, Math.min(canvas.width * labelScale - width / 2 - 9 * labelScale, sx + dx));
         const baselineY = sy + dy;
-        const rect = { left: anchorX - width / 2 - 5, top: baselineY - 12, right: anchorX + width / 2 + 5, bottom: baselineY + 4 };
-        if (rect.top < 6 || rect.bottom > canvas.height - 6) continue;
+        const rect = {
+          left: anchorX - width / 2 - 5 * labelScale,
+          top: baselineY - 12 * labelScale,
+          right: anchorX + width / 2 + 5 * labelScale,
+          bottom: baselineY + 4 * labelScale,
+        };
+        if (rect.top < 6 * labelScale || rect.bottom > canvas.height * labelScale - 6 * labelScale) continue;
         if (blocked.some((area) => overlaps(rect, area)) || placed.some((area) => overlaps(rect, area))) continue;
         chosen = { anchorX, baselineY, rect };
         break;
@@ -976,7 +1140,7 @@ export class Game {
       ctx.fillRect(chosen.rect.left, chosen.rect.top, chosen.rect.right - chosen.rect.left, chosen.rect.bottom - chosen.rect.top);
       if (entity.id === this.selectedEntityId) {
         ctx.strokeStyle = '#e2bd72';
-        ctx.lineWidth = 1;
+        ctx.lineWidth = labelScale;
         ctx.strokeRect(chosen.rect.left, chosen.rect.top, chosen.rect.right - chosen.rect.left, chosen.rect.bottom - chosen.rect.top);
       }
       ctx.fillStyle = '#f5f0df';
@@ -988,6 +1152,9 @@ export class Game {
 
   private draw() {
     const { ctx, camera } = this;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    ctx.setTransform(this.zoom, 0, 0, this.zoom, 0, 0);
     this.drawTerrain();
 
     // Grove trees and buildings are rendered before people and small objects.
@@ -1037,11 +1204,14 @@ export class Game {
 
 
   start() {
-    const loop = () => {
-      this.update();
+    let previousFrame = 0;
+    const loop = (timestamp: number) => {
+      const deltaMs = previousFrame ? Math.min(40, timestamp - previousFrame) : 16.67;
+      previousFrame = timestamp;
+      this.update(deltaMs);
       this.draw();
       requestAnimationFrame(loop);
     };
-    loop();
+    requestAnimationFrame(loop);
   }
 }
