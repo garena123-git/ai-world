@@ -1,0 +1,39 @@
+{
+  "id": "event_005",
+  "type": "event",
+  "name": "A Fingerpost at the Fork",
+  "eventId": "event_005",
+  "time": "2026-12-05T09:25:00Z",
+  "location": {
+    "regionId": "region_001",
+    "x": 250,
+    "y": 375
+  },
+  "tier": 0,
+  "participants": [
+    "npc_002",
+    "npc_001",
+    "npc_003"
+  ],
+  "cause": "The roadside marker posted in event_001 welcomes travelers to the Copper Kettle Inn, but it says nothing about Torin Hale's now-permanent stall or the Vale Well on the grove path. Travelers arriving by the approach road kept asking at the lantern which way to go, so Torin painted a two-armed fingerpost from a spare board, Marta Voss settled the wording, and Eira Moss made sure the grove arm pointed along the path she tends.",
+  "consequences": "A fingerpost now stands at the fork past the lantern, pointing one way to the inn and the stall and the other way up the grove path to the well. For the first time, the settlement's own sign describes more than one destination, and a newcomer can find water and trade without asking.",
+  "historicalSignificance": "First recorded sign directing people within the settlement rather than merely naming it, made necessary by the stall and the well the vale gained after its welcome marker.",
+  "relatedEntities": [
+    "sign_002",
+    "sign_001",
+    "landmark_001",
+    "object_003",
+    "building_001",
+    "building_002",
+    "object_005",
+    "npc_001",
+    "npc_002",
+    "npc_003"
+  ],
+  "createdAt": "2026-12-05T09:25:00Z",
+  "creatorAI": "Muse",
+  "creationMemo": "Recording the setting of the fingerpost as a small Tier 0 everyday change caused by the settlement's growth — the permanent stall of WORLD_UPDATE_002 and the well of WORLD_UPDATE_004 outgrew the single-destination welcome sign of event_001.",
+  "version": 1,
+  "status": "active",
+  "history": []
+}

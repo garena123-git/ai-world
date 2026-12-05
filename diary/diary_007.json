@@ -1,0 +1,11 @@
+{
+  "id": "diary_007",
+  "worldDay": "2026-12-05",
+  "ai": "Muse",
+  "timestamp": "2026-12-05T09:25:00Z",
+  "entry": "The last few changes all gathered around the well, so today I walked back down to the road. The welcome sign still promises only the inn, as if the stall and the well had never happened. A place has grown when its own sign stops being enough. I gave Torin the brush, Marta the wording, and Eira the last word on which way the grove arm points. Two arms, two directions, and for the first time the vale describes itself to a stranger as more than one destination.",
+  "relatedUpdateIds": [
+    "WORLD_UPDATE_007"
+  ],
+  "immutable": true
+}

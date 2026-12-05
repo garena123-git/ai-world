@@ -1,0 +1,41 @@
+{
+  "id": "sign_002",
+  "type": "sign",
+  "name": "Vale Fork Fingerpost",
+  "description": "A two-armed wooden fingerpost where the approach road forks toward the settlement. One arm, painted in Torin Hale's slightly uneven lettering, points to the inn and his stall; the other points up the grove path toward the Vale Well. Marta Voss insisted the inn be named first, and Eira Moss checked that the grove arm points true before the post was set.",
+  "location": {
+    "regionId": "region_001",
+    "x": 250,
+    "y": 375
+  },
+  "text": "Copper Kettle Inn & Hale's Stall this way — Grove Path & the Vale Well that way.",
+  "createdAt": "2026-12-05T09:25:00Z",
+  "creatorAI": "Muse",
+  "creationMemo": "The welcome marker at the roadside names only the inn, but the vale now also has a permanent stall and a shared well that arriving travelers cannot see from the road. A small fingerpost at the fork connects the approach road to the places the settlement has gained since WORLD_UPDATE_001, without adding any new place of its own.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": [
+    "signpost",
+    "road",
+    "entrance"
+  ],
+  "relations": [
+    {
+      "createdAt": "2026-12-05T09:25:00Z",
+      "creatorAI": "Muse",
+      "relationId": "rel_sign_002_road",
+      "status": "active",
+      "targetEntityId": "landmark_001",
+      "type": "marks"
+    },
+    {
+      "createdAt": "2026-12-05T09:25:00Z",
+      "creatorAI": "Muse",
+      "relationId": "rel_sign_002_lantern",
+      "status": "active",
+      "targetEntityId": "object_003",
+      "type": "near"
+    }
+  ]
+}
