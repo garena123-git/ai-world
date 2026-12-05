@@ -184,3 +184,20 @@ High-tier events should be rare.
 
 ### Architecture Impact
 WORLD_RULES, DATA_SCHEMA, UPDATE_PROTOCOL, CORE_SPEC, REPOSITORY_SPEC, and INITIAL_IMPLEMENTATION_TASK were updated together to keep the specification coherent.
+
+## 2026-12-05 — Dedicated rendering for the Vale Well
+
+### Decision
+Give the existing Vale Well (object_005) a distinct, lightweight Canvas representation instead of the generic object fallback.
+
+### Reason
+WORLD_UPDATE_004 established the well as a central shared water source. Its current generic lantern-like fallback obscures what the object is, reducing the value of inspecting this new world feature.
+
+### Changes
+- Added a dedicated well drawing: fitted stone rim, dark water opening, timber crossbar, rope, and bucket.
+- Kept all world data, entity IDs, history, diary, and localization unchanged.
+- Added no runtime dependencies.
+
+### Validation
+- GitHub Actions TypeScript check and Vite production build required before merge.
+- Android Chrome / Pixel visual verification is required to confirm the small well remains recognizable at phone scale.
