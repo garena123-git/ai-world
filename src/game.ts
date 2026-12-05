@@ -617,6 +617,58 @@ export class Game {
         ctx.fillRect(sx - 12, sy - 4, 24, 8);
         ctx.fillRect(sx - 9, sy + 4, 3, 8);
         ctx.fillRect(sx + 6, sy + 4, 3, 8);
+      } else if (entity.id === 'object_005') {
+        // A compact stone well with a visible dark water opening, wooden frame and bucket.
+        ctx.fillStyle = 'rgba(24,28,20,0.28)';
+        ctx.beginPath();
+        ctx.ellipse(sx + 1, sy + 8, 23, 13, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#77796d';
+        ctx.beginPath();
+        ctx.ellipse(sx, sy + 2, 20, 13, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#aaa995';
+        ctx.beginPath();
+        ctx.ellipse(sx, sy - 1, 17, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#344c4b';
+        ctx.beginPath();
+        ctx.ellipse(sx, sy - 2, 11, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#7ca09a';
+        ctx.beginPath();
+        ctx.ellipse(sx - 3, sy - 4, 4, 1.5, -0.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Uneven fitted stones around the rim.
+        const stones = [[-13,-2],[-7,-9],[3,-10],[12,-5],[14,4],[5,9],[-7,8],[-15,4]];
+        for (const [dx, dy] of stones) {
+          ctx.fillStyle = '#62685f';
+          ctx.fillRect(sx + dx - 3, sy + dy - 2, 7, 5);
+          ctx.fillStyle = '#b9b7a3';
+          ctx.fillRect(sx + dx - 2, sy + dy - 2, 4, 1);
+        }
+
+        // Simple timber uprights and crossbar.
+        ctx.fillStyle = '#60452f';
+        ctx.fillRect(sx - 19, sy - 25, 4, 28);
+        ctx.fillRect(sx + 15, sy - 25, 4, 28);
+        ctx.fillRect(sx - 21, sy - 27, 42, 4);
+        ctx.fillStyle = '#9a754b';
+        ctx.fillRect(sx - 18, sy - 26, 36, 1);
+
+        // Rope and a small hanging bucket.
+        ctx.strokeStyle = '#c6ad7d';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - 23);
+        ctx.lineTo(sx + 2, sy - 5);
+        ctx.stroke();
+        ctx.fillStyle = '#8b6745';
+        ctx.fillRect(sx - 1, sy - 7, 7, 7);
+        ctx.fillStyle = '#c49b68';
+        ctx.fillRect(sx - 1, sy - 7, 7, 1);
       } else if (entity.id === 'object_004') {
         // A low, tidy pile of split wood and spare boards beside the inn.
         ctx.fillStyle = 'rgba(26,28,18,0.28)';
