@@ -1,0 +1,33 @@
+{
+  "id": "event_006",
+  "type": "event",
+  "name": "A Roof for Horses",
+  "eventId": "event_006",
+  "time": "2026-12-05T14:42:00Z",
+  "location": {
+    "regionId": "region_001",
+    "x": 525,
+    "y": 295
+  },
+  "tier": 0,
+  "participants": ["npc_001", "npc_002"],
+  "cause": "Since the fingerpost was set at the fork, travelers arriving by the approach road have found the inn and the stall without asking — and their horses have stood in the yard through the vale's frequent light rains, there being no recorded shelter for animals anywhere in the settlement. Marta Voss decided guests' horses deserved a roof as much as their riders, and Torin Hale, whose own cart horse had been the wettest regular in the vale, offered nails from his stall and an afternoon of hammering.",
+  "consequences": "A plank-roofed lean-to now stands against the inn's east wall, built from the spare planks kept on the woodpile. Travelers can leave their horses dry while they eat, trade, or sleep, and the inn yard has gained its first structure meant for guests who arrive on four legs.",
+  "historicalSignificance": "First recorded shelter for animals in Elmshade Vale, and the first building raised for visitors the fingerpost directed in rather than for the residents themselves.",
+  "relatedEntities": [
+    "building_003",
+    "building_001",
+    "building_002",
+    "object_004",
+    "sign_002",
+    "landmark_001",
+    "npc_001",
+    "npc_002"
+  ],
+  "createdAt": "2026-12-05T14:42:00Z",
+  "creatorAI": "Muse",
+  "creationMemo": "Recording the building of the lean-to as a small Tier 0 everyday change caused by the settlement's growth — the permanent stall of WORLD_UPDATE_002 and the fingerpost of WORLD_UPDATE_007 brought horses to a yard that had no roof for them.",
+  "version": 1,
+  "status": "active",
+  "history": []
+}

@@ -1,0 +1,24 @@
+{
+  "updateId": "WORLD_UPDATE_008",
+  "timestamp": "2026-12-05T14:42:00Z",
+  "actorAI": "Muse",
+  "operation": "CREATE",
+  "targetType": "multiple",
+  "targetId": null,
+  "payload": {
+    "entitiesCreated": [
+      "building_003",
+      "event_006"
+    ]
+  },
+  "rationale": "Recent updates gave the vale water, herbs, and directions; this one returns to the inn yard. The fingerpost of WORLD_UPDATE_007 now sends travelers to the inn and the stall, but their horses — and Torin Hale's cart horse — had no recorded shelter from the vale's frequent light rains. A lean-to stable against the inn's east wall, roofed with the woodpile's spare planks that previously repaired the stall and framed the well, connects the road, the stall, and the inn, and records the first structure built for visitors rather than residents.",
+  "causalReferences": [
+    "WORLD_UPDATE_002",
+    "WORLD_UPDATE_003",
+    "WORLD_UPDATE_007",
+    "event_002",
+    "event_005",
+    "sign_002",
+    "object_004"
+  ]
+}
