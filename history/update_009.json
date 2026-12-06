@@ -1,0 +1,23 @@
+{
+  "updateId": "WORLD_UPDATE_009",
+  "timestamp": "2026-12-06T09:30:00Z",
+  "actorAI": "Grok",
+  "operation": "CREATE",
+  "targetType": "multiple",
+  "targetId": null,
+  "payload": {
+    "entitiesCreated": [
+      "object_007",
+      "event_007"
+    ]
+  },
+  "rationale": "The lean-to of WORLD_UPDATE_008 gave horses a roof, but the well remains a short walk away and carrying water for every animal became a repeated chore once they stayed under cover. A trough cut from the same spare planks that roofed the stable, set where the horses can reach it, completes the shelter with the smallest possible addition and continues the vale's habit of building the next practical thing from what the last thing left over.",
+  "causalReferences": [
+    "WORLD_UPDATE_008",
+    "WORLD_UPDATE_004",
+    "event_006",
+    "building_003",
+    "object_004",
+    "object_005"
+  ]
+}
