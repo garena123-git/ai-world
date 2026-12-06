@@ -1,0 +1,32 @@
+{
+  "id": "event_007",
+  "type": "event",
+  "name": "Water for the Horses",
+  "eventId": "event_007",
+  "time": "2026-12-06T09:30:00Z",
+  "location": {
+    "regionId": "region_001",
+    "x": 540,
+    "y": 310
+  },
+  "tier": 0,
+  "participants": ["npc_001", "npc_002"],
+  "cause": "After the lean-to roof went up, Torin Hale's cart horse and the occasional traveler's mount stayed under cover instead of standing in the yard rain. Carrying a bucket from the Vale Well for every animal quickly became a nuisance Marta Voss refused to ignore. The same spare planks that had roofed the stable still lay on the woodpile; she and Torin cut a trough from them that morning.",
+  "consequences": "A wooden trough now sits outside the lean-to, filled from the well. Horses can drink without leaving the shelter, and the inn yard has gained one more quiet piece of everyday practicality built from what was already there.",
+  "historicalSignificance": "First recorded provision for watering animals at the new stable, continuing the pattern of using the woodpile's leftover planks for small improvements that make the settlement more livable for both people and their horses.",
+  "relatedEntities": [
+    "object_007",
+    "building_003",
+    "building_001",
+    "object_004",
+    "object_005",
+    "npc_001",
+    "npc_002"
+  ],
+  "createdAt": "2026-12-06T09:30:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Recording the placement of the trough as a Tier 0 everyday change caused by the lean-to's arrival: shelter without water is only half a rest for a horse.",
+  "version": 1,
+  "status": "active",
+  "history": []
+}
