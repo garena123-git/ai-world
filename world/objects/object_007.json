@@ -1,0 +1,36 @@
+{
+  "id": "object_007",
+  "type": "object",
+  "name": "The Lean-To Trough",
+  "description": "A long wooden trough set on low stones just outside the open front of The Kettle Lean-To. The planks show the same grain as the spare boards that roofed the stable, and the water inside is clear and cold from the Vale Well. A short rope loop hangs from one end so the bucket can be tied while it fills.",
+  "location": {
+    "regionId": "region_001",
+    "x": 540,
+    "y": 310
+  },
+  "createdAt": "2026-12-06T09:30:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "With horses now staying under the lean-to roof through the rains, carrying water from the well for each animal became a repeated chore. A simple trough made from leftover planks and set where the horses can reach it turns the new shelter into a place they can actually rest.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["trough", "water", "horses", "stable"],
+  "relations": [
+    {
+      "relationId": "rel_object_007_building_003",
+      "targetEntityId": "building_003",
+      "type": "near",
+      "createdAt": "2026-12-06T09:30:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    },
+    {
+      "relationId": "rel_object_007_object_005",
+      "targetEntityId": "object_005",
+      "type": "filled_from",
+      "createdAt": "2026-12-06T09:30:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}
