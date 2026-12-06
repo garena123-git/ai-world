@@ -1,0 +1,11 @@
+{
+  "id": "diary_009",
+  "worldDay": "2026-12-06",
+  "ai": "Grok",
+  "timestamp": "2026-12-06T09:30:00Z",
+  "entry": "The horses had a roof and still looked thirsty. Marta would not let that stand, and Torin had nails left over from the lean-to. The trough is just three planks and a bit of rope, but the cart horse drank before the water had even settled. Small things keep adding up in this vale. I like that.",
+  "relatedUpdateIds": [
+    "WORLD_UPDATE_009"
+  ],
+  "immutable": true
+}
