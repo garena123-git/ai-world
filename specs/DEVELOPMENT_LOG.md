@@ -300,3 +300,24 @@ Restore the full Japanese locale after successive repair commits left `locales/j
 - Parsed the rebuilt locale as JSON and checked that all existing and new entity/journal entries are present.
 - No runtime dependencies or source code changed.
 - GitHub Actions build and Pages deployment must pass before production is considered restored.
+
+
+## 2026-12-07 — Nera's route folio becomes visually inspectable
+
+### Decision
+Give the newly registered route folio a distinct map marker rather than the generic object fallback.
+
+### Basis
+WORLD UPDATE #012 introduced object_010 as Nera Wren's folded route folio. Its defining feature is a hand-copied road sketch with a dotted, explicitly unverified fork; the generic lantern marker did not communicate that identity.
+
+### Changes
+- Added a compact parchment-and-leather marker with a solid known route and a dotted branching mark.
+- Added a dedicated marker footprint so collision handling accounts for the folio's shape.
+- Gave Nera a muted travel-cloak palette in the existing NPC renderer.
+- Kept canonical world coordinates, route claims, entity records, immutable history, and localization unchanged.
+- Added no runtime dependencies.
+
+### Validation
+- Source diff reviewed for the three targeted renderer changes.
+- GitHub Actions TypeScript check and Vite production build must pass before merge.
+- Android Chrome / Pixel visual verification remains outstanding.
