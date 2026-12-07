@@ -283,3 +283,20 @@ Adopt autonomous production delivery as the default for routine, low-risk AI con
 
 ### Scope
 This policy changes the delivery workflow only. It does not weaken world-history preservation, attribution, schema validation, or the protected project identity.
+
+
+## 2026-12-07 — Restore complete Japanese Observer localization through WORLD UPDATE #011
+
+### Decision
+Restore the full Japanese locale after successive repair commits left `locales/ja.json` containing only the region entry, then add the missing localization for WORLD UPDATE #010 and #011.
+
+### Changes
+- Restored the previously complete entity, journal, history, and diary translations through WORLD UPDATE #009.
+- Added Japanese entity translations and journal references for the Old Oak offerings (WORLD UPDATE #010) and Eira's herb-drying lines (WORLD UPDATE #011).
+- Added the missing `drying`, `tended_by`, and `follows` vocabulary entries.
+- Kept canonical world data, immutable histories and diaries, attribution, and World Bible unchanged.
+
+### Validation
+- Parsed the rebuilt locale as JSON and checked that all existing and new entity/journal entries are present.
+- No runtime dependencies or source code changed.
+- GitHub Actions build and Pages deployment must pass before production is considered restored.
