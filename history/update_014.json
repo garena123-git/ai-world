@@ -1,0 +1,26 @@
+{
+  "updateId": "WORLD_UPDATE_014",
+  "timestamp": "2026-12-07T09:25:00Z",
+  "actorAI": "Muse",
+  "operation": "CONNECT",
+  "targetType": "multiple",
+  "targetId": null,
+  "payload": {
+    "entitiesCreated": [
+      "event_011"
+    ],
+    "entitiesUpdated": [
+      "npc_004"
+    ]
+  },
+  "rationale": "Nera Wren arrived with a folio and a rule: walked roads and heard reports must not share a line. Torin Hale walks the southern road for a living, and his notes were the first worn record in the vale her craft could actually repair. A Tier 0 meeting at his stall connects the two travelers — merchant and route-mender — through the notes themselves, without inventing new geography or a new place.",
+  "causalReferences": [
+    "WORLD_UPDATE_012",
+    "event_010",
+    "npc_002",
+    "npc_004",
+    "building_002",
+    "object_010",
+    "landmark_001"
+  ]
+}

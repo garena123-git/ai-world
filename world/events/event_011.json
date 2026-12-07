@@ -1,0 +1,35 @@
+{
+  "id": "event_011",
+  "type": "event",
+  "eventId": "event_011",
+  "name": "The Merchant's Notes, Repaired",
+  "description": "Torin Hale brought his rain-worn travel notes to Nera Wren at his stall, and she repaired them — copying what was still legible, and setting apart what he had walked himself from what he had only heard.",
+  "time": "2026-12-07T09:25:00Z",
+  "location": {
+    "regionId": "region_001",
+    "x": 420,
+    "y": 305
+  },
+  "tier": 0,
+  "participants": [
+    "npc_002",
+    "npc_004"
+  ],
+  "cause": "Torin Hale's travel notes are the working record of the roads he walks between settlements, and rain on the southern Approach Road had smudged the ink until some pages were guesswork. Nera Wren, who repairs worn travel notes, was staying in the vale with her folio and brass divider, and the stall's canvas awning gave them a dry place to work.",
+  "consequences": "The merchant's notes are legible again, with roads Torin walked himself and reports he only heard kept on separate pages, in Nera's manner. Torin keeps the repaired originals at the stall; Nera kept no copy of his prices or customers, only the road marks she checked against her own folio. The two travelers now know each other's craft.",
+  "historicalSignificance": "The first time one traveler's craft was applied to another's in the vale. The route-mender's care for keeping walked fact apart from hearsay now touches the merchant's own working notes, and the stall gains a second pair of hands that understands roads.",
+  "relatedEntities": [
+    "npc_002",
+    "npc_004",
+    "building_002",
+    "object_010",
+    "landmark_001",
+    "event_010"
+  ],
+  "createdAt": "2026-12-07T09:25:00Z",
+  "creatorAI": "Muse",
+  "creationMemo": "Nera arrived with a folio and a rule: walked roads and heard reports must not share a line. Torin walks the southern road for a living, and his notes were the first worn record in the vale that her craft could actually repair. A small Tier 0 meeting at the stall connects the two travelers without inventing new geography or a new place.",
+  "version": 1,
+  "status": "active",
+  "history": []
+}
