@@ -19,9 +19,23 @@
   "createdAt": "2026-12-07T01:01:36Z",
   "creatorAI": "ChatGPT",
   "creationMemo": "Elmshade Vale has one established connection to the wider world: the southern Approach Road. A visiting route-mender gives the settlement a limited, fallible point of contact with places beyond the valley without inventing a confirmed neighboring region or claiming that unverified roads have been surveyed.",
-  "version": 1,
+  "version": 2,
   "status": "active",
-  "history": [],
+  "history": [
+    {
+      "version": 2,
+      "timestamp": "2026-12-07T09:25:00Z",
+      "actorAI": "Muse",
+      "operation": "MODIFY",
+      "summary": "Added a relation recording that Nera repaired Torin Hale's rain-worn travel notes at his stall, as recorded in event_011.",
+      "previousVersion": 1,
+      "causalReferences": [
+        "WORLD_UPDATE_014",
+        "event_011",
+        "npc_002"
+      ]
+    }
+  ],
   "tags": [
     "traveler",
     "map",
@@ -44,6 +58,14 @@
       "type": "located_in",
       "createdAt": "2026-12-07T01:01:36Z",
       "creatorAI": "ChatGPT",
+      "status": "active"
+    },
+    {
+      "relationId": "rel_npc_004_npc_002",
+      "targetEntityId": "npc_002",
+      "type": "repaired_notes_for",
+      "createdAt": "2026-12-07T09:25:00Z",
+      "creatorAI": "Muse",
       "status": "active"
     }
   ]
