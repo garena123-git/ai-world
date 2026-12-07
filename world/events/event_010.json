@@ -1,0 +1,33 @@
+{
+  "id": "event_010",
+  "type": "event",
+  "eventId": "event_010",
+  "name": "A Route-Mender Arrives",
+  "description": "Nera Wren arrived in Elmshade Vale along the southern Approach Road, carrying a folio of copied routes and travel notes.",
+  "time": "2026-12-07T01:01:36Z",
+  "location": {
+    "regionId": "region_001",
+    "x": 195,
+    "y": 430
+  },
+  "tier": 0,
+  "participants": [
+    "npc_004"
+  ],
+  "cause": "The southern Approach Road is already the vale's recorded connection to the wider unknown. Nera Wren, an itinerant route-mender and map-copyist, followed that road into the settlement as part of her travels between places where worn route notes need repair or copying.",
+  "consequences": "The vale has gained a visiting specialist who can compare and repair travelers' route notes. Her folio includes a dotted fork beyond the southern reach of the known road, but the mark is copied hearsay from an unnamed carter and remains unverified; no neighboring region or traversable route is established by this arrival.",
+  "historicalSignificance": "The first recorded visitor whose work is specifically concerned with recording and comparing routes. Her arrival creates a grounded way for knowledge of the outside world to enter the vale while keeping rumor distinct from surveyed geography.",
+  "relatedEntities": [
+    "npc_004",
+    "object_010",
+    "landmark_001",
+    "region_001",
+    "npc_002"
+  ],
+  "createdAt": "2026-12-07T01:01:36Z",
+  "creatorAI": "ChatGPT",
+  "creationMemo": "A Tier 0 arrival that begins the vale's outward-facing thread through a fallible traveler and an explicitly unverified map mark, rather than an unsupported expansion of the world map.",
+  "version": 1,
+  "status": "active",
+  "history": []
+}

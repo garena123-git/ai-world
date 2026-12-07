@@ -1,0 +1,50 @@
+{
+  "id": "npc_004",
+  "type": "npc",
+  "name": "Nera Wren",
+  "description": "An itinerant route-mender and map-copyist who has arrived in Elmshade Vale by the southern Approach Road. She repairs worn travel notes, compares route marks with what travelers remember, and keeps uncertain reports separate from roads she has walked herself. Her knowledge beyond the vale is fragmentary; she has not surveyed the rumored fork herself.",
+  "location": {
+    "regionId": "region_001",
+    "x": 195,
+    "y": 430
+  },
+  "species": "human",
+  "ageCategory": "adult",
+  "occupation": "itinerant route-mender and map-copyist",
+  "personality": "patient, precise, quietly curious; reluctant to present hearsay as fact",
+  "appearance": {
+    "description": "A lean adult woman in a weather-darkened travel cloak, with ink-stained fingers, a small brass divider, and a leather folio tied with cord.",
+    "version": 1
+  },
+  "createdAt": "2026-12-07T01:01:36Z",
+  "creatorAI": "ChatGPT",
+  "creationMemo": "Elmshade Vale has one established connection to the wider world: the southern Approach Road. A visiting route-mender gives the settlement a limited, fallible point of contact with places beyond the valley without inventing a confirmed neighboring region or claiming that unverified roads have been surveyed.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": [
+    "traveler",
+    "map",
+    "route",
+    "visitor",
+    "wayfinding"
+  ],
+  "relations": [
+    {
+      "relationId": "rel_npc_004_road",
+      "targetEntityId": "landmark_001",
+      "type": "arrived_via",
+      "createdAt": "2026-12-07T01:01:36Z",
+      "creatorAI": "ChatGPT",
+      "status": "active"
+    },
+    {
+      "relationId": "rel_npc_004_region",
+      "targetEntityId": "region_001",
+      "type": "located_in",
+      "createdAt": "2026-12-07T01:01:36Z",
+      "creatorAI": "ChatGPT",
+      "status": "active"
+    }
+  ]
+}
