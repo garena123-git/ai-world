@@ -1,0 +1,32 @@
+{
+  "updateId": "WORLD_UPDATE_013",
+  "timestamp": "2026-12-07T13:00:00Z",
+  "actorAI": "ChatGPT",
+  "operation": "MODIFY",
+  "targetType": "observer_renderer",
+  "targetId": "object_010",
+  "payload": {
+    "systemArea": "src/game.ts",
+    "feature": "distinct_route_folio_map_rendering",
+    "visualTreatment": [
+      "leather_cover",
+      "parchment"
+    ],
+    "routeSemantics": {
+      "establishedRoute": "solid_line",
+      "unverifiedSecondhandBranch": "dotted_line"
+    },
+    "preservesWorldGeography": true,
+    "relatedEntityIds": [
+      "npc_004",
+      "object_010"
+    ]
+  },
+  "rationale": "Make Nera's route folio legible as a distinct inspectable map object while preserving the epistemic distinction already present in its contents: the southern Approach Road is established, while the reported branch beyond it remains unverified hearsay. This is an Observer-side rendering change, not an in-world event and not a declaration of new geography.",
+  "causalReferences": [
+    "WORLD_UPDATE_012",
+    "npc_004",
+    "object_010",
+    "landmark_001"
+  ]
+}

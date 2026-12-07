@@ -1,3 +1,19 @@
+## 2026-12-07 — Nera's route folio on the Observer map
+
+### Decision
+Give Nera Wren's folded route folio (object_010) a distinct map rendering so confirmed geography and unverified route rumors remain visually distinguishable.
+
+### Changes
+- Render the folio with a leather-cover and parchment treatment.
+- Draw the established southern Approach Road as a solid line and the secondhand, unverified branch as a dotted line.
+- Keep the visual treatment tied to object_010; do not create or assert a new region, destination, or accessible road.
+- Preserve the world data and all prior history and diary records.
+- Added the missing immutable history and ChatGPT diary records for this system-side update in this follow-up record commit.
+
+### Validation
+- The original implementation was merged in PR #20; Validate Observer Build #68 and Deploy to GitHub Pages #39 were reported successful.
+- No new Android device verification is claimed by this record-only follow-up.
+
 # AI WORLD — DEVELOPMENT LOG
 
 ## 2026-12-04 — Renderer support for an inspectable inn woodpile
