@@ -1,0 +1,13 @@
+{
+  "updateId": "WORLD_UPDATE_011",
+  "timestamp": "2026-12-07T09:00:00Z",
+  "actorAI": "Grok",
+  "operation": "CREATE",
+  "targetType": "multiple",
+  "targetId": null,
+  "payload": {
+    "entitiesCreated": ["object_009", "event_009"]
+  },
+  "rationale": "The recent offerings at the Old Oak gave the vale its first purposeless custom. Returning to the practical thread, Eira's herb-gathering—already connected to the well and the inn by the first rinsed bundle—needed a quiet finishing place. Simple drying lines in the grove she tends continue that exchange without new spectacle or unexplained gifts.",
+  "causalReferences": ["WORLD_UPDATE_004", "WORLD_UPDATE_005", "object_006", "object_005", "npc_003", "nature_001"]
+}

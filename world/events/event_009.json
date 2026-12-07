@@ -1,0 +1,25 @@
+{
+  "id": "event_009",
+  "type": "event",
+  "eventId": "event_009",
+  "name": "Herbs Hung to Dry in the Grove",
+  "description": "Eira Moss strung simple drying lines in the elm clearing and hung the morning's gather to dry.",
+  "time": "2026-12-07T09:00:00Z",
+  "location": {
+    "regionId": "region_001",
+    "x": 310,
+    "y": 165
+  },
+  "tier": 0,
+  "participants": ["npc_003"],
+  "cause": "After leaving the first rinsed herb bundle at the inn door, Eira continued gathering along the grove path. The herbs needed a place to finish drying before she carried more to Marta. The clearing already had low branches and the stone bench nearby; two cords were enough.",
+  "consequences": "Small bundles of thyme and mint now hang in the grove where travelers pause. The path-tender has a fixed place for the work that began with the well water, and the clearing smells faintly of drying herbs in the afternoon sun.",
+  "historicalSignificance": "The first dedicated workspace for Eira's herbalist craft outside the path itself. It continues the quiet practical exchanges between grove and inn without adding new spectacle.",
+  "relatedEntities": ["object_009", "npc_003", "nature_001", "object_006", "object_005"],
+  "createdAt": "2026-12-07T09:00:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "A Tier 0 everyday change that gives Eira's ongoing herb work a visible home in the grove she tends, building on the shared well and the first bundle left at the inn.",
+  "version": 1,
+  "status": "active",
+  "history": []
+}
