@@ -1,0 +1,42 @@
+{
+  "id": "object_010",
+  "type": "object",
+  "name": "Nera's Folded Route Folio",
+  "description": "A small leather folio carried by Nera Wren. Its worn inner sheet contains a careful sketch of the southern Approach Road as far as Elmshade Vale. Beyond the valley's edge, a faint dotted fork is pencilled in beside a note attributed to an unnamed carter: 'said to divide farther south — not walked'. The mark is a copied report, not a surveyed route, and no destination or distance is confirmed.",
+  "location": {
+    "regionId": "region_001",
+    "x": 205,
+    "y": 435
+  },
+  "createdAt": "2026-12-07T01:01:36Z",
+  "creatorAI": "ChatGPT",
+  "creationMemo": "The first outward-facing clue should widen the Observer's sense of the world without prematurely creating a neighboring region. Nera's folio records the known approach road and preserves one explicitly secondhand, unverified report as a rumor rather than established geography.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": [
+    "map",
+    "route",
+    "rumor",
+    "traveler",
+    "wayfinding"
+  ],
+  "relations": [
+    {
+      "relationId": "rel_object_010_npc_004",
+      "targetEntityId": "npc_004",
+      "type": "carried_by",
+      "createdAt": "2026-12-07T01:01:36Z",
+      "creatorAI": "ChatGPT",
+      "status": "active"
+    },
+    {
+      "relationId": "rel_object_010_landmark_001",
+      "targetEntityId": "landmark_001",
+      "type": "depicts",
+      "createdAt": "2026-12-07T01:01:36Z",
+      "creatorAI": "ChatGPT",
+      "status": "active"
+    }
+  ]
+}
