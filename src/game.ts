@@ -237,6 +237,7 @@ export class Game {
     if (entity.type === 'npc') return { width: 26, height: 32 };
     if (entity.type === 'event') return { width: 24, height: 24 };
     if (entity.id === 'object_005') return { width: 50, height: 60 };
+    if (entity.id === 'object_010') return { width: 34, height: 28 };
     if (entity.id === 'object_004') return { width: 42, height: 30 };
     if (entity.id === 'object_006') return { width: 34, height: 26 };
     if (entity.id === 'object_002') return { width: 34, height: 22 };
@@ -822,6 +823,7 @@ export class Game {
       npc_001: { coat: '#6b4938', hair: '#9a8060', skin: '#d6ad88' },
       npc_002: { coat: '#b66b37', hair: '#6a4931', skin: '#e0b58e' },
       npc_003: { coat: '#58744c', hair: '#6b5038', skin: '#d9b894' },
+      npc_004: { coat: '#59616a', hair: '#8a7965', skin: '#d9b894' },
     };
     const colors = palette[entity.id] ?? { coat: '#65718b', hair: '#59483a', skin: '#d6ad88' };
 
@@ -1013,6 +1015,40 @@ export class Game {
         }
         ctx.fillStyle = '#c9a46d';
         ctx.fillRect(sx - 4, sy + 1, 9, 3);
+      } else if (entity.id === 'object_010') {
+        // Nera's folded route folio: leather cover, pale map sheet, and a dotted unverified fork.
+        ctx.fillStyle = 'rgba(26,28,18,0.25)';
+        ctx.beginPath();
+        ctx.ellipse(sx + 1, sy + 8, 17, 7, -0.12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate(-0.12);
+        ctx.fillStyle = '#59402f';
+        ctx.fillRect(-14, -10, 28, 20);
+        ctx.fillStyle = '#b99b6c';
+        ctx.fillRect(-11, -8, 22, 16);
+        ctx.strokeStyle = '#806b4e';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(-11, -8, 22, 16);
+        ctx.strokeStyle = '#71806a';
+        ctx.beginPath();
+        ctx.moveTo(-8, 4);
+        ctx.lineTo(-3, 0);
+        ctx.lineTo(2, -2);
+        ctx.stroke();
+        ctx.setLineDash([2, 2]);
+        ctx.strokeStyle = '#9a6749';
+        ctx.beginPath();
+        ctx.moveTo(2, -2);
+        ctx.lineTo(7, -5);
+        ctx.moveTo(2, -2);
+        ctx.lineTo(7, 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#e4d4ad';
+        ctx.fillRect(-8, -6, 4, 2);
+        ctx.restore();
       } else if (entity.id === 'object_004') {
         // A low, tidy pile of split wood and spare boards beside the inn.
         ctx.fillStyle = 'rgba(26,28,18,0.28)';
