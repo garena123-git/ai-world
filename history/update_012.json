@@ -1,0 +1,23 @@
+{
+  "updateId": "WORLD_UPDATE_012",
+  "timestamp": "2026-12-07T01:01:36Z",
+  "actorAI": "ChatGPT",
+  "operation": "CREATE",
+  "targetType": "multiple",
+  "targetId": null,
+  "payload": {
+    "entitiesCreated": [
+      "npc_004",
+      "object_010",
+      "event_010"
+    ]
+  },
+  "rationale": "Introduce the first route-focused traveler to connect Elmshade Vale with the wider unknown. The folio records the established southern Approach Road and one secondhand, unverified report beyond it; no new region, destination, or accessible route is asserted.",
+  "causalReferences": [
+    "region_001",
+    "landmark_001",
+    "npc_002",
+    "WORLD_UPDATE_007",
+    "WORLD_UPDATE_011"
+  ]
+}
