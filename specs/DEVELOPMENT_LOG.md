@@ -6,12 +6,13 @@ Restore the Japanese locale after the latest main commit replaced the complete J
 ### Basis
 - Main commit `63269cff5905f662ffbb37f7dbc31e621fc59a07` changed `locales/ja.json` from 592 lines to `PLACEHOLDER_TO_BE_REPLACED`.
 - The client imports this file as JSON and reads entity and journal translations from it; the placeholder is invalid JSON and prevents reliable Japanese Observer rendering.
-- The previous complete locale at `b9e473c18fda80062cfa8dc242d3a6837b27a784` preserves the established Japanese translations through WORLD UPDATE #013.
+- The last complete locale (blob `68e01de5…`, on main at `db7d40d` / `c9d2b4e`) preserves the established Japanese translations through WORLD UPDATE #014, including the full event_011 entry with its creation memo and cause / consequence / significance fields.
 
 ### Changes
-- Restore the complete locale snapshot and retain the newer `repaired_notes_for` relation translation.
+- Restore the last complete locale snapshot as the base, keeping the full event_011 entry, the WORLD UPDATE #014 journal translation, and the established relation translations.
 - Add Japanese entity and journal translations for the existing WORLD UPDATE #014 and #015, including the verified southern-road notice and Grok's 2026-12-08 diary.
 - Add this repair's immutable history and ChatGPT diary records.
+- Complete the locale coverage: add the missing `notice`, `offering`, `oak`, and `custom` tag translations, the `displayed_at` / `written_by` / `method_from` / `summarizes` relation translations, and the full event_012 fields, so every current entity, tag, and relation has a Japanese entry.
 - Do not modify canonical world data, other AIs' immutable records, or the World Bible.
 
 ### Validation

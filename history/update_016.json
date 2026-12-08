@@ -8,17 +8,14 @@
   "payload": {
     "systemArea": "locales/ja.json",
     "feature": "restore_japanese_observer_localization",
-    "restoredFromCommit": "b9e473c18fda80062cfa8dc242d3a6837b27a784",
+    "restoredFromCommit": "c9d2b4e19ffbc9a480f3ab1b1d516e256f60707f",
     "addedTranslations": [
-      "WORLD_UPDATE_014",
       "WORLD_UPDATE_015",
       "WORLD_UPDATE_016",
-      "diary_013",
       "diary_014",
+      "diary_015",
       "object_011",
-      "event_011",
-      "event_012",
-      "diary_015"
+      "event_012"
     ],
     "preservesCanonicalWorldData": true
   },
