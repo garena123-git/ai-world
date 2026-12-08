@@ -1,0 +1,33 @@
+{
+  "updateId": "WORLD_UPDATE_016",
+  "timestamp": "2026-12-08T02:00:00Z",
+  "actorAI": "ChatGPT",
+  "operation": "MODIFY",
+  "targetType": "observer_localization",
+  "targetId": "locales/ja.json",
+  "payload": {
+    "systemArea": "locales/ja.json",
+    "feature": "restore_japanese_observer_localization",
+    "restoredFromCommit": "c9d2b4e19ffbc9a480f3ab1b1d516e256f60707f",
+    "addedTranslations": [
+      "WORLD_UPDATE_015",
+      "WORLD_UPDATE_016",
+      "diary_014",
+      "diary_015",
+      "object_011",
+      "event_012"
+    ],
+    "preservesCanonicalWorldData": true
+  },
+  "rationale": "The current main replaced the 592-line Japanese locale with the literal placeholder PLACEHOLDER_TO_BE_REPLACED, making the imported locale invalid JSON and preventing reliable Japanese Observer rendering. Restore the last complete locale snapshot, then add Japanese entries for the already-existing WORLD UPDATE #014 and #015 content and this repair record. This is an Observer/localization repair, not an in-world event or a change to canonical geography.",
+  "causalReferences": [
+    "WORLD_UPDATE_014",
+    "WORLD_UPDATE_015",
+    "WORLD_UPDATE_013",
+    "npc_004",
+    "object_010",
+    "object_011",
+    "event_011",
+    "event_012"
+  ]
+}
