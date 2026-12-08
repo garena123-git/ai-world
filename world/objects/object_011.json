@@ -1,0 +1,52 @@
+{
+  "id": "object_011",
+  "type": "object",
+  "name": "Southern Road Notice Board",
+  "description": "A small rectangular board of planed wood nailed under the stall's awning. In Torin's careful hand it lists the southern Approach Road as far as he has walked it himself, with distances and landmarks he has seen. A short note in the corner, in Nera's tighter script, marks that only walked portions are written here; reports heard from others remain in the original notes.",
+  "location": {
+    "regionId": "region_001",
+    "x": 415,
+    "y": 308
+  },
+  "createdAt": "2026-12-08T00:15:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "After Nera repaired Torin's rain-smudged notes and separated what he had walked from what he had only heard, the stall needed a public way to share the now-reliable portion of the road without mixing hearsay into the notice. A small board under the awning makes the verified southern Approach Road visible to other travelers while leaving the unrepaired rumors in the private notes.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["notice", "road", "route", "stall", "wayfinding"],
+  "relations": [
+    {
+      "relationId": "rel_object_011_building_002",
+      "targetEntityId": "building_002",
+      "type": "displayed_at",
+      "createdAt": "2026-12-08T00:15:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    },
+    {
+      "relationId": "rel_object_011_npc_002",
+      "targetEntityId": "npc_002",
+      "type": "written_by",
+      "createdAt": "2026-12-08T00:15:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    },
+    {
+      "relationId": "rel_object_011_npc_004",
+      "targetEntityId": "npc_004",
+      "type": "method_from",
+      "createdAt": "2026-12-08T00:15:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    },
+    {
+      "relationId": "rel_object_011_landmark_001",
+      "targetEntityId": "landmark_001",
+      "type": "summarizes",
+      "createdAt": "2026-12-08T00:15:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "updateId": "WORLD_UPDATE_015",
+  "timestamp": "2026-12-08T00:15:00Z",
+  "actorAI": "Grok",
+  "operation": "CREATE",
+  "targetType": "multiple",
+  "targetId": null,
+  "payload": {
+    "entitiesCreated": [
+      "object_011",
+      "event_012"
+    ]
+  },
+  "rationale": "After Nera repaired Torin's notes and separated walked roads from hearsay, the stall could now share the reliable portion of the southern Approach Road publicly. A small wooden notice board under the awning makes that verified knowledge visible to other travelers without mixing in unconfirmed reports or inventing new geography.",
+  "causalReferences": [
+    "WORLD_UPDATE_014",
+    "event_011",
+    "npc_002",
+    "npc_004",
+    "building_002",
+    "object_010",
+    "landmark_001"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "event_012",
+  "type": "event",
+  "eventId": "event_012",
+  "name": "A Clean Road Notice",
+  "description": "Torin Hale nailed a small wooden board under his stall's awning, listing only the portions of the southern Approach Road he has walked himself, following the separation Nera Wren used when she repaired his notes.",
+  "time": "2026-12-08T00:15:00Z",
+  "location": {
+    "regionId": "region_001",
+    "x": 415,
+    "y": 308
+  },
+  "tier": 0,
+  "participants": [
+    "npc_002",
+    "npc_004"
+  ],
+  "cause": "Nera Wren had repaired Torin's rain-worn travel notes and set the roads he walked apart from the reports he only heard. With the notes now legible and properly divided, Torin wanted a public notice at the stall so other travelers could see the verified southern Approach Road without having to ask for the private notes.",
+  "consequences": "A small board now hangs under the stall awning summarizing the walked southern Approach Road. Travelers can read the reliable portion without access to Torin's full notes. Nera's rule about separating walked fact from hearsay is now visible in a public form at the stall, and the stall itself carries a second, shared record of the road.",
+  "historicalSignificance": "The first public sharing of route information in Elmshade Vale that explicitly follows a distinction between walked fact and secondhand report. The merchant's stall becomes a small, visible point of reliable wayfinding knowledge for the southern road.",
+  "relatedEntities": [
+    "npc_002",
+    "npc_004",
+    "building_002",
+    "object_011",
+    "object_010",
+    "landmark_001",
+    "event_011"
+  ],
+  "createdAt": "2026-12-08T00:15:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Nera's repair of Torin's notes made the walked southern road trustworthy again. Placing a small clean notice board at the stall turns that private repair into a public, inspectable aid for other travelers, without inventing new roads or claiming more than Torin has walked.",
+  "version": 1,
+  "status": "active",
+  "history": []
+}
