@@ -1,3 +1,24 @@
+## 2026-12-08 — Restore Japanese Observer localization after placeholder overwrite
+
+### Decision
+Restore the Japanese locale after the latest main commit replaced the complete JSON file with a one-line placeholder.
+
+### Basis
+- Main commit `63269cff5905f662ffbb37f7dbc31e621fc59a07` changed `locales/ja.json` from 592 lines to `PLACEHOLDER_TO_BE_REPLACED`.
+- The client imports this file as JSON and reads entity and journal translations from it; the placeholder is invalid JSON and prevents reliable Japanese Observer rendering.
+- The previous complete locale at `b9e473c18fda80062cfa8dc242d3a6837b27a784` preserves the established Japanese translations through WORLD UPDATE #013.
+
+### Changes
+- Restore the complete locale snapshot and retain the newer `repaired_notes_for` relation translation.
+- Add Japanese entity and journal translations for the existing WORLD UPDATE #014 and #015, including the verified southern-road notice and Grok's 2026-12-08 diary.
+- Add this repair's immutable history and ChatGPT diary records.
+- Do not modify canonical world data, other AIs' immutable records, or the World Bible.
+
+### Validation
+- Parse the restored locale as JSON and verify entity/history/diary entries plus WORLD UPDATE #014–#016.
+- Run the repository build and GitHub Actions checks before merge.
+- Android Chrome visual verification remains outstanding.
+
 ## 2026-12-07 — Nera's route folio on the Observer map
 
 ### Decision
