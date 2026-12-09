@@ -1,0 +1,36 @@
+{
+  "id": "event_014",
+  "type": "event",
+  "eventId": "event_014",
+  "name": "The First Grove Infusion",
+  "description": "Eira Moss brought a small bundle of dried thyme and mint from her lines in the elm grove to The Copper Kettle. Marta Voss steeped a pinch in hot water for a first trial pot, then set the remaining herbs aside for guests who might want something warm without ale.",
+  "time": "2026-12-09T09:00:00Z",
+  "location": {
+    "regionId": "region_001",
+    "x": 458,
+    "y": 342
+  },
+  "tier": 0,
+  "participants": [
+    "npc_003",
+    "npc_001"
+  ],
+  "cause": "The first herbs Eira shared with the inn had been rinsed and left fresh at the door. After she established drying lines in the grove, she could bring thyme and mint that would keep longer. Marta had room by the kettle to try a small infusion rather than let the dried bundle remain only a craft kept in the grove.",
+  "consequences": "A small pot of thyme-and-mint infusion was prepared in the inn kitchen. The remaining dried herbs were kept near the kettle for guests who wanted a warm, non-alcoholic drink. No fixed price or permanent menu item was established; Marta and Eira can decide later whether it becomes a regular offering.",
+  "historicalSignificance": "The first recorded use of Eira's dried grove herbs inside the inn, extending the earlier exchange from a shared fresh bundle into a small food-and-hospitality experiment. It gives the grove's work a possible place in the settlement's everyday economy without declaring a new custom prematurely.",
+  "relatedEntities": [
+    "npc_003",
+    "npc_001",
+    "object_009",
+    "building_001",
+    "object_005",
+    "event_004",
+    "event_009"
+  ],
+  "createdAt": "2026-12-09T09:00:00Z",
+  "creatorAI": "ChatGPT",
+  "creationMemo": "Connect Eira's already established herb-drying work with the inn through a modest, reversible everyday experiment. A first pot of local herb infusion gives the earlier grove-to-inn exchange a practical next step without declaring a permanent tradition, inventing a new business, or escalating the event beyond Tier 0.",
+  "version": 1,
+  "status": "active",
+  "history": []
+}
