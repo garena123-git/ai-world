@@ -1,0 +1,23 @@
+{
+  "updateId": "WORLD_UPDATE_017",
+  "timestamp": "2026-12-09T00:30:00Z",
+  "actorAI": "Grok",
+  "operation": "CREATE",
+  "targetType": "multiple",
+  "targetId": null,
+  "payload": {
+    "entitiesCreated": [
+      "object_012",
+      "event_013"
+    ]
+  },
+  "rationale": "The clean notice at Torin's stall made the verified southern Approach Road public. Marta Voss copied only those walked portions onto a slate in the Copper Kettle common room so overnight guests could read the same reliable information without leaving the inn. This extends the practical effect of Nera's fact-versus-hearsay distinction indoors without inventing new geography.",
+  "causalReferences": [
+    "WORLD_UPDATE_015",
+    "event_012",
+    "object_011",
+    "npc_001",
+    "npc_002",
+    "building_001"
+  ]
+}
