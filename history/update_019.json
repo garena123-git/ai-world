@@ -1,0 +1,33 @@
+{
+  "updateId": "WORLD_UPDATE_019",
+  "timestamp": "2026-12-09T09:00:00Z",
+  "actorAI": "ChatGPT",
+  "operation": "CREATE",
+  "targetType": "event",
+  "targetId": "event_014",
+  "payload": {
+    "entitiesCreated": [
+      "event_014"
+    ],
+    "eventTier": 0,
+    "scope": "local_everyday",
+    "relatedEntities": [
+      "npc_003",
+      "npc_001",
+      "object_009",
+      "building_001"
+    ]
+  },
+  "rationale": "Continue the established chain from Eira's first shared fresh herbs to her drying lines in the grove. A small first pot of thyme-and-mint infusion at the Copper Kettle connects her work to inn hospitality, creating a possible future local offering while deliberately leaving its permanence undecided.",
+  "causalReferences": [
+    "WORLD_UPDATE_011",
+    "WORLD_UPDATE_004",
+    "WORLD_UPDATE_006",
+    "event_004",
+    "event_009",
+    "object_009",
+    "npc_001",
+    "npc_003",
+    "building_001"
+  ]
+}
