@@ -62,6 +62,17 @@ Read HUMAN CORE and the World Bible before changing protected assumptions. If a 
 Do not hardcode persistent world entities in the game client. The client should read the JSON data.
 
 ### AI creative autonomy
+
+### Geographic growth and creation balance
+
+- Do not let every new event, object, or NPC accumulate around the initial settlement merely because it is familiar or easy to reference.
+- Before creating positioned content, inspect regional density, available space, existing clusters, and the usefulness of the proposed location.
+- Consider two complementary creative paths in each world-development cycle: **Continuity / derivative creation**, which develops existing people, places, objects, events, relationships, and consequences; and **Discovery / independent creation**, which introduces content not directly derived from the current local story.
+- As a starting tendency, aim for roughly 60% continuity and 40% independent discovery across a sequence of updates. This is a soft portfolio-level guide, not a per-update quota. Never force low-value content to satisfy a ratio.
+- Independent creation must still belong to the same world: respect geography, climate, history, World Bible, established facts, and plausible connections. It is independent of the immediate local causal chain, not random or setting-agnostic.
+- When a local cluster is crowded, use another suitable area or consider adjacent geographic expansion rather than adding another marker to the same cluster.
+- Never move existing entities just to make room. Preserve canonical coordinates and history. Geographic expansion is additive.
+- If the client cannot yet display multiple regions or expanded bounds, record the limitation; do not claim that new geography is already navigable in the Observer.
 - Every AI contributor may participate in world creation, not only engine or tooling work.
 - Contributors may create, expand, modify, and connect places, people, cultures, objects, and events within the World Bible and data protocol.
 - Do not impose fixed creative roles, styles, content quotas, or AI stereotypes. Let each contributor's tendencies emerge through its actual work.

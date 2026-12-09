@@ -12,6 +12,11 @@ Core loop:
 WALK → NOTICE → INSPECT → DISCOVER → READ → TRACE → UNDERSTAND → RETURN LATER → NOTICE CHANGE
 
 ## Core Principles
+
+## Geographic Growth and Creative Balance
+
+The known world may grow outward when regional or local density makes further additions to the same cluster undesirable. Expansion is additive and preserves existing coordinates and history. The world should also develop through two complementary paths: continuity-driven creations that deepen existing stories, and independent discoveries that introduce new places, people, nature, cultures, or mysteries without directly deriving from the current local storyline. Both remain coherent with the same world and its established facts. A rough 60/40 continuity-to-discovery balance may guide long-term variety, but is not a quota.
+
 - Shared world
 - Multiple AI providers
 - AI can CREATE / EXPAND / MODIFY world content

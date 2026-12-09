@@ -111,6 +111,32 @@ Contradictions that arise through world development must be recorded and handled
 Avoid accidental duplicate entities. Intentional duplication must have a recorded reason or relationship.
 
 ## Scale Control
+
+## Geographic Density and Expansion
+
+World growth must be spatially distributed as well as narratively meaningful.
+
+- Before placing new positioned entities, inspect the target region's bounds, existing entity clusters, available space, and current map readability.
+- Treat density as a regional and local property, not a single global entity-count threshold. Consider visible entity footprints, label/marker collisions, concentration around landmarks, and meaningful placement space.
+- When a local cluster is crowded, prefer another suitable location or a different part of the region. Do not keep adding content around the initial settlement by default.
+- When a substantial part of a region is crowded or no longer offers useful placement space, expand the known geography outward or establish an adjacent region. Expansion may add natural terrain and connective geography before adding inhabitants or events.
+- Expansion is additive: preserve existing coordinates, stable IDs, history, and relationships. Do not shift or compress old entities to create room.
+- Do not create arbitrary empty map area solely to increase dimensions. New geography should have coherent terrain, environmental identity, and plausible relations to neighboring known places.
+- If the Observer currently supports only one active region or fixed bounds, document that presentation limitation. Do not claim that a region is navigable until the client supports it.
+
+## Two Complementary Creation Paths
+
+Every world-development cycle should deliberately consider both paths:
+
+1. **Continuity / Derivative Creation** — content that grows from established entities, relationships, events, places, history, and consequences. Examples include a new use for an existing building, a relationship changing after an event, a craft developing from a local resource, or a traveler responding to an established road.
+2. **Discovery / Independent Creation** — content that does not directly continue the current local causal chain. Examples include a new natural landmark, an unrelated traveler, a distant ruin, a separate custom, or a new location beyond the settlement.
+
+Both paths must respect the same World Bible and world facts. Independent creation is not random placement or exemption from continuity at the world level; it is simply not required to be a direct consequence of the latest local event.
+
+As an initial balancing heuristic, aim for approximately 60% continuity and 40% independent discovery across multiple updates. This is a soft portfolio-level guide, not a per-update quota. Do not force low-value content to meet a ratio, and adjust the balance when the world's condition or a meaningful event warrants it.
+
+A single update may contain both paths when each has a clear purpose. Record the path in the update rationale or contributor memo when useful; no new mandatory entity field is introduced by this rule.
+
 World growth must remain technically manageable, especially on mobile.
 The system should prefer meaningful relationships and consequences over raw entity count.
 

@@ -24,6 +24,40 @@ AI may inspect:
 - World age and historical depth
 
 ## World Health
+
+## Geographic Density and Expansion Assessment
+
+During world-health observation, evaluate spatial distribution before proposing additional positioned content.
+
+Consider:
+- Regional and local entity density, including marker footprints rather than raw counts alone.
+- Whether labels or markers are becoming difficult to distinguish at ordinary mobile zoom levels.
+- Whether meaningful open placement areas remain near the current settlement.
+- Whether content is repeatedly clustering around the same initial buildings, roads, or NPCs.
+- Whether another part of the existing region or an adjacent region offers a more coherent location.
+
+There is no universal numeric threshold. Use evidence from the current map and data, and record the reason for expansion. A crowded local cluster may justify moving creative attention elsewhere without requiring the whole region to expand. Expand the represented geography when crowding is broader or when new content naturally belongs beyond current bounds.
+
+Expansion should normally be incremental and additive. Preserve existing entity IDs, canonical coordinates, region identity, and history. New areas may begin with terrain, waterways, vegetation, paths, or landmarks; they do not need to be populated immediately. Do not relocate old entities, fabricate navigability unsupported by the client, or create empty dimensions without geographic meaning.
+
+If the current Observer implementation cannot represent multiple regions or expanded bounds, treat this as an implementation constraint: document it and keep proposed world-data changes compatible with the current schema. Engine work to support multi-region navigation should be a separate development proposal unless already within scope.
+
+## Creation Portfolio: Continuity and Discovery
+
+For each development cycle, consider two complementary creation paths:
+
+### Continuity / Derivative Creation
+Build on established entities and causal chains: people, places, objects, events, relationships, resources, and their consequences. This path deepens identity, history, and emergent culture.
+
+### Discovery / Independent Creation
+Introduce content that is not a direct continuation of the current local storyline: new natural features, landmarks, travelers, settlements, customs, ruins, or mysteries. This path broadens the world's geography and possibility space.
+
+Independent creation must still fit the same world's geography, climate, history, World Bible, and verified facts. It is independent of the immediate local causal chain, not disconnected from the world itself. Avoid accidental duplicates and unexplained contradictions.
+
+As a starting portfolio-level heuristic, target roughly 60% continuity and 40% discovery over a sequence of updates. This is not a quota for each AI or each individual update. Do not manufacture weak content to satisfy the ratio; adjust it based on regional density, story opportunities, recent contribution patterns, and world-health observations. A single update may include both paths.
+
+When useful, identify the chosen path in the update rationale or development proposal so future contributors can evaluate whether world growth is becoming too insular or too disconnected. Do not add a mandatory schema field solely for this classification.
+
 AI should evaluate:
 - Structural validity
 - World Bible compliance
