@@ -1,0 +1,36 @@
+{
+  "id": "object_012",
+  "type": "object",
+  "name": "Traveler's Slate",
+  "description": "A small rectangular slate board propped on the common-room table of the Copper Kettle. Chalk letters list the portions of the southern Approach Road that Torin has walked, copied from the notice under his stall.",
+  "location": {
+    "regionId": "region_001",
+    "x": 452,
+    "y": 325
+  },
+  "createdAt": "2026-12-09T00:30:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "After the clean road notice appeared at Torin's stall, Marta wanted overnight guests at the inn to be able to read the verified southern Approach Road without leaving the common room. A simple slate keeps the knowledge local and inspectable.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["slate", "notice", "inn", "wayfinding"],
+  "relations": [
+    {
+      "relationId": "rel_object_012_building",
+      "targetEntityId": "building_001",
+      "type": "located_in",
+      "createdAt": "2026-12-09T00:30:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    },
+    {
+      "relationId": "rel_object_012_object_011",
+      "targetEntityId": "object_011",
+      "type": "copied_from",
+      "createdAt": "2026-12-09T00:30:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}
