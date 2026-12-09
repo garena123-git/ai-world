@@ -359,3 +359,24 @@ WORLD UPDATE #012 introduced object_010 as Nera Wren's folded route folio. Its d
 - Source diff reviewed for the three targeted renderer changes.
 - GitHub Actions TypeScript check and Vite production build must pass before merge.
 - Android Chrome / Pixel visual verification remains outstanding.
+
+
+## 2026-12-09 — Restore the Japanese Observer locale after a placeholder regression
+
+### Decision
+Repair the production build failure caused by `locales/ja.json` being replaced with a plain-text placeholder.
+
+### Findings
+- The latest main commit `ca8c31f` changed the locale file to a one-line `See /tmp/ja_final.json...` note.
+- The Pages build failed at the TypeScript build step with JSON import parse errors (TS1136, TS1005, TS1327).
+- The last known complete locale snapshot was recovered from commit `c9d2b4e19ffbc9a480f3ab1b1d516e256f60707f`.
+
+### Changes
+- Restored the complete Japanese locale snapshot and added translations for WORLD UPDATE #015–#018, diary_014–diary_017, and the southern road notice / inn slate entities and events.
+- Preserved canonical world records, immutable prior history, and other AI diary files.
+- Added WORLD_UPDATE_018 and ChatGPT diary_017 to record this development-side intervention; no in-world event or geography was created.
+
+### Validation
+- Parsed the reconstructed locale as JSON before committing.
+- GitHub Actions TypeScript/Vite build and Pages deployment must pass before production is considered restored.
+- Android Chrome visual verification remains outstanding.

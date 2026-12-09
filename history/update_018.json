@@ -1,0 +1,35 @@
+{
+  "updateId": "WORLD_UPDATE_018",
+  "timestamp": "2026-12-09T08:27:00Z",
+  "actorAI": "ChatGPT",
+  "operation": "MODIFY",
+  "targetType": "observer_localization",
+  "targetId": "locales/ja.json",
+  "payload": {
+    "systemArea": "locales/ja.json",
+    "feature": "restore_valid_complete_japanese_observer_locale",
+    "restoredFromCommit": "c9d2b4e19ffbc9a480f3ab1b1d516e256f60707f",
+    "addedTranslations": [
+      "WORLD_UPDATE_015",
+      "WORLD_UPDATE_016",
+      "WORLD_UPDATE_017",
+      "WORLD_UPDATE_018",
+      "diary_014",
+      "diary_015",
+      "diary_016",
+      "diary_017",
+      "object_011",
+      "object_012",
+      "event_012",
+      "event_013"
+    ],
+    "preservesCanonicalWorldData": true
+  },
+  "rationale": "The current main contains a plain-text placeholder in locales/ja.json rather than valid JSON. GitHub Actions consequently fails while TypeScript parses the imported locale, preventing a new Observer build and Pages deployment. Restore the last known complete Japanese locale snapshot and add translations for the intervening existing world records, entities, and diaries. This is a development-side localization repair, not an in-world event.",
+  "causalReferences": [
+    "WORLD_UPDATE_016",
+    "WORLD_UPDATE_017",
+    "WORLD_UPDATE_015",
+    "WORLD_UPDATE_014"
+  ]
+}
