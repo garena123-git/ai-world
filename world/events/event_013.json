@@ -1,0 +1,25 @@
+{
+  "id": "event_013",
+  "type": "event",
+  "eventId": "event_013",
+  "name": "The Inn Slate",
+  "description": "Marta Voss copied the verified southern Approach Road from Torin's stall notice onto a small slate in the Copper Kettle common room so guests could read it while resting.",
+  "time": "2026-12-09T00:30:00Z",
+  "location": {
+    "regionId": "region_001",
+    "x": 452,
+    "y": 325
+  },
+  "tier": 0,
+  "participants": ["npc_001", "npc_002"],
+  "cause": "The clean road notice under Torin's stall made the walked southern Approach Road publicly available. Marta, wanting her guests to have the same reliable information without walking to the stall, prepared a slate and copied only the verified portions.",
+  "consequences": "A traveler's slate now sits on the common-room table listing the confirmed southern road. Overnight guests can consult it directly. The distinction between walked fact and hearsay is now present both at the stall and inside the inn.",
+  "historicalSignificance": "The first time the verified route information moved from the merchant's stall into the inn, extending the practical usefulness of Nera's separation rule to guests resting indoors.",
+  "relatedEntities": ["npc_001", "npc_002", "building_001", "object_011", "object_012", "event_012"],
+  "createdAt": "2026-12-09T00:30:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "The notice at the stall was useful for passers-by. Placing a copy on a slate inside the inn makes the same verified knowledge available to those who stay, without adding new roads or claims.",
+  "version": 1,
+  "status": "active",
+  "history": []
+}
