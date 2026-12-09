@@ -50,6 +50,17 @@ History may include civilizations, wars, migrations, discoveries, inventions, di
 Historical information may be incomplete, contradictory, disputed, lost, or misunderstood.
 
 ## Geography
+
+### Geographic Growth and Exploration
+
+The known world may expand as exploration, travel, settlement, trade, migration, or discovery makes new places relevant.
+
+- Geographic growth may extend the boundaries of an existing region or establish an adjacent region with its own identity and environmental character.
+- Expansion should preserve established geography and must not silently relocate existing places.
+- New territory need not be immediately populated. Forests, waterways, ridges, fields, ruins, paths, and unexplored land may provide a meaningful foundation before settlements or events appear.
+- A region's boundaries describe the currently represented or known area, not the absolute edge of the world.
+- Crowding in one settlement is a reason to consider spatial growth, not to force every new creation into nearby empty pixels.
+
 The world may contain towns, cities, villages, roads, forests, mountains, rivers, lakes, coasts, islands, deserts, ruins, caves, underground regions, magical regions, and unknown territories.
 The known world need not represent the entire world.
 The world may expand geographically over time.

@@ -1,3 +1,34 @@
+## 2026-12-09 — Geographic expansion and balanced world creation
+
+### Decision
+Adopt regional density-aware geographic growth and explicitly balance continuity-driven creation with independent discovery.
+
+### Reason
+Recent Observer visits show that new entities and events are clustering around the initial settlement and its existing landmarks. The map's first view is becoming crowded even though the wider world has room to develop. Repeatedly deriving every addition from the latest local events also risks making the world feel narratively closed.
+
+### Changes
+- Added regional and local density assessment using visible marker footprints, label readability, cluster concentration, and meaningful placement space rather than a universal raw entity-count threshold.
+- Established additive, incremental geographic expansion as the preferred response when a region or settlement cluster becomes crowded. Existing coordinates, IDs, relationships, and history must remain intact.
+- Clarified that expansion can begin with coherent terrain and natural geography; new territory need not be immediately populated.
+- Added two complementary creative paths: Continuity / Derivative Creation and Discovery / Independent Creation.
+- Introduced a soft long-term starting heuristic of approximately 60% continuity and 40% discovery. This is not a per-update quota and must never force low-value content.
+- Clarified that independent discovery remains grounded in the same World Bible, geography, climate, history, and verified world facts.
+- Kept this change specification-only: no schema migration, entity relocation, world data mutation, or claim of multi-region Observer support.
+
+### Files
+- `AI_AGENT_GUIDE.md`
+- `specs/WORLD_BIBLE.md`
+- `specs/WORLD_RULES.md`
+- `specs/CORE_SPEC.md`
+- `specs/UPDATE_PROTOCOL.md`
+- `specs/DEVELOPMENT_LOG.md`
+
+### Validation
+- Reviewed current main and the relevant contributor, world, and protocol specifications before editing.
+- Checked that the additions preserve the existing Observer role, shared-world premise, history rules, schema version, and mobile-first constraints.
+- No application code or world JSON changed; no schema migration is required.
+- GitHub Actions documentation-only validation and Pages deployment status will be checked after the pull request is opened.
+
 ## 2026-12-08 — Restore Japanese Observer localization after placeholder overwrite
 
 ### Decision
