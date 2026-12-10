@@ -768,6 +768,33 @@ export class Game {
     const { ctx, camera } = this;
     const sx = x - camera.x;
     const sy = y - camera.y;
+    if (this.pixelMode) {
+      // Hand-authored block silhouettes keep the pixel preview from being
+      // only a filtered version of the smooth vector tree artwork.
+      const block = Math.max(3, Math.round(4 * scale));
+      const rect = (dx: number, dy: number, width: number, height: number, color: string) => {
+        ctx.fillStyle = color;
+        ctx.fillRect(Math.round((sx + dx * scale) / block) * block, Math.round((sy + dy * scale) / block) * block, Math.max(block, Math.round(width * scale / block) * block), Math.max(block, Math.round(height * scale / block) * block));
+      };
+      rect(-4, -1, 8, 17, old ? '#66513a' : '#76583b');
+      const base = old ? '#315c32' : '#2f6538';
+      const mid = old ? '#3f7139' : '#3d7840';
+      const light = old ? '#547c42' : '#56884a';
+      rect(-22, -26, 44, 30, base);
+      rect(-30, -19, 24, 24, mid);
+      rect(7, -30, 25, 24, mid);
+      rect(-17, -35, 23, 15, light);
+      rect(3, -39, 18, 16, light);
+      rect(-8, -13, 17, 12, mid);
+      if (old) {
+        rect(-4, -3, 4, 13, '#b39a67');
+        rect(4, 1, 4, 8, '#8c754d');
+      } else {
+        rect(-24, -5, 8, 5, '#78964e');
+        rect(16, -12, 8, 5, '#78964e');
+      }
+      return;
+    }
     ctx.fillStyle = 'rgba(20,35,18,0.28)';
     ctx.beginPath();
     ctx.ellipse(sx + 4 * scale, sy + 8 * scale, 17 * scale, 10 * scale, 0, 0, Math.PI * 2);

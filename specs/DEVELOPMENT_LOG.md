@@ -456,3 +456,22 @@ This is a rendering-treatment preview, not finished hand-authored pixel art. It 
 ### Validation
 - TypeScript/Vite production build and GitHub Actions validation required before merge.
 - Android Chrome / Pixel visual comparison remains necessary to judge the actual device-scale appearance and touch usability.
+
+
+## 2026-12-10 — Pixel preview: first hand-authored tree sprites
+
+### Decision
+Move the pixel preview one step beyond a global raster filter by introducing dedicated block-built tree silhouettes while preserving the original vector trees in normal mode.
+
+### Changes
+- Added a pixel-mode tree renderer with layered canopy blocks, trunk, highlights, and an older-tree variant.
+- Applied it to the existing grove trees and Old Oak through their shared renderer.
+- Kept entity positions, world data, marker layout, labels, and normal-mode artwork unchanged.
+- Added no assets, dependencies, or new runtime requests.
+
+### Rationale
+Trees occupy a large share of the visible natural environment and strongly influence the map's visual identity. A small, reusable sprite treatment is a low-risk first step toward a coherent hand-authored pixel-art vocabulary.
+
+### Validation
+- TypeScript/Vite production build and GitHub Actions validation required before merge.
+- Pixel-mode silhouette and scale should be checked on Android Chrome after deployment.
