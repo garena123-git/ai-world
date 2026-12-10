@@ -245,7 +245,7 @@ export class Game {
     if (entity.id === 'object_004') return { width: 42, height: 30 };
     if (entity.id === 'object_006') return { width: 34, height: 26 };
     if (entity.id === 'object_002') return { width: 34, height: 22 };
-    if (entity.id === 'object_003') return { width: 20, height: 30 };
+    if (entity.id === 'object_003') return { width: 30, height: 42 };
     if (entity.id === 'object_001') return { width: 28, height: 28 };
     return { width: 22, height: 28 };
   }
@@ -1008,6 +1008,18 @@ export class Game {
         ctx.fillRect(sx - 12, sy - 4, 24, 8);
         ctx.fillRect(sx - 9, sy + 4, 3, 8);
         ctx.fillRect(sx + 6, sy + 4, 3, 8);
+      } else if (entity.id === 'object_003') {
+        // Unlit iron roadside lantern: a readable silhouette with glass panes.
+        ctx.fillStyle = 'rgba(24,28,20,0.28)';
+        ctx.beginPath(); ctx.ellipse(sx, sy + 13, 11, 4, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#5b5142'; ctx.fillRect(sx - 2, sy + 5, 4, 10);
+        ctx.fillStyle = '#494d48'; ctx.fillRect(sx - 8, sy - 13, 16, 17);
+        ctx.fillStyle = '#9a9278'; ctx.fillRect(sx - 6, sy - 11, 12, 13);
+        ctx.fillStyle = '#64736b'; ctx.fillRect(sx - 4, sy - 9, 8, 9);
+        ctx.strokeStyle = '#343b35'; ctx.lineWidth = 2; ctx.strokeRect(sx - 8, sy - 13, 16, 17);
+        ctx.strokeStyle = '#b8a77f'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(sx - 5, sy - 14); ctx.lineTo(sx, sy - 20); ctx.lineTo(sx + 5, sy - 14); ctx.stroke();
+        ctx.fillStyle = '#77715e'; ctx.fillRect(sx - 5, sy - 17, 10, 3);
       } else if (entity.id === 'object_005') {
         // A compact stone well with a visible dark water opening, wooden frame and bucket.
         ctx.fillStyle = 'rgba(24,28,20,0.28)';
@@ -1235,19 +1247,38 @@ export class Game {
     const priority = (entity: Entity) => {
       if (entity.id === this.selectedEntityId) return 0;
       switch (entity.type) {
-        case 'npc': return 1;
-        case 'building': return 2;
-        case 'landmark': return 3;
-        case 'sign': return 4;
-        case 'nature': return 5;
-        case 'event': return 6;
-        default: return 7;
+        case 'building': return 1;
+        case 'npc': return 2;
+        case 'nature': return 3;
+        case 'landmark': return 4;
+        case 'sign': return 5;
+        case 'object': return 6;
+        case 'event': return 7;
+        default: return 8;
       }
     };
+    // Keep the map readable at its default mobile scale. Secondary labels
+    // appear as the Observer zooms in, while every entity remains tappable.
+    const showSecondaryLabels = this.zoom >= 1.3;
     const sorted = [...entities].sort((a, b) => priority(a) - priority(b) || a.y - b.y);
-    const overlaps = (a: Rect, b: Rect) => a.left < b.right + 5 && a.right + 5 > b.left && a.top < b.bottom + 4 && a.bottom + 4 > b.top;
+    const overlaps = (a: Rect, b: Rect) => a.left < b.right + 7 && a.right + 7 > b.left && a.top < b.bottom + 6 && a.bottom + 6 > b.top;
+    const markerAreas = entities.map((item) => {
+      const position = this.displayPositions.get(item.id) ?? { x: item.x, y: item.y };
+      const footprint = this.markerFootprint(item);
+      return {
+        id: item.id,
+        rect: {
+          left: position.x - camera.x - footprint.width / 2 - 5,
+          top: position.y - camera.y - footprint.height / 2 - 5,
+          right: position.x - camera.x + footprint.width / 2 + 5,
+          bottom: position.y - camera.y + footprint.height / 2 + 5,
+        },
+      };
+    });
 
     for (const entity of sorted) {
+      const isPrimary = ['building', 'npc', 'nature', 'landmark'].includes(entity.type);
+      if (!isPrimary && !showSecondaryLabels && entity.id !== this.selectedEntityId) continue;
       const local = ja.entities[entity.id];
       const label = local?.label ?? local?.name ?? entity.name;
       ctx.font = entity.type === 'npc' ? (12 * labelScale) + 'px sans-serif' : (11 * labelScale) + 'px sans-serif';
@@ -1262,10 +1293,10 @@ export class Game {
       const sx = entity.x - camera.x;
       const sy = entity.y - camera.y;
       const baseOffsets: Array<[number, number]> = entity.type === 'npc'
-        ? [[0,-27],[0,34],[42,-8],[-42,-8],[38,-31],[-38,-31],[0,-47]]
+        ? [[0,-29],[0,36],[48,-8],[-48,-8],[42,-34],[-42,-34],[0,-50],[58,24],[-58,24],[62,-38],[-62,-38],[0,54]]
         : entity.type === 'building'
-          ? [[0,38],[0,-37],[52,0],[-52,0],[42,35],[-42,35]]
-          : [[0,-30],[0,30],[42,0],[-42,0],[38,-28],[-38,-28],[0,-45]];
+          ? [[0,42],[0,-42],[58,0],[-58,0],[48,42],[-48,42],[72,-28],[-72,-28],[0,58],[0,-60]]
+          : [[0,-34],[0,36],[48,0],[-48,0],[42,-34],[-42,-34],[0,-52],[60,28],[-60,28],[66,-42],[-66,-42],[0,54]];
       const offsets = baseOffsets.map(([dx, dy]) => [dx * labelScale, dy * labelScale] as [number, number]);
 
       let chosen: { anchorX: number; baselineY: number; rect: Rect } | null = null;
@@ -1279,7 +1310,8 @@ export class Game {
           bottom: baselineY + 4 * labelScale,
         };
         if (rect.top < 6 * labelScale || rect.bottom > canvas.height * labelScale - 6 * labelScale) continue;
-        if (blocked.some((area) => overlaps(rect, area)) || placed.some((area) => overlaps(rect, area))) continue;
+        const coversOtherMarker = markerAreas.some((area) => area.id !== entity.id && overlaps(rect, area.rect));
+        if (blocked.some((area) => overlaps(rect, area)) || placed.some((area) => overlaps(rect, area)) || coversOtherMarker) continue;
         chosen = { anchorX, baselineY, rect };
         break;
       }

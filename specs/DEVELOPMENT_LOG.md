@@ -411,3 +411,24 @@ Repair the production build failure caused by `locales/ja.json` being replaced w
 - Parsed the reconstructed locale as JSON before committing.
 - GitHub Actions TypeScript/Vite build and Pages deployment must pass before production is considered restored.
 - Android Chrome visual verification remains outstanding.
+
+
+## 2026-12-10 — Progressive Observer labels and distinct roadside lantern
+
+### Decision
+Reduce label density at the default mobile zoom, keep labels clear of neighboring object artwork, and replace the remaining generic lantern fallback with a dedicated unlit iron lantern sprite.
+
+### Basis
+- The HUMAN's latest Pixel screenshots confirmed the camera/background correction and showed the settlement is now visually legible, but labels still crowd the central cluster at 1:1 zoom.
+- The current label solver avoided label-to-label collisions but did not reserve the visible footprints of neighboring sprites.
+- `object_003` is explicitly an unlit iron lantern fixed to a roadside post; its generic fallback did not match the recorded object.
+
+### Changes
+- At default zoom, prioritize building, NPC, nature, and landmark labels; reveal secondary object, sign, and event labels at zoom 1.3 or when selected.
+- Expand label candidate positions and reserve neighboring marker footprints during label placement.
+- Add a dedicated iron-and-glass lantern sprite and collision footprint for `object_003`.
+- Keep canonical coordinates, world entities, history, locale data, and dependencies unchanged.
+
+### Validation
+- TypeScript/Vite production build and GitHub Actions validation required before merge.
+- Android Chrome verification remains necessary for label density and touch inspection at multiple zoom levels.
