@@ -635,3 +635,18 @@ Continue the image-first presentation pass by replacing the remaining prominent 
 - Assets are committed as standalone WebP files, not embedded in TypeScript.
 - Production build and GitHub Pages deployment will be checked before reporting publication.
 - Android Chrome visual verification remains outstanding.
+
+
+## 2026-12-11 — Map presentation cleanup: herb, event marker, Observer, and inn
+
+### Changes
+- Replaced the First Herb Bundle sprite with a clean transparent 48×48 asset; removed the noisy sheet-background remnants and increased its rendered footprint for legibility.
+- Replaced the generic event-marker atlas crop with a dedicated amber diamond sprite, rendered with pixel-preserving sampling.
+- Hid the Observer's map avatar and floating name. The camera/player position and movement controls remain active; only the visual locator is suppressed.
+- Enlarged the dedicated Copper Kettle Inn sprite so the timber, stone, chimney, windows, and copper kettle sign read as a building rather than a simple placeholder.
+- No world entity records, canonical coordinates, labels, histories, or interactions changed.
+
+### Validation
+- Updated WebP assets were checked for transparency and reviewed at map scale.
+- Production build and Pages deployment are checked before reporting publication.
+- Android Chrome verification is based on the user's supplied screenshot; a post-deploy check is still requested.
