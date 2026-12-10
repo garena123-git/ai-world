@@ -563,3 +563,17 @@ Continue the settlement building pass with the stable already recorded in the sh
 - WebP is stored as a standalone asset in `assets/pixel/buildings/`.
 - GitHub Actions production build is required before merge; Pages deployment is checked after merge.
 - Android Chrome visual verification remains outstanding.
+
+
+## 2026-12-11 — Disable corrupted stable sprite pending replacement
+
+### Finding
+The user's Android screenshot exposed a magenta/cyan noise block at The Kettle Lean-To. Direct decoding of the committed `stable.webp` reproduced the corruption, confirming that the binary asset itself is faulty rather than the map's draw order or entity placement.
+
+### Changes
+- Removed the corrupted stable sprite from the asset registry and renderer.
+- Restored the existing procedural stable drawing as the active renderer, preventing the corrupted image from being drawn.
+- Preserved `building_003`, its world data, location, label, and interactions.
+
+### Follow-up
+A verified replacement WebP will be committed only after its actual binary has been validated end-to-end.
