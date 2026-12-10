@@ -183,6 +183,10 @@ export class Game {
   private loadSprites() {
     const assets: Record<string, string> = {
       treeOak: new URL('../assets/pixel/nature/tree_oak.webp', import.meta.url).href,
+      bush: new URL('../assets/pixel/nature/bush.webp', import.meta.url).href,
+      rocks: new URL('../assets/pixel/nature/rocks.webp', import.meta.url).href,
+      reeds: new URL('../assets/pixel/nature/reeds.webp', import.meta.url).href,
+      flowerBush: new URL('../assets/pixel/nature/flower_bush.webp', import.meta.url).href,
       inn: new URL('../assets/pixel/buildings/inn.webp', import.meta.url).href,
     };
     for (const [name, source] of Object.entries(assets)) {
@@ -794,6 +798,16 @@ export class Game {
       [260, 190, 0.7],
     ];
     for (const [x, y, scale] of trees) this.drawTree(x, y, scale);
+    const bush = this.pixelSprites.bush;
+    if (bush?.complete && bush.naturalWidth > 0) {
+      this.ctx.imageSmoothingEnabled = true;
+      this.ctx.drawImage(bush, 244 - this.camera.x, 184 - this.camera.y, 48, 43);
+    }
+    const flowers = this.pixelSprites.flowerBush;
+    if (flowers?.complete && flowers.naturalWidth > 0) {
+      this.ctx.imageSmoothingEnabled = true;
+      this.ctx.drawImage(flowers, 350 - this.camera.x, 187 - this.camera.y, 44, 39);
+    }
   }
 
   private drawBuilding(entity: Entity) {
@@ -961,9 +975,15 @@ export class Game {
       ctx.beginPath(); ctx.moveTo(sx + 7, sy + 5); ctx.bezierCurveTo(sx + 20, sy + 20, sx + 28, sy + 30, sx + 40, sy + 55); ctx.stroke();
       ctx.fillStyle = '#477d78'; ctx.beginPath(); ctx.ellipse(sx, sy, 19, 12, -0.25, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#a9d6c5'; ctx.beginPath(); ctx.ellipse(sx - 4, sy - 3, 8, 3, -0.3, 0, Math.PI * 2); ctx.fill();
-      for (const [dx, dy, r] of [[-22,2,8],[18,-8,10],[-14,19,6],[25,15,7]] as number[][]) {
-        ctx.fillStyle = '#7d8b68'; ctx.beginPath(); ctx.arc(sx + dx, sy + dy, r, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#b0b58b'; ctx.beginPath(); ctx.arc(sx + dx - 2, sy + dy - 3, r * 0.42, 0, Math.PI * 2); ctx.fill();
+      const rockSprite = this.pixelSprites.rocks;
+      if (rockSprite?.complete && rockSprite.naturalWidth > 0) {
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(rockSprite, sx - 38, sy - 28, 76, 52);
+      } else {
+        for (const [dx, dy, r] of [[-22,2,8],[18,-8,10],[-14,19,6],[25,15,7]] as number[][]) {
+          ctx.fillStyle = '#7d8b68'; ctx.beginPath(); ctx.arc(sx + dx, sy + dy, r, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#b0b58b'; ctx.beginPath(); ctx.arc(sx + dx - 2, sy + dy - 3, r * 0.42, 0, Math.PI * 2); ctx.fill();
+        }
       }
       for (let i = 0; i < 5; i++) {
         ctx.strokeStyle = '#78985b'; ctx.lineWidth = 2;
@@ -976,10 +996,20 @@ export class Game {
       ctx.fillStyle = '#719a8c'; ctx.beginPath(); ctx.ellipse(sx + 8, sy + 8, 27, 10, -0.18, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = 'rgba(190,216,184,0.7)'; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(sx - 4, sy + 7); ctx.quadraticCurveTo(sx + 8, sy + 3, sx + 18, sy + 8); ctx.stroke();
-      for (const [dx, dy] of [[-42,-8],[-26,17],[-9,-17],[27,-12],[43,10],[15,24],[-48,13]] as number[][]) {
-        ctx.strokeStyle = '#526f3e'; ctx.lineWidth = 3; ctx.beginPath();
-        ctx.moveTo(sx + dx, sy + dy + 12); ctx.quadraticCurveTo(sx + dx - 5, sy + dy - 2, sx + dx + 1, sy + dy - 17); ctx.stroke();
-        ctx.fillStyle = '#8c7542'; ctx.beginPath(); ctx.ellipse(sx + dx + 1, sy + dy - 18, 2.5, 7, 0.08, 0, Math.PI * 2); ctx.fill();
+      const reedSprite = this.pixelSprites.reeds;
+      if (reedSprite?.complete && reedSprite.naturalWidth > 0) {
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(reedSprite, sx - 35, sy - 62, 70, 70);
+      } else {
+        for (const [dx, dy] of [[-42,-8],[-26,17],[-9,-17],[27,-12],[43,10],[15,24],[-48,13]] as number[][]) {
+          ctx.strokeStyle = '#526f3e'; ctx.lineWidth = 3; ctx.beginPath();
+          ctx.moveTo(sx + dx, sy + dy + 12); ctx.quadraticCurveTo(sx + dx - 5, sy + dy - 2, sx + dx + 1, sy + dy - 17); ctx.stroke();
+          ctx.fillStyle = '#8c7542'; ctx.beginPath(); ctx.ellipse(sx + dx + 1, sy + dy - 18, 2.5, 7, 0.08, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      const wetlandFlowers = this.pixelSprites.flowerBush;
+      if (wetlandFlowers?.complete && wetlandFlowers.naturalWidth > 0) {
+        ctx.drawImage(wetlandFlowers, sx + 30, sy - 4, 34, 31);
       }
     } else if (entity.type === 'landmark' && entity.id === 'landmark_002') {
       this.drawTree(entity.x, entity.y, 1.35, true);

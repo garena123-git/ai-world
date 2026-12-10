@@ -511,3 +511,21 @@ Retire the coarse PX raster preview and use generated WebP artwork directly in t
 ### Validation
 - GitHub Actions TypeScript/Vite build is used as the merge gate; Pages deployment is checked after merge.
 - Android Chrome verification of sprite scale and overlap remains the final visual check.
+
+
+## 2026-12-11 — First nature sprite expansion
+
+### Decision
+Extend the generated WebP library beyond the initial oak and inn, prioritizing recognizable natural silhouettes that add variety to the existing region without changing world data.
+
+### Changes
+- Added four transparent WebP assets: leafy bush, mossy rock cluster, reed clump, and flowering shrub.
+- Integrated the bush and flowering shrub as small grove accents, the rock cluster into Springhead Brook, and reeds plus a flowering accent into Reed Hollow.
+- Kept existing terrain/water rendering and procedural fallbacks while assets load.
+- Kept assets as standalone WebP files; no Base64 payloads are embedded in client code.
+- Preserved world entity IDs, positions, labels, interactions, and region bounds.
+
+### Validation
+- Generated sprites were background-keyed using edge-connected near-white removal, cropped, reduced to compact 32px source artwork, and stored as WebP.
+- GitHub Actions production build is required before merge; Pages deployment is checked after merge.
+- Android Chrome verification remains outstanding.
