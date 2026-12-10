@@ -529,3 +529,20 @@ Extend the generated WebP library beyond the initial oak and inn, prioritizing r
 - Generated sprites were background-keyed using edge-connected near-white removal, cropped, reduced to compact 32px source artwork, and stored as WebP.
 - GitHub Actions production build is required before merge; Pages deployment is checked after merge.
 - Android Chrome verification remains outstanding.
+
+
+## 2026-12-11 — First market building WebP sprite
+
+### Decision
+Begin converting the settlement's existing buildings into consistent, generated pixel-art assets while retaining the existing world records and placement.
+
+### Changes
+- Added a transparent WebP market-stall sprite for Hale's Goods Stall.
+- Integrated the sprite into the normal smooth Canvas renderer; the existing procedural stall remains the fallback while the image loads.
+- Kept the Copper Kettle Inn sprite and its existing rendering unchanged.
+- Preserved building IDs, world JSON, canonical positions, labels, and interactions.
+
+### Validation
+- Sprite stored as a standalone WebP asset under `assets/pixel/buildings/`.
+- GitHub Actions production build is required before merge; Pages deployment is checked after merge.
+- Android Chrome visual verification remains outstanding.
