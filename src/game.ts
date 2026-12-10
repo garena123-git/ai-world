@@ -192,6 +192,7 @@ export class Game {
       stable: new URL('../assets/pixel/buildings/stable.webp', import.meta.url).href,
       propsAtlas: new URL('../assets/pixel/objects/props_atlas.webp', import.meta.url).href,
       mapMarkers: new URL('../assets/pixel/ui/map_markers.webp', import.meta.url).href,
+      eventMarker: new URL('../assets/pixel/ui/event_marker.webp', import.meta.url).href,
       grassTile: new URL('../assets/pixel/terrain/grass_tile.webp', import.meta.url).href,
       npc_001: new URL('../assets/pixel/npcs/marta.webp', import.meta.url).href,
       npc_002: new URL('../assets/pixel/npcs/torin.webp', import.meta.url).href,
@@ -266,7 +267,7 @@ export class Game {
 
   // Marker positions are presentation-only. Canonical world coordinates remain untouched.
   private markerFootprint(entity: Entity): { width: number; height: number } {
-    if (entity.type === 'building') return entity.id === 'building_001' ? { width: 74, height: 68 } : entity.id === 'building_003' ? { width: 76, height: 48 } : { width: 64, height: 42 };
+    if (entity.type === 'building') return entity.id === 'building_001' ? { width: 112, height: 98 } : entity.id === 'building_003' ? { width: 76, height: 48 } : { width: 64, height: 42 };
     if (entity.type === 'landmark') return entity.id === 'landmark_002' ? { width: 84, height: 80 } : { width: 22, height: 40 };
     if (entity.type === 'sign') return entity.id === 'sign_002' ? { width: 54, height: 58 } : { width: 40, height: 48 };
     if (entity.type === 'npc') return { width: 40, height: 52 };
@@ -854,7 +855,9 @@ export class Game {
       const sprite = this.pixelSprites.inn;
       if (sprite?.complete && sprite.naturalWidth > 0) {
         ctx.imageSmoothingEnabled = true;
-        ctx.drawImage(sprite, x - 36, y - 58, 72, 70);
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(sprite, x - 62, y - 94, 124, 108);
+        ctx.imageSmoothingEnabled = true;
         return;
       }
     }
@@ -1099,7 +1102,7 @@ export class Game {
       const dedicatedSprite = this.pixelSprites[entity.id];
       if (dedicatedSprite?.complete && dedicatedSprite.naturalWidth > 0) {
         const dimensions: Record<string, [number, number]> = {
-          object_006: [34, 30], object_007: [58, 40], object_008: [44, 38],
+          object_006: [48, 46], object_007: [58, 40], object_008: [44, 38],
           object_009: [58, 44], object_012: [42, 40],
         };
         const [width, height] = dimensions[entity.id] ?? [36, 36];
@@ -1367,10 +1370,11 @@ export class Game {
         ctx.fillRect(sx - 6, sy - 15, 12, 8);
       }
     } else if (entity.type === 'event') {
-      const markers = this.pixelSprites.mapMarkers;
-      if (markers?.complete && markers.naturalWidth > 0) {
+      const marker = this.pixelSprites.eventMarker;
+      if (marker?.complete && marker.naturalWidth > 0) {
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(marker, sx - 15, sy - 15, 30, 30);
         ctx.imageSmoothingEnabled = true;
-        ctx.drawImage(markers, 0, 0, 72, 72, sx - 11, sy - 11, 22, 22);
       } else {
         ctx.fillStyle = '#e8cf65';
         ctx.beginPath();
@@ -1493,7 +1497,7 @@ export class Game {
   }
 
   private draw() {
-    const { ctx, camera } = this;
+    const { ctx } = this;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     ctx.setTransform(this.zoom, 0, 0, this.zoom, 0, 0);
@@ -1511,33 +1515,6 @@ export class Game {
     this.drawSelectionHalo();
     ctx.setTransform(this.zoom, 0, 0, this.zoom, 0, 0);
     this.drawLabels(displayed);
-
-    const px = this.player.x - camera.x;
-    const py = this.player.y - camera.y;
-    const markers = this.pixelSprites.mapMarkers;
-    if (markers?.complete && markers.naturalWidth > 0) {
-      // A cyan locator ring and blue pin make the Observer distinct from event markers.
-      ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(markers, 144, 0, 72, 72, px - 15, py - 15, 30, 30);
-      ctx.drawImage(markers, 72, 0, 72, 72, px - 12, py - 34, 24, 34);
-    } else {
-      ctx.fillStyle = 'rgba(20,35,45,0.35)';
-      ctx.beginPath();
-      ctx.ellipse(px, py + 7, 9, 4, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#4aa7d8';
-      ctx.beginPath();
-      ctx.arc(px, py, 9, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#d5f0ff';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    }
-    ctx.fillStyle = '#fff';
-    ctx.font = '12px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Observer', px, py - 36);
-    ctx.textAlign = 'start';
 
     this.infoEl.textContent =
       this.regionName +
