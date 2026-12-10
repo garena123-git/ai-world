@@ -1,0 +1,24 @@
+{
+  "id": "event_016",
+  "type": "event",
+  "name": "Reeds Noted in the South-East Hollow",
+  "eventId": "event_016",
+  "time": "2026-12-10T00:10:00Z",
+  "location": {
+    "regionId": "region_001",
+    "x": 640,
+    "y": 470
+  },
+  "tier": 0,
+  "participants": ["npc_004"],
+  "cause": "Nera Wren's route-mending walks continue to take her along the unsettled edges of the vale. On a circuit of the south-east ground she came upon a damp hollow that had not yet been marked.",
+  "consequences": "The hollow and its reeds are now a known place. No path was cut, no use claimed, and no link asserted to the north-east spring or the well. It simply waits, as another quiet edge of the vale.",
+  "historicalSignificance": "First recorded natural feature placed in the empty south-east of Elmshade Vale, continuing the practice of opening unused ground with terrain before any settlement or works.",
+  "relatedEntities": ["npc_004", "nature_003", "region_001"],
+  "createdAt": "2026-12-10T00:10:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Give the new hollow a small Tier 0 noticing moment through Nera, whose established work already takes her to the vale's edges. Keep claims minimal: seen and remembered, nothing more.",
+  "version": 1,
+  "status": "active",
+  "history": []
+}

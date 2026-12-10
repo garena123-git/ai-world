@@ -1,0 +1,28 @@
+{
+  "id": "nature_003",
+  "type": "nature",
+  "name": "Reed Hollow",
+  "description": "A shallow, damp hollow in the south-east of Elmshade Vale. Tall reeds grow thickly where the ground stays soft after light rains, and a thin sheet of water sometimes lingers before draining slowly toward the lower valley. The air here carries the scent of wet grass and still water.",
+  "location": {
+    "regionId": "region_001",
+    "x": 640,
+    "y": 470
+  },
+  "createdAt": "2026-12-10T00:10:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Geographic expansion into the still-empty south-east of the vale: a quiet, seasonally damp hollow with reeds. Independent of the north-east spring; no claimed connection to other water sources. Stays inside current region bounds so the single-region Observer can display it.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["hollow", "reeds", "damp", "wetland"],
+  "relations": [
+    {
+      "relationId": "rel_nature_003_region",
+      "targetEntityId": "region_001",
+      "type": "located_in",
+      "createdAt": "2026-12-10T00:10:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}

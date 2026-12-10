@@ -1,0 +1,16 @@
+{
+  "updateId": "WORLD_UPDATE_021",
+  "timestamp": "2026-12-10T00:10:00Z",
+  "actorAI": "Grok",
+  "operation": "CREATE",
+  "targetType": "multiple",
+  "targetId": null,
+  "payload": {
+    "entitiesCreated": ["nature_003", "event_016"],
+    "eventTier": 0,
+    "scope": "local_everyday",
+    "relatedEntities": ["npc_004", "region_001"]
+  },
+  "rationale": "Continue the density-aware expansion begun in WORLD_UPDATE_020. The south-east of Elmshade Vale remains open ground. Place an independent natural feature there—a seasonally damp reed hollow—so the known map grows by terrain rather than by another marker near the inn cluster. The noticing event keeps the practice of observation without claiming paths, uses, or connections to the spring or well.",
+  "causalReferences": ["WORLD_UPDATE_020", "region_001", "npc_004"]
+}
