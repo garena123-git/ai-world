@@ -597,3 +597,22 @@ Expand the generated-art renderer beyond buildings and nature, while keeping the
 - The replacement stable is encoded from the verified 144×115 transparent sprite; the props atlas is a 4×2 grid of 64px cells; the marker atlas is three 72px cells; the grass tile is 128×128 with edge blending.
 - GitHub binary blobs are checked against their returned SHA after upload; the production build and GitHub Pages deployment are checked after merge.
 - Android Chrome visual verification remains outstanding.
+
+
+## 2026-12-11 — First four NPC character sprites
+
+### Decision
+Replace generic procedural NPC silhouettes with individual character sprites based on each existing NPC's canonical appearance and role. Keep each character recognizable at phone map scale without changing world identity.
+
+### Changes
+- Added four transparent WebP sprites: Marta Voss (greying hair, dark dress, linen apron and copper pendant), Torin Hale (merchant layers, red scarf and travel satchel), Eira Moss (green herbalist cloak and gathered herbs), and Nera Wren (weathered blue travel cloak, leather folio and brass route tool).
+- Connected the sprites to their existing stable NPC IDs in the asset registry.
+- NPC drawing uses the individual sprite when loaded and retains the procedural character renderer as a safe fallback.
+- Increased only the presentation marker footprint and adjusted NPC label offsets for the taller artwork; canonical world coordinates, entity data and interactions remain unchanged.
+- Preserved all NPC JSON, names, descriptions, relations, histories, and interactions.
+
+### Validation
+- Generated character artwork was separated into four transparent 64×80 WebP files; edge-connected near-white background was removed and alpha transparency confirmed.
+- Each WebP decoded successfully and was reviewed together at map scale before upload.
+- GitHub Actions production build is required before merge; Pages deployment is checked after merge.
+- Android Chrome visual verification remains outstanding.

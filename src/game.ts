@@ -193,6 +193,10 @@ export class Game {
       propsAtlas: new URL('../assets/pixel/objects/props_atlas.webp', import.meta.url).href,
       mapMarkers: new URL('../assets/pixel/ui/map_markers.webp', import.meta.url).href,
       grassTile: new URL('../assets/pixel/terrain/grass_tile.webp', import.meta.url).href,
+      npc_001: new URL('../assets/pixel/npcs/marta.webp', import.meta.url).href,
+      npc_002: new URL('../assets/pixel/npcs/torin.webp', import.meta.url).href,
+      npc_003: new URL('../assets/pixel/npcs/eira.webp', import.meta.url).href,
+      npc_004: new URL('../assets/pixel/npcs/nera.webp', import.meta.url).href,
     };
     for (const [name, source] of Object.entries(assets)) {
       const image = new Image();
@@ -258,7 +262,7 @@ export class Game {
     if (entity.type === 'building') return entity.id === 'building_001' ? { width: 74, height: 68 } : entity.id === 'building_003' ? { width: 76, height: 48 } : { width: 64, height: 42 };
     if (entity.type === 'landmark') return entity.id === 'landmark_002' ? { width: 84, height: 80 } : { width: 22, height: 40 };
     if (entity.type === 'sign') return { width: 42, height: 36 };
-    if (entity.type === 'npc') return { width: 26, height: 32 };
+    if (entity.type === 'npc') return { width: 40, height: 52 };
     if (entity.type === 'event') return { width: 24, height: 24 };
     if (entity.id === 'object_005') return { width: 50, height: 60 };
     if (entity.id === 'object_010') return { width: 34, height: 28 };
@@ -947,12 +951,19 @@ export class Game {
       npc_004: { coat: '#59616a', hair: '#8a7965', skin: '#d9b894' },
     };
     const colors = palette[entity.id] ?? { coat: '#65718b', hair: '#59483a', skin: '#d6ad88' };
+    const sprite = this.pixelSprites[entity.id];
 
     ctx.fillStyle = 'rgba(18,25,15,0.3)';
     ctx.beginPath();
-    ctx.ellipse(x, y + 10, 10, 5, 0, 0, Math.PI * 2);
+    ctx.ellipse(x, y + 10, 12, 5, 0, 0, Math.PI * 2);
     ctx.fill();
-    // Feet and simple cloak/body silhouette.
+    if (sprite?.complete && sprite.naturalWidth > 0) {
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(sprite, x - 20, y - 44, 40, 50);
+      ctx.imageSmoothingEnabled = true;
+      return;
+    }
+    // Procedural fallback while the dedicated character sprite loads.
     ctx.fillStyle = '#49372c';
     ctx.fillRect(x - 6, y + 5, 4, 7);
     ctx.fillRect(x + 2, y + 5, 4, 7);
@@ -1415,7 +1426,7 @@ export class Game {
       const sx = entity.x - camera.x;
       const sy = entity.y - camera.y;
       const baseOffsets: Array<[number, number]> = entity.type === 'npc'
-        ? [[0,-29],[0,36],[48,-8],[-48,-8],[42,-34],[-42,-34],[0,-50],[58,24],[-58,24],[62,-38],[-62,-38],[0,54]]
+        ? [[0,-54],[0,58],[54,-8],[-54,-8],[48,-52],[-48,-52],[0,-68],[64,34],[-64,34],[70,-58],[-70,-58],[0,70]]
         : entity.type === 'building'
           ? [[0,42],[0,-42],[58,0],[-58,0],[48,42],[-48,42],[72,-28],[-72,-28],[0,58],[0,-60]]
           : [[0,-34],[0,36],[48,0],[-48,0],[42,-34],[-42,-34],[0,-52],[60,28],[-60,28],[66,-42],[-66,-42],[0,54]];
