@@ -432,3 +432,27 @@ Reduce label density at the default mobile zoom, keep labels clear of neighborin
 ### Validation
 - TypeScript/Vite production build and GitHub Actions validation required before merge.
 - Android Chrome verification remains necessary for label density and touch inspection at multiple zoom levels.
+
+
+## 2026-12-10 — Reversible pixel-art rendering preview
+
+### Decision
+Add a reversible pixelated rendering preview so the HUMAN can compare the current Canvas presentation with a coarse pixel-art treatment on the existing live world before committing to a full asset and tilemap redesign.
+
+### Basis
+- The HUMAN approved a staged comparison rather than a wholesale art migration.
+- The current Observer already renders the world through Canvas and keeps world data separate from presentation.
+- Replacing entity data or interaction logic is unnecessary for this first visual experiment.
+
+### Changes
+- Added a compact PX toggle to the map controls.
+- The preview downsamples the already-rendered world layer to a reduced offscreen canvas and scales it back with nearest-neighbor sampling.
+- Keeps map labels, Observer marker/name, HTML panels, touch navigation, entity hit-testing, canonical coordinates, and world data at their existing behavior; labels and Observer are drawn after the pixel pass for readability.
+- The toggle is reversible and adds no dependencies or world-data changes.
+
+### Scope / Limitation
+This is a rendering-treatment preview, not finished hand-authored pixel art. It tests pixel scale, silhouette readability, and the visual relationship between map artwork and existing UI. A later stage should replace major terrain/building/NPC assets with a coherent tile-and-sprite set if the direction is approved.
+
+### Validation
+- TypeScript/Vite production build and GitHub Actions validation required before merge.
+- Android Chrome / Pixel visual comparison remains necessary to judge the actual device-scale appearance and touch usability.

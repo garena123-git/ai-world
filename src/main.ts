@@ -18,4 +18,6 @@ const game = new Game(canvas, infoEl, inspectEl, (entityId) => journal.showForEn
 document.getElementById('zoom-in')?.addEventListener('click', () => game.zoomBy(1.35));
 document.getElementById('zoom-out')?.addEventListener('click', () => game.zoomBy(1 / 1.35));
 document.getElementById('zoom-reset')?.addEventListener('click', () => game.resetZoom());
+const pixelToggle = document.getElementById('pixel-toggle') as HTMLButtonElement;
+pixelToggle?.addEventListener('click', () => game.togglePixelMode(pixelToggle));
 game.start();
