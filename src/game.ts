@@ -92,6 +92,7 @@ export class Game {
   private zoom = 1;
   private pixelMode = false;
   private pixelCanvas: HTMLCanvasElement | null = null;
+  private pixelSprites: Record<string, HTMLImageElement> = {};
   private readonly minZoom = 0.75;
   private readonly maxZoom = 3.5;
   private suppressNextClick = false;
@@ -107,6 +108,7 @@ export class Game {
     this.infoEl = infoEl;
     this.inspectEl = inspectEl;
     this.onOpenHistory = onOpenHistory;
+    this.loadPixelSprites();
     this.resize();
     window.addEventListener('resize', () => this.resize());
     window.addEventListener('keydown', (event) => {
@@ -186,6 +188,18 @@ export class Game {
       button.setAttribute('aria-pressed', String(this.pixelMode));
       button.classList.toggle('active', this.pixelMode);
       button.title = this.pixelMode ? 'ピクセル表示中。通常表示に戻す' : 'ピクセル表示を試す';
+    }
+  }
+
+  private loadPixelSprites() {
+    const assets: Record<string, string> = {
+      treeOak: new URL('../assets/pixel/nature/tree_oak.webp', import.meta.url).href,
+      inn: new URL('../assets/pixel/buildings/inn.webp', import.meta.url).href,
+    };
+    for (const [name, source] of Object.entries(assets)) {
+      const image = new Image();
+      image.src = source;
+      this.pixelSprites[name] = image;
     }
   }
 
@@ -769,8 +783,16 @@ export class Game {
     const sx = x - camera.x;
     const sy = y - camera.y;
     if (this.pixelMode) {
-      // Hand-authored block silhouettes keep the pixel preview from being
-      // only a filtered version of the smooth vector tree artwork.
+      const sprite = this.pixelSprites.treeOak;
+      if (sprite?.complete && sprite.naturalWidth > 0) {
+        const width = 58 * scale;
+        const height = 58 * scale;
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(sprite, Math.round(sx - width / 2), Math.round(sy - height + 4 * scale), Math.round(width), Math.round(height));
+        ctx.imageSmoothingEnabled = true;
+        return;
+      }
+      // Fallback while the WebP asset is still loading.
       const block = Math.max(3, Math.round(4 * scale));
       const rect = (dx: number, dy: number, width: number, height: number, color: string) => {
         ctx.fillStyle = color;
@@ -840,6 +862,16 @@ export class Game {
     const isInn = entity.id === 'building_001';
     const w = isInn ? 58 : 48;
     const h = isInn ? 42 : 30;
+
+    if (this.pixelMode && isInn) {
+      const sprite = this.pixelSprites.inn;
+      if (sprite?.complete && sprite.naturalWidth > 0) {
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(sprite, Math.round(x - 36), Math.round(y - 58), 72, 70);
+        ctx.imageSmoothingEnabled = true;
+        return;
+      }
+    }
 
     ctx.fillStyle = 'rgba(20,25,16,0.28)';
     ctx.beginPath();

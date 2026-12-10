@@ -475,3 +475,22 @@ Trees occupy a large share of the visible natural environment and strongly influ
 ### Validation
 - TypeScript/Vite production build and GitHub Actions validation required before merge.
 - Pixel-mode silhouette and scale should be checked on Android Chrome after deployment.
+
+
+## 2026-12-11 — First AI-generated WebP sprite integration
+
+### Decision
+Begin replacing pixel-preview placeholder geometry with actual transparent WebP artwork generated as a small, reusable asset library.
+
+### Changes
+- Added two optimized WebP assets: an oak tree and the Copper Kettle Inn.
+- Integrated the assets into the pixel-preview renderer only; the smooth renderer remains unchanged.
+- Added asynchronous image loading with a safe vector fallback while assets load.
+- Kept world JSON, canonical coordinates, entity IDs, labels, interactions, and dependencies unchanged.
+- Stored assets as standalone files under `assets/pixel/`; no Base64 payloads are embedded in application source.
+
+### Validation
+- Confirmed the source image has transparent alpha and extracted individual sprites from the generated sheet.
+- Converted the first two sprites to compact WebP files (48px logical artwork; approximately 1.8KB each).
+- Build and GitHub Pages deployment are checked in the associated change.
+- Android Chrome visual verification remains outstanding.
