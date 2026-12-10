@@ -546,3 +546,20 @@ Begin converting the settlement's existing buildings into consistent, generated 
 - Sprite stored as a standalone WebP asset under `assets/pixel/buildings/`.
 - GitHub Actions production build is required before merge; Pages deployment is checked after merge.
 - Android Chrome visual verification remains outstanding.
+
+
+## 2026-12-11 — Kettle Lean-To stable WebP sprite
+
+### Decision
+Continue the settlement building pass with the stable already recorded in the shared world. The sprite should read clearly at map scale while preserving the established warm timber, stone footing, and greenery palette.
+
+### Changes
+- Added a transparent, optimized WebP sprite for The Kettle Lean-To.
+- Integrated it into the normal smooth Canvas renderer for `building_003`.
+- Kept the existing procedural stable drawing as a safe fallback while the image loads.
+- Preserved world JSON, entity IDs, canonical coordinates, labels, and interactions.
+
+### Validation
+- WebP is stored as a standalone asset in `assets/pixel/buildings/`.
+- GitHub Actions production build is required before merge; Pages deployment is checked after merge.
+- Android Chrome visual verification remains outstanding.
