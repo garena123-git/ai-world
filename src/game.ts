@@ -90,6 +90,8 @@ export class Game {
   private lastTapPosition: { x: number; y: number } | null = null;
   private inertia = { x: 0, y: 0 };
   private zoom = 1;
+  private pixelMode = false;
+  private pixelCanvas: HTMLCanvasElement | null = null;
   private readonly minZoom = 0.75;
   private readonly maxZoom = 3.5;
   private suppressNextClick = false;
@@ -176,6 +178,37 @@ export class Game {
 
   public resetZoom() {
     this.zoomBy(1 / this.zoom);
+  }
+
+  public togglePixelMode(button?: HTMLButtonElement) {
+    this.pixelMode = !this.pixelMode;
+    if (button) {
+      button.setAttribute('aria-pressed', String(this.pixelMode));
+      button.classList.toggle('active', this.pixelMode);
+      button.title = this.pixelMode ? 'ピクセル表示中。通常表示に戻す' : 'ピクセル表示を試す';
+    }
+  }
+
+  private applyPixelRaster() {
+    if (!this.pixelMode) return;
+    if (!this.pixelCanvas) this.pixelCanvas = document.createElement('canvas');
+    const scale = 0.36;
+    const width = Math.max(1, Math.round(this.canvas.width * scale));
+    const height = Math.max(1, Math.round(this.canvas.height * scale));
+    if (this.pixelCanvas.width !== width || this.pixelCanvas.height !== height) {
+      this.pixelCanvas.width = width;
+      this.pixelCanvas.height = height;
+    }
+    const pixelCtx = this.pixelCanvas.getContext('2d');
+    if (!pixelCtx) return;
+    pixelCtx.imageSmoothingEnabled = true;
+    pixelCtx.clearRect(0, 0, width, height);
+    pixelCtx.drawImage(this.canvas, 0, 0, width, height);
+    this.ctx.setTransform(1, 0, 0, 1, 0, 0);
+    this.ctx.imageSmoothingEnabled = false;
+    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    this.ctx.drawImage(this.pixelCanvas, 0, 0, this.canvas.width, this.canvas.height);
+    this.ctx.imageSmoothingEnabled = true;
   }
 
   private loadWorld() {
@@ -1352,6 +1385,8 @@ export class Game {
     });
     for (const entity of displayed) this.drawEntity(entity);
     this.drawSelectionHalo();
+    this.applyPixelRaster();
+    ctx.setTransform(this.zoom, 0, 0, this.zoom, 0, 0);
     this.drawLabels(displayed);
 
     const px = this.player.x - camera.x;
