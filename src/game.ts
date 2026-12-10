@@ -189,6 +189,7 @@ export class Game {
       flowerBush: new URL('../assets/pixel/nature/flower_bush.webp', import.meta.url).href,
       inn: new URL('../assets/pixel/buildings/inn.webp', import.meta.url).href,
       stall: new URL('../assets/pixel/buildings/stall.webp', import.meta.url).href,
+      stable: new URL('../assets/pixel/buildings/stable.webp', import.meta.url).href,
     };
     for (const [name, source] of Object.entries(assets)) {
       const image = new Image();
@@ -832,6 +833,14 @@ export class Game {
       if (sprite?.complete && sprite.naturalWidth > 0) {
         ctx.imageSmoothingEnabled = true;
         ctx.drawImage(sprite, x - 42, y - 62, 84, 64);
+        return;
+      }
+    }
+    if (entity.id === 'building_003') {
+      const sprite = this.pixelSprites.stable;
+      if (sprite?.complete && sprite.naturalWidth > 0) {
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(sprite, x - 52, y - 78, 104, 78);
         return;
       }
     }
