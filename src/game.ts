@@ -189,6 +189,10 @@ export class Game {
       flowerBush: new URL('../assets/pixel/nature/flower_bush.webp', import.meta.url).href,
       inn: new URL('../assets/pixel/buildings/inn.webp', import.meta.url).href,
       stall: new URL('../assets/pixel/buildings/stall.webp', import.meta.url).href,
+      stable: new URL('../assets/pixel/buildings/stable.webp', import.meta.url).href,
+      propsAtlas: new URL('../assets/pixel/objects/props_atlas.webp', import.meta.url).href,
+      mapMarkers: new URL('../assets/pixel/ui/map_markers.webp', import.meta.url).href,
+      grassTile: new URL('../assets/pixel/terrain/grass_tile.webp', import.meta.url).href,
     };
     for (const [name, source] of Object.entries(assets)) {
       const image = new Image();
@@ -688,6 +692,22 @@ export class Game {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.restore();
 
+    // Generated WebP grass texture sits above the base gradient and below paths/entities.
+    const grassTile = this.pixelSprites.grassTile;
+    if (grassTile?.complete && grassTile.naturalWidth > 0) {
+      ctx.save();
+      ctx.globalAlpha = 0.58;
+      const tileSize = 128;
+      const startX = Math.floor(camera.x / tileSize) * tileSize;
+      const startY = Math.floor(camera.y / tileSize) * tileSize;
+      for (let y = startY; y < camera.y + canvas.height + tileSize; y += tileSize) {
+        for (let x = startX; x < camera.x + canvas.width + tileSize; x += tileSize) {
+          ctx.drawImage(grassTile, x - camera.x, y - camera.y, tileSize, tileSize);
+        }
+      }
+      ctx.restore();
+    }
+
     // Soft, deterministic ground variation; deliberately restrained at phone scale.
     for (let y = Math.floor((camera.y - 30) / 92) * 92; y < camera.y + canvas.height + 92; y += 92) {
       for (let x = Math.floor((camera.x - 30) / 104) * 104; x < camera.x + canvas.width + 104; x += 104) {
@@ -832,6 +852,14 @@ export class Game {
       if (sprite?.complete && sprite.naturalWidth > 0) {
         ctx.imageSmoothingEnabled = true;
         ctx.drawImage(sprite, x - 42, y - 62, 84, 64);
+        return;
+      }
+    }
+    if (entity.id === 'building_003') {
+      const sprite = this.pixelSprites.stable;
+      if (sprite?.complete && sprite.naturalWidth > 0) {
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(sprite, x - 46, y - 74, 92, 74);
         return;
       }
     }
@@ -1042,6 +1070,23 @@ export class Game {
       }
       ctx.fillStyle = '#715238'; ctx.fillRect(sx - 11, sy - 15, 22, 2);
     } else if (entity.type === 'object') {
+      const propsAtlas = this.pixelSprites.propsAtlas;
+      const propCells: Record<string, [number, number, number]> = {
+        object_005: [0, 0, 76], // The Vale Well
+        object_001: [1, 0, 42], // Wooden Barrel
+        object_002: [2, 0, 48], // Stone Bench
+        object_003: [3, 0, 44], // Iron Lantern
+        object_004: [0, 1, 46], // Inn Woodpile
+        object_011: [1, 1, 42], // Southern Road Notice Board
+        object_010: [2, 1, 36], // Nera's Folded Route Folio
+      };
+      const propCell = propCells[entity.id];
+      if (propCell && propsAtlas?.complete && propsAtlas.naturalWidth > 0) {
+        const [column, row, size] = propCell;
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(propsAtlas, column * 64, row * 64, 64, 64, sx - size / 2, sy - size + 3, size, size);
+        return;
+      }
       ctx.fillStyle = entity.id === 'object_001' ? '#95613b' : '#8b8b80';
       if (entity.id === 'object_001') {
         // Round oak barrel with visible hoops and a recessed lid.
@@ -1284,14 +1329,20 @@ export class Game {
         ctx.fillRect(sx - 6, sy - 15, 12, 8);
       }
     } else if (entity.type === 'event') {
-      ctx.fillStyle = '#e8cf65';
-      ctx.beginPath();
-      ctx.moveTo(sx, sy - 10);
-      ctx.lineTo(sx + 10, sy);
-      ctx.lineTo(sx, sy + 10);
-      ctx.lineTo(sx - 10, sy);
-      ctx.closePath();
-      ctx.fill();
+      const markers = this.pixelSprites.mapMarkers;
+      if (markers?.complete && markers.naturalWidth > 0) {
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(markers, 0, 0, 72, 72, sx - 11, sy - 11, 22, 22);
+      } else {
+        ctx.fillStyle = '#e8cf65';
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - 10);
+        ctx.lineTo(sx + 10, sy);
+        ctx.lineTo(sx, sy + 10);
+        ctx.lineTo(sx - 10, sy);
+        ctx.closePath();
+        ctx.fill();
+      }
     }
 
   }
@@ -1425,21 +1476,29 @@ export class Game {
 
     const px = this.player.x - camera.x;
     const py = this.player.y - camera.y;
-    ctx.fillStyle = 'rgba(20,35,45,0.35)';
-    ctx.beginPath();
-    ctx.ellipse(px, py + 7, 9, 4, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#4aa7d8';
-    ctx.beginPath();
-    ctx.arc(px, py, 9, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#d5f0ff';
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    const markers = this.pixelSprites.mapMarkers;
+    if (markers?.complete && markers.naturalWidth > 0) {
+      // A cyan locator ring and blue pin make the Observer distinct from event markers.
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(markers, 144, 0, 72, 72, px - 15, py - 15, 30, 30);
+      ctx.drawImage(markers, 72, 0, 72, 72, px - 12, py - 34, 24, 34);
+    } else {
+      ctx.fillStyle = 'rgba(20,35,45,0.35)';
+      ctx.beginPath();
+      ctx.ellipse(px, py + 7, 9, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#4aa7d8';
+      ctx.beginPath();
+      ctx.arc(px, py, 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#d5f0ff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
     ctx.fillStyle = '#fff';
     ctx.font = '12px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('Observer', px, py - 15);
+    ctx.fillText('Observer', px, py - 36);
     ctx.textAlign = 'start';
 
     this.infoEl.textContent =
