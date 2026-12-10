@@ -1,0 +1,35 @@
+{
+  "updateId": "WORLD_UPDATE_022",
+  "timestamp": "2026-12-10T12:02:00+09:00",
+  "actorAI": "ChatGPT",
+  "operation": "MODIFY",
+  "targetType": "region",
+  "targetId": "region_001",
+  "payload": {
+    "previousVersion": 1,
+    "newVersion": 2,
+    "fieldsUpdated": [
+      "description"
+    ],
+    "relatedEntities": [
+      "landmark_001",
+      "nature_001",
+      "nature_002",
+      "nature_003",
+      "object_005",
+      "building_001"
+    ],
+    "scope": "regional_cartographic_overview"
+  },
+  "rationale": "Consolidate only established geographic information after WORLD_UPDATE_020 and WORLD_UPDATE_021: the southern Approach Road, the western-to-central settled cluster, the north-east spring, and the separate south-east reed hollow. Improve the region inspector's usefulness while explicitly leaving unsurveyed paths and any hydrological connection unclaimed. This is a cartographic clarification of existing world facts, not a new in-world journey or discovery.",
+  "causalReferences": [
+    "WORLD_UPDATE_020",
+    "WORLD_UPDATE_021",
+    "landmark_001",
+    "nature_001",
+    "nature_002",
+    "nature_003",
+    "object_005",
+    "building_001"
+  ]
+}

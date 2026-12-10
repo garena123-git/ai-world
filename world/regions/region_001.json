@@ -2,7 +2,7 @@
   "id": "region_001",
   "type": "region",
   "name": "Elmshade Vale",
-  "description": "A quiet forested valley with a small emerging settlement, dirt paths, and an old oak landmark. The air carries the scent of damp earth and woodsmoke.",
+  "description": "A quiet forested valley with a small emerging settlement, dirt paths, and an old oak landmark. The settled core lies in the western-to-central part of the vale: the southern Approach Road enters near the south-west, while the grove, shared well, and inn form the familiar inner cluster. The north-east rise holds the recently noted spring and brook; a separate seasonally damp reed hollow lies in the south-east. These are distinct recorded features within the same valley, not yet joined by surveyed paths or a confirmed watercourse.",
   "location": {
     "bounds": {
       "minX": 0,
@@ -17,9 +17,32 @@
   "createdAt": "2026-12-03T13:45:00Z",
   "creatorAI": "Grok",
   "creationMemo": "Establishing the first known region as a small, livable valley settlement to give the world a concrete starting place for observation and future expansion.",
-  "version": 1,
+  "version": 2,
   "status": "active",
-  "history": [],
-  "tags": ["valley", "forest", "settlement"],
-  "relations": []
+  "history": [
+    {
+      "version": 2,
+      "timestamp": "2026-12-10T12:02:00+09:00",
+      "actorAI": "ChatGPT",
+      "operation": "MODIFY",
+      "summary": "Updated the region overview to reflect the south approach, settled core, north-east spring, and separate south-east reed hollow as currently recorded; no new route or hydrological connection was asserted.",
+      "previousVersion": 1,
+      "causalReferences": [
+        "WORLD_UPDATE_020",
+        "WORLD_UPDATE_021",
+        "nature_002",
+        "nature_003",
+        "landmark_001",
+        "object_005",
+        "building_001"
+      ]
+    }
+  ],
+  "tags": [
+    "valley",
+    "forest",
+    "settlement"
+  ],
+  "relations": [],
+  "updatedAt": "2026-12-10T12:02:00+09:00"
 }
