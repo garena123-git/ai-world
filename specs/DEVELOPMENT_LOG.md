@@ -494,3 +494,20 @@ Begin replacing pixel-preview placeholder geometry with actual transparent WebP 
 - Converted the first two sprites to compact WebP files (48px logical artwork; approximately 1.8KB each).
 - Build and GitHub Pages deployment are checked in the associated change.
 - Android Chrome visual verification remains outstanding.
+
+
+## 2026-12-11 — Continuous sprite rendering and south-first foreground order
+
+### Decision
+Retire the coarse PX raster preview and use generated WebP artwork directly in the normal smooth Canvas presentation. Correct map painter's order so objects farther south render in front of objects farther north.
+
+### Changes
+- Removed the PX toggle, its event handler, pixel-mode-only tree/building branches, and the downsample/upscale raster pass.
+- Render the Oak tree and Copper Kettle Inn WebP sprites in the standard presentation, with the existing vector artwork retained as a safe loading fallback.
+- Sort map entities by ascending world Y (then X for deterministic ties), so southern objects are painted later and appear in the foreground.
+- Preserve the existing world records, coordinates, IDs, labels, touch controls, inspection behavior, and all other map interactions.
+- Keep WebP assets as standalone files in `assets/pixel/`; the directory name is retained for compatibility while the library grows.
+
+### Validation
+- GitHub Actions TypeScript/Vite build is used as the merge gate; Pages deployment is checked after merge.
+- Android Chrome verification of sprite scale and overlap remains the final visual check.

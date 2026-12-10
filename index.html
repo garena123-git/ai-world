@@ -52,8 +52,6 @@
         font-size: 21px; font-weight: 600;
       }
       #map-controls #zoom-reset { font-size: 10px; font-weight: 700; }
-      #map-controls #pixel-toggle { font-size: 11px; font-weight: 800; letter-spacing: -0.04em; }
-      #map-controls #pixel-toggle.active { background: #8b7448; border-color: #ead29a; color: #fff5d9; }
       #inspect {
         position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
         z-index: 4; max-height: min(46dvh,500px); padding: 12px; overflow-y: auto;
@@ -135,7 +133,6 @@
       <button id="zoom-in" type="button" aria-label="拡大" title="拡大">＋</button>
       <button id="zoom-out" type="button" aria-label="縮小" title="縮小">−</button>
       <button id="zoom-reset" type="button" aria-label="倍率をリセット" title="倍率をリセット">1:1</button>
-      <button id="pixel-toggle" type="button" aria-label="ピクセル表示を試す" aria-pressed="false" title="ピクセル表示を試す">PX</button>
     </div>
     <button id="journal-toggle" type="button" aria-expanded="false" aria-controls="journal">記録</button>
     <section id="journal" aria-label="世界の記録" hidden>

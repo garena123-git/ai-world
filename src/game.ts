@@ -90,8 +90,6 @@ export class Game {
   private lastTapPosition: { x: number; y: number } | null = null;
   private inertia = { x: 0, y: 0 };
   private zoom = 1;
-  private pixelMode = false;
-  private pixelCanvas: HTMLCanvasElement | null = null;
   private pixelSprites: Record<string, HTMLImageElement> = {};
   private readonly minZoom = 0.75;
   private readonly maxZoom = 3.5;
@@ -108,7 +106,7 @@ export class Game {
     this.infoEl = infoEl;
     this.inspectEl = inspectEl;
     this.onOpenHistory = onOpenHistory;
-    this.loadPixelSprites();
+    this.loadSprites();
     this.resize();
     window.addEventListener('resize', () => this.resize());
     window.addEventListener('keydown', (event) => {
@@ -182,16 +180,7 @@ export class Game {
     this.zoomBy(1 / this.zoom);
   }
 
-  public togglePixelMode(button?: HTMLButtonElement) {
-    this.pixelMode = !this.pixelMode;
-    if (button) {
-      button.setAttribute('aria-pressed', String(this.pixelMode));
-      button.classList.toggle('active', this.pixelMode);
-      button.title = this.pixelMode ? 'ピクセル表示中。通常表示に戻す' : 'ピクセル表示を試す';
-    }
-  }
-
-  private loadPixelSprites() {
+  private loadSprites() {
     const assets: Record<string, string> = {
       treeOak: new URL('../assets/pixel/nature/tree_oak.webp', import.meta.url).href,
       inn: new URL('../assets/pixel/buildings/inn.webp', import.meta.url).href,
@@ -203,27 +192,6 @@ export class Game {
     }
   }
 
-  private applyPixelRaster() {
-    if (!this.pixelMode) return;
-    if (!this.pixelCanvas) this.pixelCanvas = document.createElement('canvas');
-    const scale = 0.36;
-    const width = Math.max(1, Math.round(this.canvas.width * scale));
-    const height = Math.max(1, Math.round(this.canvas.height * scale));
-    if (this.pixelCanvas.width !== width || this.pixelCanvas.height !== height) {
-      this.pixelCanvas.width = width;
-      this.pixelCanvas.height = height;
-    }
-    const pixelCtx = this.pixelCanvas.getContext('2d');
-    if (!pixelCtx) return;
-    pixelCtx.imageSmoothingEnabled = true;
-    pixelCtx.clearRect(0, 0, width, height);
-    pixelCtx.drawImage(this.canvas, 0, 0, width, height);
-    this.ctx.setTransform(1, 0, 0, 1, 0, 0);
-    this.ctx.imageSmoothingEnabled = false;
-    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    this.ctx.drawImage(this.pixelCanvas, 0, 0, this.canvas.width, this.canvas.height);
-    this.ctx.imageSmoothingEnabled = true;
-  }
 
   private loadWorld() {
     const records = Object.values(worldFiles).filter(isRecord);
@@ -782,39 +750,12 @@ export class Game {
     const { ctx, camera } = this;
     const sx = x - camera.x;
     const sy = y - camera.y;
-    if (this.pixelMode) {
-      const sprite = this.pixelSprites.treeOak;
-      if (sprite?.complete && sprite.naturalWidth > 0) {
-        const width = 58 * scale;
-        const height = 58 * scale;
-        ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(sprite, Math.round(sx - width / 2), Math.round(sy - height + 4 * scale), Math.round(width), Math.round(height));
-        ctx.imageSmoothingEnabled = true;
-        return;
-      }
-      // Fallback while the WebP asset is still loading.
-      const block = Math.max(3, Math.round(4 * scale));
-      const rect = (dx: number, dy: number, width: number, height: number, color: string) => {
-        ctx.fillStyle = color;
-        ctx.fillRect(Math.round((sx + dx * scale) / block) * block, Math.round((sy + dy * scale) / block) * block, Math.max(block, Math.round(width * scale / block) * block), Math.max(block, Math.round(height * scale / block) * block));
-      };
-      rect(-4, -1, 8, 17, old ? '#66513a' : '#76583b');
-      const base = old ? '#315c32' : '#2f6538';
-      const mid = old ? '#3f7139' : '#3d7840';
-      const light = old ? '#547c42' : '#56884a';
-      rect(-22, -26, 44, 30, base);
-      rect(-30, -19, 24, 24, mid);
-      rect(7, -30, 25, 24, mid);
-      rect(-17, -35, 23, 15, light);
-      rect(3, -39, 18, 16, light);
-      rect(-8, -13, 17, 12, mid);
-      if (old) {
-        rect(-4, -3, 4, 13, '#b39a67');
-        rect(4, 1, 4, 8, '#8c754d');
-      } else {
-        rect(-24, -5, 8, 5, '#78964e');
-        rect(16, -12, 8, 5, '#78964e');
-      }
+    const sprite = this.pixelSprites.treeOak;
+    if (sprite?.complete && sprite.naturalWidth > 0) {
+      const width = 58 * scale;
+      const height = 58 * scale;
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(sprite, sx - width / 2, sy - height + 4 * scale, width, height);
       return;
     }
     ctx.fillStyle = 'rgba(20,35,18,0.28)';
@@ -863,12 +804,11 @@ export class Game {
     const w = isInn ? 58 : 48;
     const h = isInn ? 42 : 30;
 
-    if (this.pixelMode && isInn) {
+    if (isInn) {
       const sprite = this.pixelSprites.inn;
       if (sprite?.complete && sprite.naturalWidth > 0) {
-        ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(sprite, Math.round(x - 36), Math.round(y - 58), 72, 70);
         ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(sprite, x - 36, y - 58, 72, 70);
         return;
       }
     }
@@ -1431,12 +1371,9 @@ export class Game {
     ctx.setTransform(this.zoom, 0, 0, this.zoom, 0, 0);
     this.drawTerrain();
 
-    // Grove trees and buildings are rendered before people and small objects.
-    const ordered = [...this.entities].sort((a, b) => {
-      const layer = (entity: Entity) => entity.type === 'nature' || entity.type === 'building' ? 0
-        : entity.type === 'npc' ? 2 : 1;
-      return layer(a) - layer(b) || a.y - b.y;
-    });
+    // Painter's order: northern (smaller y) objects first, southern (larger y) objects last.
+    // This lets foreground objects naturally overlap the objects behind them.
+    const ordered = [...this.entities].sort((a, b) => a.y - b.y || a.x - b.x);
     this.drawMarkerLeaders(ordered);
     const displayed = ordered.map((entity) => {
       const position = this.displayPositions.get(entity.id) ?? { x: entity.x, y: entity.y };
@@ -1444,7 +1381,6 @@ export class Game {
     });
     for (const entity of displayed) this.drawEntity(entity);
     this.drawSelectionHalo();
-    this.applyPixelRaster();
     ctx.setTransform(this.zoom, 0, 0, this.zoom, 0, 0);
     this.drawLabels(displayed);
 
