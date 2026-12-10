@@ -1268,10 +1268,10 @@ export class Game {
       return {
         id: item.id,
         rect: {
-          left: position.x - footprint.width / 2 - 5,
-          top: position.y - footprint.height / 2 - 5,
-          right: position.x + footprint.width / 2 + 5,
-          bottom: position.y + footprint.height / 2 + 5,
+          left: position.x - camera.x - footprint.width / 2 - 5,
+          top: position.y - camera.y - footprint.height / 2 - 5,
+          right: position.x - camera.x + footprint.width / 2 + 5,
+          bottom: position.y - camera.y + footprint.height / 2 + 5,
         },
       };
     });
