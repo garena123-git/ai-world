@@ -577,3 +577,23 @@ The user's Android screenshot exposed a magenta/cyan noise block at The Kettle L
 
 ### Follow-up
 A verified replacement WebP will be committed only after its actual binary has been validated end-to-end.
+
+
+## 2026-12-11 — Multi-category WebP asset expansion
+
+### Decision
+Expand the generated-art renderer beyond buildings and nature, while keeping the Observer, event markers, and map terrain visually distinct. This remains an engine/assets update: no new world entities or events are introduced.
+
+### Changes
+- Replaced the previously disabled stable artwork with a newly generated, re-encoded WebP sprite; the procedural stable remains the fallback.
+- Added a compact object atlas for The Vale Well, barrel, stone bench, roadside lantern, inn woodpile, notice board, and route folio. Existing trough, herb bundle, offerings, and herb-drying-line drawings remain active until dedicated verified sprites are ready.
+- Replaced the event-only yellow diamond with a small amber WebP icon while preserving its event identity and position.
+- Replaced the Observer's vector dot with a blue locator-pin image and cyan ring; retained the Observer label and the old dot as a loading fallback.
+- Added a subtle, repeating WebP grass texture over the existing green terrain gradient. Roads, paths, clearings, entity coordinates, and map interaction remain unchanged.
+- Kept all WebP assets as standalone repository files; client code contains no Base64 payloads.
+
+### Validation
+- All four binary assets were generated/processed locally and successfully decoded as WebP before upload; transparent sprites were checked for alpha.
+- The replacement stable is encoded from the verified 144×115 transparent sprite; the props atlas is a 4×2 grid of 64px cells; the marker atlas is three 72px cells; the grass tile is 128×128 with edge blending.
+- GitHub binary blobs are checked against their returned SHA after upload; the production build and GitHub Pages deployment are checked after merge.
+- Android Chrome visual verification remains outstanding.
