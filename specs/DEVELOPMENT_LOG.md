@@ -616,3 +616,22 @@ Replace generic procedural NPC silhouettes with individual character sprites bas
 - Each WebP decoded successfully and was reviewed together at map scale before upload.
 - GitHub Actions production build is required before merge; Pages deployment is checked after merge.
 - Android Chrome visual verification remains outstanding.
+
+
+## 2026-12-11 — Dedicated pixel sprites for remaining props and signposts
+
+### Decision
+Continue the image-first presentation pass by replacing the remaining prominent hand-drawn prop and signpost renderers with dedicated transparent pixel-art sprites. Keep already-atlased props and existing world records intact.
+
+### Changes
+- Added dedicated sprites for the First Herb Bundle, Lean-To Trough, Offerings at the Old Oak, Eira's Herb Drying Lines, and Traveler's Slate.
+- Added separate sprite artwork for the Elmshade Vale welcome sign and the Vale Fork fingerpost.
+- Connected each asset to its existing stable entity ID. The renderer retains its current procedural drawing as a fallback if an image has not loaded.
+- Adjusted presentation-only marker footprints and sprite dimensions for the new silhouettes.
+- No world JSON, entity coordinates, histories, relations, labels, or interaction logic were changed.
+
+### Validation
+- New sprites were derived from one consistent 16-bit pixel-art sheet, split into individual 48×48 transparent WebP images.
+- Assets are committed as standalone WebP files, not embedded in TypeScript.
+- Production build and GitHub Pages deployment will be checked before reporting publication.
+- Android Chrome visual verification remains outstanding.

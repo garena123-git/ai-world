@@ -197,6 +197,13 @@ export class Game {
       npc_002: new URL('../assets/pixel/npcs/torin.webp', import.meta.url).href,
       npc_003: new URL('../assets/pixel/npcs/eira.webp', import.meta.url).href,
       npc_004: new URL('../assets/pixel/npcs/nera.webp', import.meta.url).href,
+      object_006: new URL('../assets/pixel/objects/herb_bundle.webp', import.meta.url).href,
+      object_007: new URL('../assets/pixel/objects/water_trough.webp', import.meta.url).href,
+      object_008: new URL('../assets/pixel/objects/old_oak_offerings.webp', import.meta.url).href,
+      object_009: new URL('../assets/pixel/objects/herb_drying_line.webp', import.meta.url).href,
+      object_012: new URL('../assets/pixel/objects/travelers_slate.webp', import.meta.url).href,
+      sign_001: new URL('../assets/pixel/objects/welcome_sign.webp', import.meta.url).href,
+      sign_002: new URL('../assets/pixel/objects/fingerpost.webp', import.meta.url).href,
     };
     for (const [name, source] of Object.entries(assets)) {
       const image = new Image();
@@ -261,17 +268,17 @@ export class Game {
   private markerFootprint(entity: Entity): { width: number; height: number } {
     if (entity.type === 'building') return entity.id === 'building_001' ? { width: 74, height: 68 } : entity.id === 'building_003' ? { width: 76, height: 48 } : { width: 64, height: 42 };
     if (entity.type === 'landmark') return entity.id === 'landmark_002' ? { width: 84, height: 80 } : { width: 22, height: 40 };
-    if (entity.type === 'sign') return { width: 42, height: 36 };
+    if (entity.type === 'sign') return entity.id === 'sign_002' ? { width: 54, height: 58 } : { width: 40, height: 48 };
     if (entity.type === 'npc') return { width: 40, height: 52 };
     if (entity.type === 'event') return { width: 24, height: 24 };
     if (entity.id === 'object_005') return { width: 50, height: 60 };
     if (entity.id === 'object_010') return { width: 34, height: 28 };
-    if (entity.id === 'object_007') return { width: 58, height: 34 };
-    if (entity.id === 'object_008') return { width: 42, height: 28 };
-    if (entity.id === 'object_009') return { width: 54, height: 36 };
-    if (entity.id === 'object_011' || entity.id === 'object_012') return { width: 38, height: 34 };
+    if (entity.id === 'object_007') return { width: 58, height: 40 };
+    if (entity.id === 'object_008') return { width: 44, height: 38 };
+    if (entity.id === 'object_009') return { width: 58, height: 44 };
+    if (entity.id === 'object_011' || entity.id === 'object_012') return { width: 42, height: 40 };
     if (entity.id === 'object_004') return { width: 42, height: 30 };
-    if (entity.id === 'object_006') return { width: 34, height: 26 };
+    if (entity.id === 'object_006') return { width: 34, height: 30 };
     if (entity.id === 'object_002') return { width: 34, height: 22 };
     if (entity.id === 'object_003') return { width: 30, height: 42 };
     if (entity.id === 'object_001') return { width: 28, height: 28 };
@@ -1068,6 +1075,14 @@ export class Game {
       ctx.fillStyle = '#f1d28a';
       ctx.fillRect(sx - 5, sy - 15, 10, 8);
     } else if (entity.type === 'sign') {
+      const signSprite = this.pixelSprites[entity.id];
+      if (signSprite?.complete && signSprite.naturalWidth > 0) {
+        const size = entity.id === 'sign_002' ? 52 : 40;
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(signSprite, sx - size / 2, sy - size + 5, size, size);
+        ctx.imageSmoothingEnabled = true;
+        return;
+      }
       ctx.fillStyle = 'rgba(22,30,20,0.24)';
       ctx.beginPath(); ctx.ellipse(sx, sy + 15, 15, 5, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#65452f'; ctx.fillRect(sx - 3, sy - 3, 6, 23);
@@ -1081,6 +1096,18 @@ export class Game {
       }
       ctx.fillStyle = '#715238'; ctx.fillRect(sx - 11, sy - 15, 22, 2);
     } else if (entity.type === 'object') {
+      const dedicatedSprite = this.pixelSprites[entity.id];
+      if (dedicatedSprite?.complete && dedicatedSprite.naturalWidth > 0) {
+        const dimensions: Record<string, [number, number]> = {
+          object_006: [34, 30], object_007: [58, 40], object_008: [44, 38],
+          object_009: [58, 44], object_012: [42, 40],
+        };
+        const [width, height] = dimensions[entity.id] ?? [36, 36];
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(dedicatedSprite, sx - width / 2, sy - height + 5, width, height);
+        ctx.imageSmoothingEnabled = true;
+        return;
+      }
       const propsAtlas = this.pixelSprites.propsAtlas;
       const propCells: Record<string, [number, number, number]> = {
         object_005: [0, 0, 76], // The Vale Well
