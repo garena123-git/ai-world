@@ -231,13 +231,17 @@ export class Game {
 
   // Marker positions are presentation-only. Canonical world coordinates remain untouched.
   private markerFootprint(entity: Entity): { width: number; height: number } {
-    if (entity.type === 'building') return entity.id === 'building_001' ? { width: 74, height: 68 } : { width: 64, height: 42 };
+    if (entity.type === 'building') return entity.id === 'building_001' ? { width: 74, height: 68 } : entity.id === 'building_003' ? { width: 76, height: 48 } : { width: 64, height: 42 };
     if (entity.type === 'landmark') return entity.id === 'landmark_002' ? { width: 84, height: 80 } : { width: 22, height: 40 };
     if (entity.type === 'sign') return { width: 42, height: 36 };
     if (entity.type === 'npc') return { width: 26, height: 32 };
     if (entity.type === 'event') return { width: 24, height: 24 };
     if (entity.id === 'object_005') return { width: 50, height: 60 };
     if (entity.id === 'object_010') return { width: 34, height: 28 };
+    if (entity.id === 'object_007') return { width: 58, height: 34 };
+    if (entity.id === 'object_008') return { width: 42, height: 28 };
+    if (entity.id === 'object_009') return { width: 54, height: 36 };
+    if (entity.id === 'object_011' || entity.id === 'object_012') return { width: 38, height: 34 };
     if (entity.id === 'object_004') return { width: 42, height: 30 };
     if (entity.id === 'object_006') return { width: 34, height: 26 };
     if (entity.id === 'object_002') return { width: 34, height: 22 };
@@ -652,8 +656,30 @@ export class Game {
 
   private drawTerrain() {
     const { ctx, canvas, camera } = this;
-    ctx.fillStyle = '#496b3b';
-    ctx.fillRect(camera.x - canvas.width, camera.y - canvas.height, canvas.width * 3, canvas.height * 3);
+    // The canvas is cleared in screen space. Paint the entire viewport before
+    // drawing world-space terrain so camera movement can never expose transparency.
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const ground = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    ground.addColorStop(0, '#526f43');
+    ground.addColorStop(0.52, '#607d4c');
+    ground.addColorStop(1, '#496b3b');
+    ctx.fillStyle = ground;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
+
+    // Soft, deterministic ground variation; deliberately restrained at phone scale.
+    for (let y = Math.floor((camera.y - 30) / 92) * 92; y < camera.y + canvas.height + 92; y += 92) {
+      for (let x = Math.floor((camera.x - 30) / 104) * 104; x < camera.x + canvas.width + 104; x += 104) {
+        const seed = Math.abs(Math.floor(x * 17 + y * 31)) % 17;
+        const px = x - camera.x + seed * 2;
+        const py = y - camera.y + (seed % 7) * 3;
+        ctx.fillStyle = seed % 2 ? 'rgba(190,207,137,0.055)' : 'rgba(24,48,27,0.055)';
+        ctx.beginPath();
+        ctx.ellipse(px, py, 17 + seed % 9, 9 + seed % 5, seed * 0.12, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
 
     // A restrained, deterministic grass texture: stable between frames and devices.
     for (let y = Math.floor((camera.y - 40) / 34) * 34; y < camera.y + canvas.height + 40; y += 34) {
@@ -790,6 +816,18 @@ export class Game {
       ctx.beginPath();
       ctx.arc(x, y - h / 2 - 5, 5, 0, Math.PI * 2);
       ctx.fill();
+    } else if (entity.id === 'building_003') {
+      // Open-fronted lean-to stable attached to the inn: plank roof, two bays and hitching rail.
+      ctx.fillStyle = '#6b5037'; ctx.fillRect(x - 27, y - 3, 54, 22);
+      ctx.fillStyle = '#a17a4e'; ctx.fillRect(x - 29, y - 17, 58, 8);
+      ctx.fillStyle = '#60442f';
+      ctx.beginPath(); ctx.moveTo(x - 32, y - 9); ctx.lineTo(x + 32, y - 9); ctx.lineTo(x + 25, y - 19); ctx.lineTo(x - 25, y - 19); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#d2b17a'; ctx.fillRect(x - 25, y - 8, 50, 2);
+      ctx.fillStyle = '#47382b'; ctx.fillRect(x - 24, y - 8, 4, 26); ctx.fillRect(x + 20, y - 8, 4, 26);
+      ctx.fillStyle = '#c2a16e'; ctx.fillRect(x - 16, y + 4, 12, 12); ctx.fillRect(x + 5, y + 4, 12, 12);
+      ctx.fillStyle = '#b5a17b'; ctx.fillRect(x - 18, y + 16, 36, 3);
+      ctx.strokeStyle = '#9c7a50'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x - 31, y + 7); ctx.lineTo(x + 31, y + 7); ctx.stroke();
+      ctx.fillStyle = '#d8c18f'; ctx.fillRect(x - 26, y - 14, 8, 2); ctx.fillRect(x + 18, y - 14, 8, 2);
     } else {
       // Merchant's stall: counter, canvas canopy and support posts.
       ctx.fillStyle = '#795236';
@@ -878,8 +916,39 @@ export class Game {
       this.drawBuilding(entity);
     } else if (entity.type === 'npc') {
       this.drawNpc(entity);
-    } else if (entity.type === 'nature') {
+    } else if (entity.type === 'nature' && entity.id === 'nature_001') {
       this.drawGrove();
+    } else if (entity.type === 'nature' && entity.id === 'nature_002') {
+      // Springhead: mossy stones, a clear pool and a narrow brook. This is
+      // intentionally separate from the communal well; no connection is implied.
+      ctx.fillStyle = 'rgba(28,45,27,0.22)';
+      ctx.beginPath(); ctx.ellipse(sx, sy + 18, 58, 24, -0.22, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#8eaa79'; ctx.lineWidth = 9; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(sx + 7, sy + 5); ctx.bezierCurveTo(sx + 20, sy + 20, sx + 28, sy + 30, sx + 40, sy + 55); ctx.stroke();
+      ctx.strokeStyle = '#8bc2bd'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(sx + 7, sy + 5); ctx.bezierCurveTo(sx + 20, sy + 20, sx + 28, sy + 30, sx + 40, sy + 55); ctx.stroke();
+      ctx.fillStyle = '#477d78'; ctx.beginPath(); ctx.ellipse(sx, sy, 19, 12, -0.25, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#a9d6c5'; ctx.beginPath(); ctx.ellipse(sx - 4, sy - 3, 8, 3, -0.3, 0, Math.PI * 2); ctx.fill();
+      for (const [dx, dy, r] of [[-22,2,8],[18,-8,10],[-14,19,6],[25,15,7]] as number[][]) {
+        ctx.fillStyle = '#7d8b68'; ctx.beginPath(); ctx.arc(sx + dx, sy + dy, r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#b0b58b'; ctx.beginPath(); ctx.arc(sx + dx - 2, sy + dy - 3, r * 0.42, 0, Math.PI * 2); ctx.fill();
+      }
+      for (let i = 0; i < 5; i++) {
+        ctx.strokeStyle = '#78985b'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(sx - 28 + i * 5, sy + 17); ctx.lineTo(sx - 34 + i * 5, sy + 4 - (i % 2) * 5); ctx.stroke();
+      }
+    } else if (entity.type === 'nature' && entity.id === 'nature_003') {
+      // Reed Hollow: damp ground, shallow standing water and distinct reed clumps.
+      ctx.fillStyle = 'rgba(36,58,38,0.28)'; ctx.beginPath(); ctx.ellipse(sx, sy + 9, 66, 38, -0.18, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#587a58'; ctx.beginPath(); ctx.ellipse(sx - 4, sy + 4, 48, 24, -0.18, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#719a8c'; ctx.beginPath(); ctx.ellipse(sx + 8, sy + 8, 27, 10, -0.18, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(190,216,184,0.7)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(sx - 4, sy + 7); ctx.quadraticCurveTo(sx + 8, sy + 3, sx + 18, sy + 8); ctx.stroke();
+      for (const [dx, dy] of [[-42,-8],[-26,17],[-9,-17],[27,-12],[43,10],[15,24],[-48,13]] as number[][]) {
+        ctx.strokeStyle = '#526f3e'; ctx.lineWidth = 3; ctx.beginPath();
+        ctx.moveTo(sx + dx, sy + dy + 12); ctx.quadraticCurveTo(sx + dx - 5, sy + dy - 2, sx + dx + 1, sy + dy - 17); ctx.stroke();
+        ctx.fillStyle = '#8c7542'; ctx.beginPath(); ctx.ellipse(sx + dx + 1, sy + dy - 18, 2.5, 7, 0.08, 0, Math.PI * 2); ctx.fill();
+      }
     } else if (entity.type === 'landmark' && entity.id === 'landmark_002') {
       this.drawTree(entity.x, entity.y, 1.35, true);
     } else if (entity.type === 'landmark') {
@@ -889,12 +958,18 @@ export class Game {
       ctx.fillStyle = '#f1d28a';
       ctx.fillRect(sx - 5, sy - 15, 10, 8);
     } else if (entity.type === 'sign') {
-      ctx.fillStyle = '#6b4a2f';
-      ctx.fillRect(sx - 3, sy - 2, 6, 18);
-      ctx.fillStyle = '#c5a46a';
-      ctx.fillRect(sx - 17, sy - 17, 34, 15);
-      ctx.strokeStyle = '#765332';
-      ctx.strokeRect(sx - 17, sy - 17, 34, 15);
+      ctx.fillStyle = 'rgba(22,30,20,0.24)';
+      ctx.beginPath(); ctx.ellipse(sx, sy + 15, 15, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#65452f'; ctx.fillRect(sx - 3, sy - 3, 6, 23);
+      ctx.fillStyle = '#9b754b'; ctx.fillRect(sx - 19, sy - 20, 38, 17);
+      ctx.fillStyle = '#d4b77d'; ctx.fillRect(sx - 16, sy - 18, 32, 12);
+      ctx.strokeStyle = '#5c402d'; ctx.lineWidth = 2; ctx.strokeRect(sx - 19, sy - 20, 38, 17);
+      if (entity.id === 'sign_002') {
+        ctx.fillStyle = '#8d6843';
+        ctx.beginPath(); ctx.moveTo(sx - 18, sy - 13); ctx.lineTo(sx - 31, sy - 13); ctx.lineTo(sx - 25, sy - 18); ctx.lineTo(sx - 25, sy - 8); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(sx + 18, sy - 13); ctx.lineTo(sx + 31, sy - 13); ctx.lineTo(sx + 25, sy - 18); ctx.lineTo(sx + 25, sy - 8); ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle = '#715238'; ctx.fillRect(sx - 11, sy - 15, 22, 2);
     } else if (entity.type === 'object') {
       ctx.fillStyle = entity.id === 'object_001' ? '#95613b' : '#8b8b80';
       if (entity.id === 'object_001') {
@@ -1015,6 +1090,45 @@ export class Game {
         }
         ctx.fillStyle = '#c9a46d';
         ctx.fillRect(sx - 4, sy + 1, 9, 3);
+      } else if (entity.id === 'object_007') {
+        // Long water trough on stone feet, with a visible water surface and rope loop.
+        ctx.fillStyle = 'rgba(25,32,22,0.25)'; ctx.beginPath(); ctx.ellipse(sx, sy + 10, 28, 8, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#59422e'; ctx.fillRect(sx - 25, sy - 5, 50, 16);
+        ctx.fillStyle = '#a8794d'; ctx.fillRect(sx - 23, sy - 7, 46, 11);
+        ctx.fillStyle = '#6e9b98'; ctx.fillRect(sx - 19, sy - 5, 38, 6);
+        ctx.strokeStyle = '#d0ad78'; ctx.lineWidth = 2; ctx.strokeRect(sx - 23, sy - 7, 46, 11);
+        ctx.fillStyle = '#77796d'; ctx.fillRect(sx - 19, sy + 10, 6, 7); ctx.fillRect(sx + 13, sy + 10, 6, 7);
+        ctx.strokeStyle = '#c9b27f'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sx + 24, sy - 7, 5, 0, Math.PI); ctx.stroke();
+      } else if (entity.id === 'object_008') {
+        // Small, quiet offerings gathered at the Old Oak roots.
+        ctx.fillStyle = 'rgba(25,32,22,0.25)'; ctx.beginPath(); ctx.ellipse(sx, sy + 9, 23, 8, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#8e927f'; ctx.fillRect(sx - 12, sy + 1, 13, 6); ctx.fillStyle = '#b4b5a0'; ctx.fillRect(sx - 10, sy - 3, 9, 5);
+        ctx.fillStyle = '#777e70'; ctx.fillRect(sx - 8, sy - 7, 7, 4);
+        ctx.strokeStyle = '#a84f48'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(sx + 4, sy - 8); ctx.quadraticCurveTo(sx + 13, sy - 2, sx + 8, sy + 6); ctx.stroke();
+        ctx.fillStyle = '#9b7550'; ctx.beginPath(); ctx.ellipse(sx + 15, sy + 5, 5, 3, 0.3, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#78904e'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(sx + 2, sy + 5); ctx.lineTo(sx + 7, sy - 5); ctx.stroke();
+      } else if (entity.id === 'object_009') {
+        // Two herb-drying cords between branches with several hanging bundles.
+        ctx.strokeStyle = '#73573a'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(sx - 24, sy - 13); ctx.quadraticCurveTo(sx, sy - 8, sx + 24, sy - 14); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(sx - 21, sy + 2); ctx.quadraticCurveTo(sx, sy + 7, sx + 22, sy + 1); ctx.stroke();
+        for (const [dx, dy] of [[-13,-9],[1,-8],[14,-11],[-8,6],[8,5]] as number[][]) {
+          ctx.strokeStyle = '#a5a06b'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(sx + dx, sy + dy); ctx.lineTo(sx + dx, sy + dy + 5); ctx.stroke();
+          ctx.fillStyle = '#718c4d'; ctx.beginPath(); ctx.ellipse(sx + dx - 2, sy + dy + 8, 4, 6, -0.35, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#a6b66c'; ctx.beginPath(); ctx.ellipse(sx + dx + 2, sy + dy + 8, 3, 5, 0.35, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (entity.id === 'object_011' || entity.id === 'object_012') {
+        // Road notice board / travel slate: legible as a posted information surface.
+        const isSlate = entity.id === 'object_012';
+        ctx.fillStyle = 'rgba(25,32,22,0.25)'; ctx.beginPath(); ctx.ellipse(sx, sy + 12, 18, 6, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = isSlate ? '#444d4c' : '#61452f';
+        ctx.fillRect(sx - 15, sy - 12, 30, 23);
+        ctx.fillStyle = isSlate ? '#aeb5a8' : '#b98d5d';
+        ctx.fillRect(sx - 12, sy - 9, 24, 17);
+        ctx.strokeStyle = isSlate ? '#d3d6c8' : '#e0bd82'; ctx.lineWidth = 1; ctx.strokeRect(sx - 12, sy - 9, 24, 17);
+        ctx.strokeStyle = isSlate ? '#657a70' : '#765c42'; ctx.lineWidth = 1;
+        for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(sx - 8, sy - 5 + i * 5); ctx.lineTo(sx + 8 - (i % 2) * 3, sy - 5 + i * 5); ctx.stroke(); }
+        if (!isSlate) { ctx.fillStyle = '#795637'; ctx.fillRect(sx - 12, sy + 11, 3, 9); ctx.fillRect(sx + 9, sy + 11, 3, 9); }
       } else if (entity.id === 'object_010') {
         // Nera's folded route folio: leather cover, pale map sheet, and a dotted unverified fork.
         ctx.fillStyle = 'rgba(26,28,18,0.25)';
