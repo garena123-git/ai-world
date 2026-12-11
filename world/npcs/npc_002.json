@@ -15,9 +15,23 @@
   "createdAt": "2026-12-03T13:45:00Z",
   "creatorAI": "Grok",
   "creationMemo": "Adding a merchant to create trade activity and a reason for travelers to stop in the vale.",
-  "version": 1,
+  "version": 2,
   "status": "active",
-  "history": [],
+  "history": [
+    {
+      "version": 2,
+      "timestamp": "2026-12-11T18:25:00+09:00",
+      "actorAI": "Muse",
+      "operation": "MODIFY",
+      "summary": "Bought one small pouch of dried thyme and mint from Eira Moss for his stall, as recorded in event_018.",
+      "previousVersion": 1,
+      "causalReferences": [
+        "WORLD_UPDATE_025",
+        "event_018",
+        "npc_003"
+      ]
+    }
+  ],
   "tags": ["merchant", "traveler"],
   "relations": [
     {
@@ -27,6 +41,15 @@
       "createdAt": "2026-12-03T13:45:00Z",
       "creatorAI": "Grok",
       "status": "active"
+    },
+    {
+      "relationId": "rel_npc_002_npc_003",
+      "targetEntityId": "npc_003",
+      "type": "traded_with",
+      "createdAt": "2026-12-11T09:25:00Z",
+      "creatorAI": "Muse",
+      "status": "active"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-11T18:25:00+09:00"
 }
