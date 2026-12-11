@@ -90,6 +90,7 @@ export class Game {
   private lastTapPosition: { x: number; y: number } | null = null;
   private inertia = { x: 0, y: 0 };
   private zoom = 1;
+  private elapsedMs = 0;
   private pixelSprites: Record<string, HTMLImageElement> = {};
   private readonly minZoom = 0.75;
   private readonly maxZoom = 3.5;
@@ -304,7 +305,7 @@ export class Game {
       this.markerPriority(a) - this.markerPriority(b) || a.id.localeCompare(b.id),
     );
     const directions = Array.from({ length: 16 }, (_, index) => index * Math.PI / 8);
-    const rings = [18, 28, 38, 48, 58, 68, 78, 90, 104, 120];
+    const rings = [24, 36, 48, 60, 72, 84, 98, 114, 132, 150];
 
     for (const entity of ordered) {
       const footprint = this.markerFootprint(entity);
@@ -341,10 +342,10 @@ export class Game {
         if (!insideBounds) continue;
 
         const collides = occupied.some((other) =>
-          rect.left < other.right + 7 &&
-          rect.right + 7 > other.left &&
-          rect.top < other.bottom + 7 &&
-          rect.bottom + 7 > other.top,
+          rect.left < other.right + 10 &&
+          rect.right + 10 > other.left &&
+          rect.top < other.bottom + 10 &&
+          rect.bottom + 10 > other.top,
         );
         if (!collides) {
           chosen = candidate;
@@ -656,6 +657,7 @@ export class Game {
   }
 
   private update(deltaMs = 16.67) {
+    this.elapsedMs += deltaMs;
     const inertiaScale = deltaMs / 16.67;
     if (Math.abs(this.inertia.x) > 0.01 || Math.abs(this.inertia.y) > 0.01) {
       this.camera.x += this.inertia.x * inertiaScale;
@@ -704,41 +706,36 @@ export class Game {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.restore();
 
-    // Generated WebP grass texture sits above the base gradient and below paths/entities.
-    const grassTile = this.pixelSprites.grassTile;
-    if (grassTile?.complete && grassTile.naturalWidth > 0) {
-      ctx.save();
-      ctx.globalAlpha = 0.58;
-      const tileSize = 128;
-      const startX = Math.floor(camera.x / tileSize) * tileSize;
-      const startY = Math.floor(camera.y / tileSize) * tileSize;
-      for (let y = startY; y < camera.y + canvas.height + tileSize; y += tileSize) {
-        for (let x = startX; x < camera.x + canvas.width + tileSize; x += tileSize) {
-          ctx.drawImage(grassTile, x - camera.x, y - camera.y, tileSize, tileSize);
+    // Soft, irregular ground detail replaces the conspicuous repeating tile grid.
+    // World-anchored cells keep the scenery stable while the camera moves.
+    const cellW = 86, cellH = 74;
+    const startX = Math.floor((camera.x - 30) / cellW) * cellW;
+    const startY = Math.floor((camera.y - 30) / cellH) * cellH;
+    for (let wy = startY; wy < camera.y + canvas.height + cellH; wy += cellH) {
+      for (let wx = startX; wx < camera.x + canvas.width + cellW; wx += cellW) {
+        const seed = Math.abs(Math.imul(Math.floor(wx / cellW) + 37, 73856093) ^ Math.imul(Math.floor(wy / cellH) + 19, 19349663));
+        if (seed % 5 === 0) continue;
+        const px = wx - camera.x + (seed % 49) - 24;
+        const py = wy - camera.y + ((seed >>> 5) % 37) - 18;
+        if (seed % 4 === 0) {
+          // Tiny flat stone, deliberately sparse and low contrast.
+          ctx.fillStyle = 'rgba(70,82,58,0.34)';
+          ctx.fillRect(px, py, 5 + seed % 4, 3);
+          ctx.fillStyle = 'rgba(181,177,137,0.30)';
+          ctx.fillRect(px + 1, py, 3, 1);
+        } else {
+          // Three short pixel-like blades, not a repeated square stamp.
+          ctx.strokeStyle = seed % 2 ? 'rgba(177,198,119,0.46)' : 'rgba(39,82,43,0.42)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(px, py + 4);
+          ctx.lineTo(px - 2, py);
+          ctx.moveTo(px + 2, py + 4);
+          ctx.lineTo(px + 3, py - 2);
+          ctx.moveTo(px + 4, py + 4);
+          ctx.lineTo(px + 7, py + 1);
+          ctx.stroke();
         }
-      }
-      ctx.restore();
-    }
-
-    // Soft, deterministic ground variation; deliberately restrained at phone scale.
-    for (let y = Math.floor((camera.y - 30) / 92) * 92; y < camera.y + canvas.height + 92; y += 92) {
-      for (let x = Math.floor((camera.x - 30) / 104) * 104; x < camera.x + canvas.width + 104; x += 104) {
-        const seed = Math.abs(Math.floor(x * 17 + y * 31)) % 17;
-        const px = x - camera.x + seed * 2;
-        const py = y - camera.y + (seed % 7) * 3;
-        ctx.fillStyle = seed % 2 ? 'rgba(190,207,137,0.055)' : 'rgba(24,48,27,0.055)';
-        ctx.beginPath();
-        ctx.ellipse(px, py, 17 + seed % 9, 9 + seed % 5, seed * 0.12, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    // A restrained, deterministic grass texture: stable between frames and devices.
-    for (let y = Math.floor((camera.y - 40) / 34) * 34; y < camera.y + canvas.height + 40; y += 34) {
-      for (let x = Math.floor((camera.x - 40) / 38) * 38; x < camera.x + canvas.width + 40; x += 38) {
-        const seed = Math.abs(Math.floor(x * 17 + y * 31)) % 11;
-        ctx.fillStyle = seed % 3 === 0 ? 'rgba(190,210,130,0.10)' : 'rgba(24,55,28,0.09)';
-        ctx.fillRect(x - camera.x + (seed * 3), y - camera.y + (seed % 5), 2 + (seed % 2), 2);
       }
     }
 
@@ -1006,9 +1003,9 @@ export class Game {
     // Unified ground-contact convention. Flat terrain features and event markers cast none.
     if (entity.type === 'nature' || entity.type === 'event' || entity.type === 'landmark') return;
     let rx = 12, ry = 3, offsetY = 5, alpha = 0.20;
-    if (entity.type === 'building') { rx = entity.id === 'building_001' ? 38 : 27; ry = 8; offsetY = 10; alpha = 0.17; }
+    if (entity.type === 'building') { rx = entity.id === 'building_001' ? 42 : 27; ry = 8; offsetY = entity.id === 'building_001' ? 11 : 1; alpha = 0.17; }
     else if (entity.type === 'npc') { rx = 9; ry = 3; offsetY = 5; alpha = 0.24; }
-    else if (entity.type === 'sign') { rx = 12; ry = 4; offsetY = 5; alpha = 0.19; }
+    else if (entity.type === 'sign') { rx = 12; ry = 4; offsetY = 0; alpha = 0.19; }
     else if (entity.type === 'object') {
       const sizes: Record<string, [number, number]> = {
         object_001: [13, 4], object_002: [13, 4], object_003: [9, 3],
@@ -1017,6 +1014,7 @@ export class Game {
         object_010: [10, 3], object_011: [13, 4], object_012: [14, 4],
       };
       [rx, ry] = sizes[entity.id] ?? [12, 4];
+      offsetY = entity.id === 'object_005' ? 1 : 0;
     }
     ctx.fillStyle = `rgba(22, 27, 18, ${alpha})`;
     ctx.beginPath();
@@ -1112,7 +1110,7 @@ export class Game {
       ctx.fillStyle = '#715238'; ctx.fillRect(sx - 11, sy - 15, 22, 2);
     } else if (entity.type === 'object') {
       const dedicatedSprite = this.pixelSprites[entity.id];
-      if (dedicatedSprite?.complete && dedicatedSprite.naturalWidth > 0) {
+      if (entity.id !== 'object_006' && dedicatedSprite?.complete && dedicatedSprite.naturalWidth > 0) {
         const dimensions: Record<string, [number, number]> = {
           object_006: [48, 46], object_007: [58, 40], object_008: [44, 38],
           object_009: [58, 44], object_012: [42, 40],
@@ -1508,6 +1506,39 @@ export class Game {
     }
   }
 
+  private drawAtmosphere() {
+    const { ctx, canvas } = this;
+    const t = this.elapsedMs / 1000;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    // Warm daylight glow from the upper-left; subtle enough to preserve sprite contrast.
+    const glow = ctx.createRadialGradient(canvas.width * 0.12, canvas.height * 0.08, 4, canvas.width * 0.12, canvas.height * 0.08, Math.min(canvas.width, canvas.height) * 0.72);
+    glow.addColorStop(0, 'rgba(255,232,166,0.105)');
+    glow.addColorStop(0.42, 'rgba(255,220,145,0.035)');
+    glow.addColorStop(1, 'rgba(255,220,145,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Eight lightweight, looping leaf/grass motes. Positions are deterministic,
+    // so there is no per-frame randomness or particle allocation.
+    for (let i = 0; i < 8; i++) {
+      const phase = i * 1.73;
+      const x = ((i * 97 + t * (7 + (i % 3) * 2)) % (canvas.width + 60)) - 30;
+      const y = ((i * 131 + Math.sin(t * 0.55 + phase) * 22 + t * (2 + (i % 2))) % (canvas.height + 60)) - 30;
+      const sway = Math.sin(t * 1.1 + phase) * 4;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(Math.sin(t * 0.8 + phase) * 0.55);
+      ctx.globalAlpha = 0.26 + (Math.sin(t * 1.4 + phase) + 1) * 0.10;
+      ctx.fillStyle = i % 3 === 0 ? '#d8d78e' : '#a9c879';
+      ctx.beginPath();
+      ctx.ellipse(sway, 0, 3.2, 1.3, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
   private draw() {
     const { ctx } = this;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1531,6 +1562,7 @@ export class Game {
       return { ...entity, x: position.x, y: position.y } as Entity;
     });
     for (const entity of displayed) this.drawEntity(entity);
+    this.drawAtmosphere();
     this.drawSelectionHalo();
     ctx.setTransform(this.zoom, 0, 0, this.zoom, 0, 0);
     this.drawLabels(displayed);
