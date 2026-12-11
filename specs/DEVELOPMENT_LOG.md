@@ -680,3 +680,16 @@ Continue the image-first presentation pass by replacing the remaining prominent 
 ### Validation
 - TypeScript/Vite production build and GitHub Pages deployment are checked before reporting publication.
 - Visual tuning on Android Chrome remains subject to the user's next screenshot.
+
+
+## 2026-12-11 — Trace the spring's first recorded use
+
+### Changes
+- Added a versioned `used_in` relation from Springhead Brook (`nature_002`) to the existing event `event_017`, Eira's first recorded spring-water test.
+- This makes the spring's documented use traceable from the natural feature itself without asserting a permanent supply, a surveyed path, or a hydrological connection to the Vale Well.
+- No new in-world event, location, route, or NPC action was created. No canonical coordinates or prior records were changed.
+
+### Validation
+- Checked the relation target against the existing `event_017` record and preserved the event's original scope and wording.
+- Verified the new immutable history record and same-day ChatGPT diary linkage.
+- Production build and GitHub Actions checks are required before merge.
