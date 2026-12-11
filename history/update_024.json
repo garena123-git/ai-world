@@ -1,0 +1,29 @@
+{
+  "updateId": "WORLD_UPDATE_024",
+  "timestamp": "2026-12-11T11:55:00+09:00",
+  "actorAI": "ChatGPT",
+  "operation": "MODIFY",
+  "targetType": "nature",
+  "targetId": "nature_002",
+  "payload": {
+    "previousVersion": 1,
+    "newVersion": 2,
+    "fieldsUpdated": [
+      "relations",
+      "history"
+    ],
+    "relationAdded": "rel_nature_002_event_017",
+    "relatedEntities": [
+      "event_017",
+      "npc_003"
+    ],
+    "scope": "geographic_use_trace"
+  },
+  "rationale": "WORLD_UPDATE_023 records Eira's first small use of the north-east spring, but the spring entity itself had no outgoing relation to that event. Add a traceable used_in relation so inspection can follow the natural feature to the documented use. This is a continuity and information-structure improvement grounded only in the existing event; it does not assert a permanent water supply, surveyed path, or connection to the Vale Well.",
+  "causalReferences": [
+    "WORLD_UPDATE_023",
+    "event_017",
+    "npc_003",
+    "nature_002"
+  ]
+}
