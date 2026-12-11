@@ -665,3 +665,18 @@ Continue the image-first presentation pass by replacing the remaining prominent 
 ### Validation
 - Production build and Pages deployment checked before reporting publication.
 - Android Chrome visual review uses the user's supplied screenshot; request another screenshot after deployment for final depth/shadow tuning.
+
+
+## 2026-12-11 — Natural field pass: spacing, ground detail, and ambient light
+
+### Changes
+- Reduced the rigid tiled-grass treatment and replaced its visible square repetition with sparse, irregular, world-anchored grass tufts and small stones.
+- Expanded presentation-only marker separation rings and collision clearance so enlarged sprites have more breathing room without changing canonical coordinates.
+- Corrected common shadow baselines: props and signs sit at their actual sprite feet; the inn uses its deeper foundation line; NPCs retain their verified foot anchor.
+- Restored the First Herb Bundle's established procedural pixel drawing as its active renderer. The dedicated asset remains in the repository but no longer hides the known-good silhouette.
+- Added a restrained upper-left daylight glow and eight low-contrast, slowly drifting leaf/grass motes. Effects are deterministic, lightweight, and do not affect world interaction or labels.
+- No world JSON, entity coordinates, identities, histories, or interaction rules changed.
+
+### Validation
+- TypeScript/Vite production build and GitHub Pages deployment are checked before reporting publication.
+- Visual tuning on Android Chrome remains subject to the user's next screenshot.
