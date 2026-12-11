@@ -267,7 +267,7 @@ export class Game {
 
   // Marker positions are presentation-only. Canonical world coordinates remain untouched.
   private markerFootprint(entity: Entity): { width: number; height: number } {
-    if (entity.type === 'building') return entity.id === 'building_001' ? { width: 112, height: 98 } : entity.id === 'building_003' ? { width: 76, height: 48 } : { width: 64, height: 42 };
+    if (entity.type === 'building') return entity.id === 'building_001' ? { width: 164, height: 140 } : entity.id === 'building_003' ? { width: 76, height: 48 } : { width: 64, height: 42 };
     if (entity.type === 'landmark') return entity.id === 'landmark_002' ? { width: 84, height: 80 } : { width: 22, height: 40 };
     if (entity.type === 'sign') return entity.id === 'sign_002' ? { width: 54, height: 58 } : { width: 40, height: 48 };
     if (entity.type === 'npc') return { width: 40, height: 52 };
@@ -854,9 +854,8 @@ export class Game {
     if (isInn) {
       const sprite = this.pixelSprites.inn;
       if (sprite?.complete && sprite.naturalWidth > 0) {
-        ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(sprite, x - 62, y - 94, 124, 108);
+        ctx.drawImage(sprite, x - 82, y - 132, 164, 144);
         ctx.imageSmoothingEnabled = true;
         return;
       }
@@ -877,11 +876,6 @@ export class Game {
         return;
       }
     }
-
-    ctx.fillStyle = 'rgba(20,25,16,0.28)';
-    ctx.beginPath();
-    ctx.ellipse(x + 3, y + 15, w * 0.72, h * 0.45, 0, 0, Math.PI * 2);
-    ctx.fill();
 
     if (isInn) {
       // Stone foundation and timber walls.
@@ -963,10 +957,6 @@ export class Game {
     const colors = palette[entity.id] ?? { coat: '#65718b', hair: '#59483a', skin: '#d6ad88' };
     const sprite = this.pixelSprites[entity.id];
 
-    ctx.fillStyle = 'rgba(18,25,15,0.3)';
-    ctx.beginPath();
-    ctx.ellipse(x, y + 10, 12, 5, 0, 0, Math.PI * 2);
-    ctx.fill();
     if (sprite?.complete && sprite.naturalWidth > 0) {
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(sprite, x - 20, y - 44, 40, 50);
@@ -1011,10 +1001,34 @@ export class Game {
     }
   }
 
+  private drawEntityShadow(entity: Entity, x: number, y: number) {
+    const { ctx } = this;
+    // Unified ground-contact convention. Flat terrain features and event markers cast none.
+    if (entity.type === 'nature' || entity.type === 'event' || entity.type === 'landmark') return;
+    let rx = 12, ry = 3, offsetY = 5, alpha = 0.20;
+    if (entity.type === 'building') { rx = entity.id === 'building_001' ? 38 : 27; ry = 8; offsetY = 10; alpha = 0.17; }
+    else if (entity.type === 'npc') { rx = 9; ry = 3; offsetY = 5; alpha = 0.24; }
+    else if (entity.type === 'sign') { rx = 12; ry = 4; offsetY = 5; alpha = 0.19; }
+    else if (entity.type === 'object') {
+      const sizes: Record<string, [number, number]> = {
+        object_001: [13, 4], object_002: [13, 4], object_003: [9, 3],
+        object_004: [15, 4], object_005: [24, 7], object_006: [15, 4],
+        object_007: [27, 6], object_008: [18, 5], object_009: [20, 5],
+        object_010: [10, 3], object_011: [13, 4], object_012: [14, 4],
+      };
+      [rx, ry] = sizes[entity.id] ?? [12, 4];
+    }
+    ctx.fillStyle = `rgba(22, 27, 18, ${alpha})`;
+    ctx.beginPath();
+    ctx.ellipse(x, y + offsetY, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
   private drawEntity(entity: Entity) {
     const { ctx, camera } = this;
     const sx = entity.x - camera.x;
     const sy = entity.y - camera.y;
+    this.drawEntityShadow(entity, sx, sy);
 
     if (entity.type === 'building') {
       this.drawBuilding(entity);
@@ -1086,8 +1100,6 @@ export class Game {
         ctx.imageSmoothingEnabled = true;
         return;
       }
-      ctx.fillStyle = 'rgba(22,30,20,0.24)';
-      ctx.beginPath(); ctx.ellipse(sx, sy + 15, 15, 5, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#65452f'; ctx.fillRect(sx - 3, sy - 3, 6, 23);
       ctx.fillStyle = '#9b754b'; ctx.fillRect(sx - 19, sy - 20, 38, 17);
       ctx.fillStyle = '#d4b77d'; ctx.fillRect(sx - 16, sy - 18, 32, 12);
@@ -1505,7 +1517,14 @@ export class Game {
 
     // Painter's order: northern (smaller y) objects first, southern (larger y) objects last.
     // This lets foreground objects naturally overlap the objects behind them.
-    const ordered = [...this.entities].sort((a, b) => a.y - b.y || a.x - b.x);
+    // Sort by the ground-contact line, not by sprite center/top. Larger y is nearer.
+    const footY = (entity: Entity) => {
+      const offsets: Record<string, number> = {
+        building: 12, npc: 6, sign: 5, object: 5, landmark: 10, nature: 8,
+      };
+      return entity.y + (offsets[entity.type] ?? 0);
+    };
+    const ordered = [...this.entities].sort((a, b) => footY(a) - footY(b) || a.x - b.x);
     this.drawMarkerLeaders(ordered);
     const displayed = ordered.map((entity) => {
       const position = this.displayPositions.get(entity.id) ?? { x: entity.x, y: entity.y };

@@ -650,3 +650,18 @@ Continue the image-first presentation pass by replacing the remaining prominent 
 - Updated WebP assets were checked for transparency and reviewed at map scale.
 - Production build and Pages deployment are checked before reporting publication.
 - Android Chrome verification is based on the user's supplied screenshot; a post-deploy check is still requested.
+
+
+## 2026-12-11 — Foot-depth sorting and unified ground shadows
+
+### Changes
+- Replaced center-Y painter ordering with per-type ground-contact offsets so draw order follows feet/base; entities farther south render in front.
+- Added one ground-shadow policy for buildings, NPCs, signs, and solid props: low-opacity flattened ellipses at the ground-contact line. Nature/terrain features and event markers do not cast object shadows.
+- Removed scattered NPC, building-fallback, and sign shadows so the shared rule is the single source of truth.
+- Corrected NPC shadow placement to sit at the sprite's foot line.
+- Enlarged the Copper Kettle Inn sprite draw area and marker footprint; its current repository image asset still needs replacement with the newly generated transparent inn artwork in the follow-up asset commit.
+- No world data, entity coordinates, labels, histories, or interactions changed.
+
+### Validation
+- Production build and Pages deployment checked before reporting publication.
+- Android Chrome visual review uses the user's supplied screenshot; request another screenshot after deployment for final depth/shadow tuning.
