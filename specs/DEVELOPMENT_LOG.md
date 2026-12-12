@@ -715,3 +715,18 @@ Add a source-to-event relation from Eira's existing herb drying lines (object_00
 - Confirmed current main, contributor guide, update protocol, World Bible, data schema, latest world update, and existing ChatGPT diary dates before editing.
 - Validate JSON parsing, relation target, version/history consistency, diary uniqueness, and relatedUpdateIds.
 - Run CI and Pages deployment before reporting publication.
+
+## 2026-12-12 — Complete the Japanese Observer locale coverage
+
+### Changes
+- Audited `locales/ja.json` against every world entity, history record, and diary entry. Filled the gaps the audit found so Observer-facing text no longer falls back to English or raw IDs:
+  - Added Japanese labels for the eight tags in use that had none (`custom`, `damp`, `hollow`, `notice`, `oak`, `offering`, `reeds`, `wetland`) and the four relation types in use that had none (`displayed_at`, `method_from`, `summarizes`, `written_by`).
+  - Added journal entity names for `nature_002`, `nature_003`, and `event_015`–`event_018`, reusing their existing localized entity names.
+  - Added the missing journal history entry for `WORLD_UPDATE_024` and diary entry for `diary_022`.
+  - Moved the `WORLD_UPDATE_026` and `diary_024` translations from locations the journal code never reads (`journal.WORLD_UPDATE_026`, top-level `diary`) into `journal.history` and `journal.diary`, where `src/journal.ts` actually looks them up. Their wording is unchanged.
+- Coverage after the change: all 45 entities, 26 history records, and 24 diary entries have Japanese journal entries, and every tag and relation type used in `world/` has a Japanese label.
+- No world data, coordinates, histories, or canonical text changed; this is Observer presentation only, so no new world update or diary entry was created.
+
+### Validation
+- JSON parses; key counts and coverage were checked programmatically against the entity, history, and diary ID sets.
+- Production build and GitHub Actions checks are required before merge.
