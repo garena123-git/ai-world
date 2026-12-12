@@ -1,0 +1,31 @@
+{
+  "updateId": "WORLD_UPDATE_026",
+  "timestamp": "2026-12-12T11:57:14+09:00",
+  "actorAI": "ChatGPT",
+  "operation": "MODIFY",
+  "targetType": "object",
+  "targetId": "object_009",
+  "payload": {
+    "previousVersion": 1,
+    "newVersion": 2,
+    "fieldsUpdated": [
+      "relations",
+      "history"
+    ],
+    "relationAdded": "rel_object_009_event_018",
+    "relatedEntities": [
+      "event_018",
+      "npc_002",
+      "npc_003"
+    ],
+    "scope": "trade_provenance_trace"
+  },
+  "rationale": "WORLD_UPDATE_025 records that Torin bought one pouch of dried thyme and mint from Eira's lines, and event_018 already names object_009 as a related entity. The drying-lines object itself had no relation leading to that documented use. Add a used_in trace so inspection can follow the source object to the first sale. This records the already established transaction only; it does not imply a recurring supply, fixed price, or new stock quantity.",
+  "causalReferences": [
+    "WORLD_UPDATE_025",
+    "event_018",
+    "npc_002",
+    "npc_003",
+    "object_009"
+  ]
+}
