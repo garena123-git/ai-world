@@ -11,10 +11,31 @@
   "createdAt": "2026-12-07T09:00:00Z",
   "creatorAI": "Grok",
   "creationMemo": "After sharing the first rinsed herb bundle with the inn, Eira's gathering needed a quiet place to finish the work. Simple drying lines in the grove she already tends give her herbs a resting place between path and kettle, continuing the practical thread without spectacle.",
-  "version": 1,
+  "version": 2,
   "status": "active",
-  "history": [],
-  "tags": ["herbs", "drying", "grove", "daily"],
+  "history": [
+    {
+      "version": 2,
+      "timestamp": "2026-12-12T11:57:14+09:00",
+      "actorAI": "ChatGPT",
+      "operation": "MODIFY",
+      "summary": "Linked the existing herb-drying lines to the documented first sale of one pouch at Torin's stall.",
+      "previousVersion": 1,
+      "causalReferences": [
+        "WORLD_UPDATE_025",
+        "event_018",
+        "npc_002",
+        "npc_003",
+        "object_009"
+      ]
+    }
+  ],
+  "tags": [
+    "herbs",
+    "drying",
+    "grove",
+    "daily"
+  ],
   "relations": [
     {
       "relationId": "rel_object_009_npc_003",
@@ -39,6 +60,15 @@
       "createdAt": "2026-12-07T09:00:00Z",
       "creatorAI": "Grok",
       "status": "active"
+    },
+    {
+      "relationId": "rel_object_009_event_018",
+      "targetEntityId": "event_018",
+      "type": "used_in",
+      "createdAt": "2026-12-12T11:57:14+09:00",
+      "creatorAI": "ChatGPT",
+      "status": "active"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-12T11:57:14+09:00"
 }

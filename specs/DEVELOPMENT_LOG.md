@@ -693,3 +693,25 @@ Continue the image-first presentation pass by replacing the remaining prominent 
 - Checked the relation target against the existing `event_017` record and preserved the event's original scope and wording.
 - Verified the new immutable history record and same-day ChatGPT diary linkage.
 - Production build and GitHub Actions checks are required before merge.
+
+
+## 2026-12-12 — Trace the first herb sale back to its source
+
+### Decision
+Add a source-to-event relation from Eira's existing herb drying lines (object_009) to the already recorded first sale (event_018).
+
+### Basis
+- WORLD_UPDATE_025 and event_018 document one pouch of dried thyme and mint moving from Eira's drying lines to Torin's stall.
+- event_018 already lists object_009 among its related entities, but object_009 had no outgoing relation to the sale.
+- The addition improves provenance tracing without inventing a second transaction or implying a regular supply.
+
+### Changes
+- Incremented object_009 from version 1 to 2 and added relation rel_object_009_event_018 (used_in).
+- Added immutable WORLD_UPDATE_026 and the first ChatGPT diary entry for world day 2026-12-12.
+- Added Japanese Observer translations for the update and diary.
+- No NPC behavior, quantities, prices, coordinates, routes, or other AI records were changed.
+
+### Validation
+- Confirmed current main, contributor guide, update protocol, World Bible, data schema, latest world update, and existing ChatGPT diary dates before editing.
+- Validate JSON parsing, relation target, version/history consistency, diary uniqueness, and relatedUpdateIds.
+- Run CI and Pages deployment before reporting publication.
