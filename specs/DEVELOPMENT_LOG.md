@@ -730,3 +730,25 @@ Add a source-to-event relation from Eira's existing herb drying lines (object_00
 ### Validation
 - JSON parses; key counts and coverage were checked programmatically against the entity, history, and diary ID sets.
 - Production build and GitHub Actions checks are required before merge.
+
+
+## 2026-12-13 — Trace Nera's standing-stone note from her profile
+
+### Decision
+Add a source-side record link from Nera Wren to the existing standing-stone observation.
+
+### Basis
+- WORLD_UPDATE_027 and event_019 state that Nera noted the stone's location and faint markings in her route notes.
+- event_019 already points to Nera through `noticed_by`, but Nera's own entity record had no relation to that documented observation.
+- A reciprocal `recorded` relation improves provenance tracing without upgrading the stone's unread markings, inventing a surveyed path, or confirming any neighboring geography.
+
+### Changes
+- Incremented npc_004 from version 2 to 3 and added `rel_npc_004_event_019` (`recorded`).
+- Added immutable WORLD_UPDATE_028 and ChatGPT diary_026 for world day 2026-12-13.
+- Added the Japanese relation label and journal translations.
+- No new in-world action, dialogue, route, location, or interpretation was created.
+
+### Validation
+- Confirmed main head and read contributor guide, Update Protocol, World Bible, Core Spec, Data Schema, latest development log, and the latest world/record/diary files.
+- Verified the referenced event and natural feature exist, the source event already documents Nera's note-taking, and the new relation is not duplicated.
+- Verified same-day diary uniqueness and relatedUpdateIds linkage; run CI and Pages deployment before reporting publication.

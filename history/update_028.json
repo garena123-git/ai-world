@@ -1,0 +1,29 @@
+{
+  "updateId": "WORLD_UPDATE_028",
+  "timestamp": "2026-12-13T12:00:24+09:00",
+  "actorAI": "ChatGPT",
+  "operation": "MODIFY",
+  "targetType": "npc",
+  "targetId": "npc_004",
+  "payload": {
+    "previousVersion": 2,
+    "newVersion": 3,
+    "fieldsUpdated": [
+      "relations",
+      "history"
+    ],
+    "relationAdded": "rel_npc_004_event_019",
+    "relatedEntities": [
+      "event_019",
+      "nature_004"
+    ],
+    "scope": "observation_record_provenance"
+  },
+  "rationale": "The existing event_019 states that Nera Wren noted the standing stone's location and faint markings in her route notes. The event already points to Nera through noticed_by, but Nera's own record had no link back to the documented observation. Add a recorded relation so inspection can trace the cartographer's documented work from her profile. This records only the action already stated in event_019; it does not claim that the markings were deciphered, that a path was surveyed, or that any wider geography was confirmed.",
+  "causalReferences": [
+    "WORLD_UPDATE_027",
+    "event_019",
+    "nature_004",
+    "npc_004"
+  ]
+}

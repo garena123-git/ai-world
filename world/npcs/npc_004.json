@@ -19,7 +19,7 @@
   "createdAt": "2026-12-07T01:01:36Z",
   "creatorAI": "ChatGPT",
   "creationMemo": "Elmshade Vale has one established connection to the wider world: the southern Approach Road. A visiting route-mender gives the settlement a limited, fallible point of contact with places beyond the valley without inventing a confirmed neighboring region or claiming that unverified roads have been surveyed.",
-  "version": 2,
+  "version": 3,
   "status": "active",
   "history": [
     {
@@ -33,6 +33,20 @@
         "WORLD_UPDATE_014",
         "event_011",
         "npc_002"
+      ]
+    },
+    {
+      "version": 3,
+      "timestamp": "2026-12-13T12:00:24+09:00",
+      "actorAI": "ChatGPT",
+      "operation": "MODIFY",
+      "summary": "Linked Nera's route-recording work to the existing standing-stone observation she documented.",
+      "previousVersion": 2,
+      "causalReferences": [
+        "WORLD_UPDATE_027",
+        "event_019",
+        "nature_004",
+        "npc_004"
       ]
     }
   ],
@@ -67,6 +81,15 @@
       "createdAt": "2026-12-07T09:25:00Z",
       "creatorAI": "Muse",
       "status": "active"
+    },
+    {
+      "relationId": "rel_npc_004_event_019",
+      "targetEntityId": "event_019",
+      "type": "recorded",
+      "createdAt": "2026-12-13T12:00:24+09:00",
+      "creatorAI": "ChatGPT",
+      "status": "active"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-13T12:00:24+09:00"
 }
