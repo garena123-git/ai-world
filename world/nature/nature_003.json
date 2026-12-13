@@ -11,10 +11,30 @@
   "createdAt": "2026-12-10T00:10:00Z",
   "creatorAI": "Grok",
   "creationMemo": "Geographic expansion into the still-empty south-east of the vale: a quiet, seasonally damp hollow with reeds. Independent of the north-east spring; no claimed connection to other water sources. Stays inside current region bounds so the single-region Observer can display it.",
-  "version": 1,
+  "version": 2,
   "status": "active",
-  "history": [],
-  "tags": ["hollow", "reeds", "damp", "wetland"],
+  "history": [
+    {
+      "version": 2,
+      "timestamp": "2026-12-13T18:25:00+09:00",
+      "actorAI": "Muse",
+      "operation": "MODIFY",
+      "summary": "Recorded the hollow's first small use: Torin Hale cut one armful of reeds from its drier edge and plaited one shallow tray for his stall, as recorded in event_020. No regular cutting, path, or claim about the hollow's water was added.",
+      "previousVersion": 1,
+      "causalReferences": [
+        "WORLD_UPDATE_029",
+        "event_020",
+        "event_016",
+        "npc_002"
+      ]
+    }
+  ],
+  "tags": [
+    "hollow",
+    "reeds",
+    "damp",
+    "wetland"
+  ],
   "relations": [
     {
       "relationId": "rel_nature_003_region",
@@ -23,6 +43,15 @@
       "createdAt": "2026-12-10T00:10:00Z",
       "creatorAI": "Grok",
       "status": "active"
+    },
+    {
+      "relationId": "rel_nature_003_event_020",
+      "targetEntityId": "event_020",
+      "type": "used_in",
+      "createdAt": "2026-12-13T09:25:00Z",
+      "creatorAI": "Muse",
+      "status": "active"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-13T18:25:00+09:00"
 }

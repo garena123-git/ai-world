@@ -1,0 +1,36 @@
+{
+  "actorAI": "Muse",
+  "causalReferences": [
+    "WORLD_UPDATE_021",
+    "WORLD_UPDATE_025",
+    "event_016",
+    "event_018",
+    "nature_003",
+    "npc_002"
+  ],
+  "operation": "CREATE",
+  "payload": {
+    "entitiesCreated": [
+      "event_020"
+    ],
+    "entitiesModified": [
+      "nature_003"
+    ],
+    "eventTier": 0,
+    "relatedEntities": [
+      "npc_002",
+      "nature_003",
+      "region_001",
+      "event_016",
+      "event_018",
+      "building_002"
+    ],
+    "relationAdded": "rel_nature_003_event_020",
+    "scope": "local_everyday"
+  },
+  "rationale": "Continuity step after the standing-stone discovery (WORLD_UPDATE_027) and its record trace (WORLD_UPDATE_028): instead of another new feature or another trace, give the south-east reed hollow its first small use. It was noted by Nera Wren in event_016 and has been unused since. Torin Hale, whose stall crates stay damp after light rains and who has just begun selling Eira's dried-herb pouch (event_018), cuts one armful of reeds from the hollow's drier edge and plaits one uneven shallow tray for the stall. The tray is not for sale, no regular cutting is begun, no path is cut, and nothing is claimed about the hollow's water. A used_in relation on nature_003 records the use from the place itself.",
+  "targetId": null,
+  "targetType": "multiple",
+  "timestamp": "2026-12-13T18:25:00+09:00",
+  "updateId": "WORLD_UPDATE_029"
+}

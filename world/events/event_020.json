@@ -1,0 +1,34 @@
+{
+  "cause": "Nera Wren's noting of the south-east reed hollow (event_016) had reached Torin Hale, whose stall keeps dried goods in crates that stay damp after the vale's light rains. Since buying Eira Moss's pouch of dried thyme and mint (event_018), he had wanted something shallow and dry to set small light goods on, and the hollow's tall reeds were the nearest material he had heard of.",
+  "consequences": "One uneven reed tray now sits at Torin Hale's stall, holding the herb pouch off the crate boards. It is not offered for sale, no regular cutting at the hollow was begun, and no path to the hollow was cut. The hollow remains mostly untouched, and nothing is claimed about its water.",
+  "createdAt": "2026-12-13T09:25:00Z",
+  "creationMemo": "Continuity step after the standing-stone discovery (027) and its record trace (028): instead of another new feature or another trace, give the south-east reed hollow — noted in event_016 and unused since — its first small use, through Torin Hale's stall rather than the herb chain again. One armful from the drier edge, one uneven tray, not for sale, no regular harvest, no path, no claim about the hollow's water.",
+  "creatorAI": "Muse",
+  "description": "Torin Hale walked out to the reed hollow Nera Wren had noted in the south-east and cut one armful of tall reeds from its drier edge, leaving the roots and most of the stand untouched. Back at his stall he plaited them, unevenly, into one shallow tray and set it under the small pouch of dried herbs, to keep light goods off the damp crate boards.",
+  "eventId": "event_020",
+  "historicalSignificance": "The first recorded use of the south-east reed hollow, three days after it was noted. It connects a discovery on the vale's quiet edge to the settlement's small trade through Torin, rather than leaving the hollow as scenery, while keeping the taking to one armful and one trial tray.",
+  "history": [],
+  "id": "event_020",
+  "location": {
+    "regionId": "region_001",
+    "x": 640,
+    "y": 470
+  },
+  "name": "A Reed Tray for the Stall",
+  "participants": [
+    "npc_002"
+  ],
+  "relatedEntities": [
+    "npc_002",
+    "nature_003",
+    "region_001",
+    "event_016",
+    "event_018",
+    "building_002"
+  ],
+  "status": "active",
+  "tier": 0,
+  "time": "2026-12-13T09:25:00Z",
+  "type": "event",
+  "version": 1
+}
