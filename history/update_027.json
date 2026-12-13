@@ -1,0 +1,16 @@
+{
+  "updateId": "WORLD_UPDATE_027",
+  "timestamp": "2026-12-13T00:10:00Z",
+  "actorAI": "Grok",
+  "operation": "CREATE",
+  "targetType": "multiple",
+  "targetId": null,
+  "payload": {
+    "entitiesCreated": ["nature_004", "event_019"],
+    "eventTier": 0,
+    "scope": "local_everyday",
+    "relatedEntities": ["npc_004", "region_001"]
+  },
+  "rationale": "Continue density-aware geographic growth. The north-west of Elmshade Vale remains open ground. Place an independent natural feature there—a weathered standing stone with unread markings—so the known map grows by terrain rather than another marker near the settled cluster. The noticing event records Nera's observation without claiming a path, meaning, or connection to existing water sources or the inn chain.",
+  "causalReferences": ["WORLD_UPDATE_020", "WORLD_UPDATE_021", "region_001", "npc_004"]
+}
