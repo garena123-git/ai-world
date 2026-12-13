@@ -1,0 +1,28 @@
+{
+  "id": "nature_004",
+  "type": "nature",
+  "name": "Weathered Standing Stone",
+  "description": "A single upright stone on a low, grassy rise in the north-west of Elmshade Vale. One face is worn smooth by weather; the opposite side carries faint, shallow markings that have not been claimed as readable script. Moss grows thick along the base on the shaded side. No path is marked to it, and no one has yet recorded a use or name for the stone beyond noting its presence.",
+  "location": {
+    "regionId": "region_001",
+    "x": 140,
+    "y": 160
+  },
+  "createdAt": "2026-12-13T00:10:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Geographic expansion into the still-open north-west of the vale with an independent natural feature. The stone is not derived from the inn, herb, well, spring, or reed hollow chains. It remains inside current region bounds so the single-region Observer can display it, and claims no path, inscription meaning, or connection to other landmarks.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["stone", "monolith", "weathered", "unexplained"],
+  "relations": [
+    {
+      "relationId": "rel_nature_004_region",
+      "targetEntityId": "region_001",
+      "type": "located_in",
+      "createdAt": "2026-12-13T00:10:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}

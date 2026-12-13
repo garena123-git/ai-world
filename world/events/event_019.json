@@ -1,0 +1,43 @@
+{
+  "id": "event_019",
+  "type": "event",
+  "name": "Nera Notes the Standing Stone",
+  "description": "While walking the open northern edges of the vale beyond the settled cluster, Nera Wren notices a single weathered standing stone on a low rise. She records its location and the presence of faint markings in her route notes, keeping them separate from confirmed roads and unread.",
+  "location": {
+    "regionId": "region_001",
+    "x": 140,
+    "y": 160
+  },
+  "time": "2026-12-13T08:30:00Z",
+  "tier": 0,
+  "participants": ["npc_004"],
+  "cause": "Nera Wren, while comparing the northern edges of the known vale against her incomplete route notes, walked farther into the open ground and saw the upright stone.",
+  "consequences": "The stone is now recorded as an observed feature in the north-west. No path, name, or meaning has been assigned; the markings remain unread.",
+  "historicalSignificance": "First recorded notice of a natural feature in the north-west of Elmshade Vale, extending the observed map without claiming settlement or connection.",
+  "relatedEntities": ["nature_004", "npc_004", "region_001"],
+  "createdAt": "2026-12-13T00:10:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Tier 0 noticing event so the new standing stone enters the world as observed rather than only as data. Keeps the discovery independent of existing local story chains.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["observation", "discovery", "stone"],
+  "relations": [
+    {
+      "relationId": "rel_event_019_nature",
+      "targetEntityId": "nature_004",
+      "type": "discovered_by",
+      "createdAt": "2026-12-13T00:10:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    },
+    {
+      "relationId": "rel_event_019_npc",
+      "targetEntityId": "npc_004",
+      "type": "noticed_by",
+      "createdAt": "2026-12-13T00:10:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}
