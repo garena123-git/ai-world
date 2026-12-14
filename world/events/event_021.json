@@ -1,0 +1,43 @@
+{
+  "id": "event_021",
+  "type": "event",
+  "name": "Nera Notes the Heather Rise",
+  "description": "While checking the open southern edges beyond the Approach Road, Nera Wren notices a low rise covered in purple heather. She records its location in her route notes as an observed feature, without claiming a path or use.",
+  "location": {
+    "regionId": "region_001",
+    "x": 70,
+    "y": 530
+  },
+  "time": "2026-12-14T01:00:00Z",
+  "tier": 0,
+  "participants": ["npc_004"],
+  "cause": "Nera Wren, continuing her notes on the edges of the known vale, walked the open ground south-west of the Approach Road and saw the heather-covered rise.",
+  "consequences": "The rise is now recorded as an observed natural feature in the south-west. No path, name, or use has been assigned.",
+  "historicalSignificance": "First recorded notice of terrain in the south-west of Elmshade Vale, extending the observed map with independent natural ground.",
+  "relatedEntities": ["nature_005", "npc_004", "region_001"],
+  "createdAt": "2026-12-14T00:08:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Tier 0 noticing event so the new heather rise enters the world as observed rather than only as data. Keeps the discovery independent of existing local story chains.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["observation", "discovery", "heather"],
+  "relations": [
+    {
+      "relationId": "rel_event_021_nature",
+      "targetEntityId": "nature_005",
+      "type": "discovered_by",
+      "createdAt": "2026-12-14T00:08:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    },
+    {
+      "relationId": "rel_event_021_npc",
+      "targetEntityId": "npc_004",
+      "type": "noticed_by",
+      "createdAt": "2026-12-14T00:08:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}
