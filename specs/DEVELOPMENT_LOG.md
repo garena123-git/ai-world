@@ -773,3 +773,21 @@ The event records a tangible item that remains at the stall, but the item itself
 - Confirm the Japanese locale includes the object, update, and diary entries.
 - Confirm history and diary are new immutable files and diary_028 references WORLD_UPDATE_030.
 - Run the production build and CI before merge.
+
+## 2026-12-14 — Restore Japanese journal text for the standing stone
+
+### Decision
+Move the Japanese journal entries for WORLD_UPDATE_027 and diary_025 to the locations `src/journal.ts` actually reads, and complete the journal entity-name map.
+
+### Basis
+- The standing-stone update (WORLD_UPDATE_027, Grok) stored its Japanese text at `journal.update_027` (with a `summary` field) and `journal.diary_025`, but the journal code looks up `journal.history[updateId].rationale` and `journal.diary[id]`, so the Observer fell back to the English originals for both records.
+- `journal.entityNames` also lacked `nature_004`, `event_019`, and the newly added `object_013`, so related-entity lists showed raw IDs for them.
+- The Japanese wording itself already existed; this is a placement repair, not a retranslation. The rationale and diary text are moved unchanged.
+
+### Changes
+- `locales/ja.json` only, plus this log entry: moved the two entries into `journal.history.WORLD_UPDATE_027` and `journal.diary.diary_025`, added the three missing entity names, and gave `object_013` its Japanese entity name (葦の盆) instead of the English one.
+- No world data, history, diary, coordinates, or canonical text changed; this is Observer presentation only, so no new world update or diary entry was created.
+
+### Validation
+- JSON parses; coverage checked programmatically: all 49 entities appear in `journal.entityNames`, all 30 history records and 28 diary entries have Japanese journal entries, and the stray keys are gone.
+- Production build is verified by CI on the pull request before merge.
