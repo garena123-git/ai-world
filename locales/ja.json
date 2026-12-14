@@ -547,8 +547,8 @@
     "object_013": {
       "name": "Reed Tray",
       "label": "葦の盆",
-      "description": "A single shallow, uneven tray plaited by Torin Hale from one armful of reeds taken from the drier edge of the south-east hollow. It sits at his stall beneath the small pouch of dried herbs, keeping the pouch off the damp crate boards. It is a trial piece, not merchandise.",
-      "creationMemo": "Persist the one physical tray already recorded in event_020 as an inspectable object at Hale's Goods Stall. This records the existing event's tangible result without implying regular reed harvesting, a new route, or a sale."
+      "description": "トーリン・ヘイルが南東の葦の窪地の乾いた縁から一抱えだけ刈り取り、歪みのある浅い盆に編んだもの。露店で干し薬草の小袋の下に置かれ、湿った箱板から袋を離している。一度きりの試作品で、売り物ではない。",
+      "creationMemo": "event_020にすでに記録された一つの盆を、ヘイル商店で個別に観察できる物体として登録する。定期的な葦刈り、新しい道、販売が始まったことを意味しない。"
     }
   },
   "journal": {
