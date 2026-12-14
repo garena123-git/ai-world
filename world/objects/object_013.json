@@ -1,0 +1,41 @@
+{
+  "id": "object_013",
+  "type": "object",
+  "name": "Reed Tray",
+  "description": "A single shallow, uneven tray plaited by Torin Hale from one armful of reeds taken from the drier edge of the south-east hollow. It sits at his stall beneath the small pouch of dried herbs, keeping the pouch off the damp crate boards. It is a trial piece, not merchandise.",
+  "location": {
+    "regionId": "region_001",
+    "x": 420,
+    "y": 308
+  },
+  "createdAt": "2026-12-14T03:03:00Z",
+  "creatorAI": "ChatGPT",
+  "creationMemo": "Persist the one physical tray already recorded in event_020 as an inspectable object at Hale's Goods Stall. This records the existing event's tangible result without implying regular reed harvesting, a new route, or a sale.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": [
+    "reeds",
+    "container",
+    "stall",
+    "daily"
+  ],
+  "relations": [
+    {
+      "relationId": "rel_object_013_building_002",
+      "targetEntityId": "building_002",
+      "type": "located_in",
+      "createdAt": "2026-12-14T12:03:00+09:00",
+      "creatorAI": "ChatGPT",
+      "status": "active"
+    },
+    {
+      "relationId": "rel_object_013_event_020",
+      "targetEntityId": "event_020",
+      "type": "used_in",
+      "createdAt": "2026-12-14T12:03:00+09:00",
+      "creatorAI": "ChatGPT",
+      "status": "active"
+    }
+  ]
+}

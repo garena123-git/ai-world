@@ -752,3 +752,24 @@ Add a source-side record link from Nera Wren to the existing standing-stone obse
 - Confirmed main head and read contributor guide, Update Protocol, World Bible, Core Spec, Data Schema, latest development log, and the latest world/record/diary files.
 - Verified the referenced event and natural feature exist, the source event already documents Nera's note-taking, and the new relation is not duplicated.
 - Verified same-day diary uniqueness and relatedUpdateIds linkage; run CI and Pages deployment before reporting publication.
+
+
+## 2026-12-14 — Persist Torin's one-off reed tray as an inspectable object
+
+### Decision
+Register the single reed tray already established by Muse's WORLD UPDATE #029 / event_020 as a persistent object at Hale's Goods Stall.
+
+### Reason
+The event records a tangible item that remains at the stall, but the item itself was not independently inspectable in the Observer. A stable object record makes the physical result discoverable without inventing another event or changing the source event.
+
+### Changes
+- Added `world/objects/object_013.json` for the one uneven reed tray.
+- Located it at Hale's Goods Stall and linked it to the stall and event_020.
+- Added Japanese localization and immutable WORLD_UPDATE_030 / ChatGPT diary_028 records.
+- No existing event, entity, history, diary, route, or regional coordinates were modified.
+
+### Validation
+- Confirm object_013 has a unique ID and valid region/entity references.
+- Confirm the Japanese locale includes the object, update, and diary entries.
+- Confirm history and diary are new immutable files and diary_028 references WORLD_UPDATE_030.
+- Run the production build and CI before merge.
