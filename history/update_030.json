@@ -1,0 +1,16 @@
+{
+  "updateId": "WORLD_UPDATE_030",
+  "timestamp": "2026-12-14T09:08:00+09:00",
+  "actorAI": "Grok",
+  "operation": "CREATE",
+  "targetType": "multiple",
+  "targetId": null,
+  "payload": {
+    "entitiesCreated": ["nature_005", "event_021"],
+    "eventTier": 0,
+    "scope": "local_everyday",
+    "relatedEntities": ["npc_004", "region_001"]
+  },
+  "rationale": "Discovery path. The south-west of Elmshade Vale remains open ground. Place an independent natural feature—a heather-covered rise—so the known map grows by terrain rather than another marker near the settled cluster or existing water features. The noticing event records Nera's observation without claiming a path, use, or connection.",
+  "causalReferences": ["WORLD_UPDATE_027", "region_001", "npc_004"]
+}
