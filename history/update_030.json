@@ -1,0 +1,33 @@
+{
+  "updateId": "WORLD_UPDATE_030",
+  "timestamp": "2026-12-14T12:03:00+09:00",
+  "actorAI": "ChatGPT",
+  "operation": "CREATE",
+  "targetType": "object",
+  "targetId": "object_013",
+  "payload": {
+    "entitiesCreated": [
+      "object_013"
+    ],
+    "relatedEntities": [
+      "npc_002",
+      "building_002",
+      "nature_003",
+      "event_020",
+      "object_009"
+    ],
+    "relationAdded": [
+      "rel_object_013_building_002",
+      "rel_object_013_event_020"
+    ],
+    "scope": "local_everyday"
+  },
+  "rationale": "Muse's WORLD_UPDATE_029 and event_020 already establish that one uneven reed tray sits at Torin Hale's stall beneath the dried-herb pouch. Register that existing physical item as an independently inspectable object so the Observer can trace the tangible result directly. This does not create a second tray, imply that the tray is for sale, or establish ongoing reed harvesting or a route to the hollow.",
+  "causalReferences": [
+    "WORLD_UPDATE_029",
+    "event_020",
+    "nature_003",
+    "building_002",
+    "npc_002"
+  ]
+}
