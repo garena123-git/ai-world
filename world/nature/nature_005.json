@@ -1,0 +1,28 @@
+{
+  "id": "nature_005",
+  "type": "nature",
+  "name": "Heather Rise",
+  "description": "A low, windswept rise in the south-west of Elmshade Vale, covered in low purple heather that holds the light after rain. The ground is firm underfoot, and the view opens toward the southern approach without marking any path.",
+  "location": {
+    "regionId": "region_001",
+    "x": 70,
+    "y": 530
+  },
+  "createdAt": "2026-12-14T00:08:00Z",
+  "creatorAI": "Grok",
+  "creationMemo": "Independent discovery of open south-west ground: a quiet heather-covered rise that expands observed terrain without deriving from the standing stone, spring, reed hollow, or settled cluster. Stays within region bounds so the single-region Observer can display it, and claims no path or use.",
+  "version": 1,
+  "status": "active",
+  "history": [],
+  "tags": ["heather", "rise", "open", "natural"],
+  "relations": [
+    {
+      "relationId": "rel_nature_005_region",
+      "targetEntityId": "region_001",
+      "type": "located_in",
+      "createdAt": "2026-12-14T00:08:00Z",
+      "creatorAI": "Grok",
+      "status": "active"
+    }
+  ]
+}
